@@ -2,54 +2,49 @@ import { describe, it, expect } from 'vitest';
 import { rates } from '../../data/rates';
 
 describe('rates', () => {
-	it('exposes consultation, hourly, packages, and ceuTrainings', () => {
-		expect(rates).toHaveProperty('consultation');
-		expect(rates).toHaveProperty('hourly');
-		expect(rates).toHaveProperty('packages');
+	it('exposes clinicianSessions, insuranceRecoupment, and ceuTrainings', () => {
+		expect(rates).toHaveProperty('clinicianSessions');
+		expect(rates).toHaveProperty('insuranceRecoupment');
 		expect(rates).toHaveProperty('ceuTrainings');
 	});
 
-	describe('consultation', () => {
-		it('has a positive price', () => {
-			expect(rates.consultation.price).toBeGreaterThan(0);
+	describe('clinicianSessions', () => {
+		const tiers = ['thirtyMin', 'sixtyMin', 'ninetyMin'] as const;
+
+		it.each(tiers)('%s has a positive price', (key) => {
+			expect(rates.clinicianSessions[key].price).toBeGreaterThan(0);
 		});
 
-		it('uses USD currency', () => {
-			expect(rates.consultation.currency).toBe('USD');
+		it.each(tiers)('%s uses USD', (key) => {
+			expect(rates.clinicianSessions[key].currency).toBe('USD');
+		});
+
+		it('sessions are ordered by ascending price', () => {
+			const { thirtyMin, sixtyMin, ninetyMin } = rates.clinicianSessions;
+			expect(thirtyMin.price).toBeLessThan(sixtyMin.price);
+			expect(sixtyMin.price).toBeLessThan(ninetyMin.price);
+		});
+
+		it.each(tiers)('%s has a paymentNote', (key) => {
+			expect(rates.clinicianSessions[key].paymentNote).toBeTruthy();
 		});
 	});
 
-	describe('packages', () => {
-		const pkgs = ['starter', 'professional', 'enterprise'] as const;
-
-		it.each(pkgs)('%s has positive price and sessions', (key) => {
-			const pkg = rates.packages[key];
-			expect(pkg.price).toBeGreaterThan(0);
-			expect(pkg.sessions).toBeGreaterThan(0);
+	describe('insuranceRecoupment', () => {
+		it('has zero initialCharge', () => {
+			expect(rates.insuranceRecoupment.initialCharge).toBe(0);
 		});
 
-		it('packages are ordered by ascending price', () => {
-			const { starter, professional, enterprise } = rates.packages;
-			expect(starter.price).toBeLessThan(professional.price);
-			expect(professional.price).toBeLessThan(enterprise.price);
+		it('ratePercent is 10', () => {
+			expect(rates.insuranceRecoupment.ratePercent).toBe(10);
 		});
 
-		it('enterprise has the most sessions', () => {
-			const { starter, professional, enterprise } = rates.packages;
-			expect(enterprise.sessions).toBeGreaterThan(professional.sessions);
-			expect(professional.sessions).toBeGreaterThan(starter.sessions);
-		});
-
-		it.each(pkgs)('%s savings string mentions a percent', (key) => {
-			expect(rates.packages[key].savings).toMatch(/%/);
+		it('minimumFee is positive', () => {
+			expect(rates.insuranceRecoupment.minimumFee).toBeGreaterThan(0);
 		});
 	});
 
 	describe('ceuTrainings', () => {
-		it('pricePerHour is positive', () => {
-			expect(rates.ceuTrainings.pricePerHour).toBeGreaterThan(0);
-		});
-
 		it('minHours is less than maxHours', () => {
 			expect(rates.ceuTrainings.minHours).toBeLessThan(rates.ceuTrainings.maxHours);
 		});

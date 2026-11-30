@@ -21,6 +21,8 @@ export const POST: APIRoute = async ({ request }) => {
 		const email = data.get('email')?.toString().trim() ?? '';
 		const practice = data.get('practice')?.toString().trim() ?? '';
 		const service = data.get('service')?.toString().trim() ?? '';
+		const preferredDate = data.get('preferredDate')?.toString().trim() ?? '';
+		const preferredTime = data.get('preferredTime')?.toString().trim() ?? '';
 		const message = data.get('message')?.toString().trim() ?? '';
 
 		if (!name || !email || !message) {
@@ -34,16 +36,24 @@ export const POST: APIRoute = async ({ request }) => {
 		const toEmail = import.meta.env.CONTACT_TO_EMAIL ?? 'info@morningtidecc.com';
 
 		if (!apiKey) {
-			// Dev fallback: log and succeed so the UI works without Resend configured
-			console.log('[contact] no RESEND_API_KEY — would have sent:', { name, email, service, message });
+			console.log('[contact] no RESEND_API_KEY — would have sent:', { name, email, service, preferredDate, preferredTime, message });
 			return json({ success: true });
 		}
 
 		const serviceLabel: Record<string, string> = {
-			consulting: 'Practice Consulting',
+			'30min': '30-Min Session ($150) — Billing / EHR / Payer Setup',
+			'60min': '60-Min Session ($180) — Standard Consultation',
+			'90min': '90-Min Session ($250) — Complex / Multi-Payer',
+			recoupment: 'Insurance Recoupment Assistance (10%, $200 min)',
 			ceu: 'CEU Training',
-			both: 'Consulting & CEU Training',
+			consulting: 'General Practice Consulting',
 			other: 'Other',
+		};
+
+		const timeLabel: Record<string, string> = {
+			morning: 'Morning (8 am – 12 pm ET)',
+			afternoon: 'Afternoon (12 pm – 5 pm ET)',
+			evening: 'Evening (5 pm – 7 pm ET)',
 		};
 
 		const safeName = escapeHtml(name);
@@ -51,16 +61,22 @@ export const POST: APIRoute = async ({ request }) => {
 		const safePractice = escapeHtml(practice);
 		const safeMessage = escapeHtml(message);
 		const safeServiceLabel = escapeHtml(serviceLabel[service] ?? service);
+		const safePreferredDate = escapeHtml(preferredDate);
+		const safePreferredTime = escapeHtml(timeLabel[preferredTime] ?? preferredTime);
+
+		const isTimedSession = ['30min', '60min', '90min'].includes(service);
 
 		const html = `
 <div style="font-family:sans-serif;max-width:600px;color:#2d3230">
   <h2 style="color:#a3957d;margin-bottom:8px">New Inquiry — Morningtide MCC</h2>
   <hr style="border:none;border-top:1px solid #e8e5dd;margin-bottom:24px"/>
   <table style="border-collapse:collapse;width:100%">
-    <tr><td style="padding:8px 0;color:#6b7571;font-size:13px;width:140px">Name</td><td style="padding:8px 0;font-weight:600">${safeName}</td></tr>
+    <tr><td style="padding:8px 0;color:#6b7571;font-size:13px;width:160px">Name</td><td style="padding:8px 0;font-weight:600">${safeName}</td></tr>
     <tr><td style="padding:8px 0;color:#6b7571;font-size:13px">Reply-to</td><td style="padding:8px 0"><a href="mailto:${safeEmail}">${safeEmail}</a></td></tr>
     ${safePractice ? `<tr><td style="padding:8px 0;color:#6b7571;font-size:13px">Practice</td><td style="padding:8px 0">${safePractice}</td></tr>` : ''}
-    ${service ? `<tr><td style="padding:8px 0;color:#6b7571;font-size:13px">Interested in</td><td style="padding:8px 0">${safeServiceLabel}</td></tr>` : ''}
+    ${service ? `<tr><td style="padding:8px 0;color:#6b7571;font-size:13px">Service</td><td style="padding:8px 0;font-weight:600">${safeServiceLabel}</td></tr>` : ''}
+    ${isTimedSession && safePreferredDate ? `<tr><td style="padding:8px 0;color:#6b7571;font-size:13px">Preferred Date</td><td style="padding:8px 0">${safePreferredDate}</td></tr>` : ''}
+    ${isTimedSession && safePreferredTime ? `<tr><td style="padding:8px 0;color:#6b7571;font-size:13px">Preferred Time</td><td style="padding:8px 0">${safePreferredTime}</td></tr>` : ''}
   </table>
   <hr style="border:none;border-top:1px solid #e8e5dd;margin:16px 0"/>
   <p style="white-space:pre-wrap;line-height:1.6">${safeMessage}</p>

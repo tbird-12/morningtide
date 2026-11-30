@@ -94,6 +94,23 @@ describe('POST /api/contact — validation', () => {
 		consoleSpy.mockRestore();
 	});
 
+	it('accepts preferredDate and preferredTime for timed sessions', async () => {
+		const consoleSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
+		const { POST } = await loadContact();
+		const res = await POST({
+			request: makeRequest({
+				name: 'Carol',
+				email: 'carol@example.com',
+				message: 'Need a 60-min billing session.',
+				service: '60min',
+				preferredDate: '2025-03-15',
+				preferredTime: 'morning',
+			}),
+		} as never);
+		expect(res.status).toBe(200);
+		consoleSpy.mockRestore();
+	});
+
 	it('does not fail when name contains HTML special characters', async () => {
 		const consoleSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
 		const { POST } = await loadContact();

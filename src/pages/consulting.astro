@@ -1,5 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import AnimatedCard from '../components/AnimatedCard.tsx';
+import FadeIn from '../components/FadeIn.tsx';
 
 const topics = [
 	'Insurance billing workflows, documentation habits, and common denial patterns',
@@ -8,30 +10,87 @@ const topics = [
 	'Transitioning from insurance-based to private-pay or hybrid practice models',
 	'Operationalizing testing services — from referral pipeline to report delivery',
 	'Navigating PSYPACT, telehealth compliance, and multi-state practice logistics',
+	'EHR audits — identifying documentation gaps and billing inefficiencies',
+	'Adding and credentialing with new insurance payers',
+];
+
+const sessionTiers = [
+	{
+		duration: '30 Min',
+		price: '$150',
+		label: 'Focused Session',
+		description: 'Best for a single targeted question — billing setup, one EHR issue, or adding a payer.',
+	},
+	{
+		duration: '60 Min',
+		price: '$180',
+		label: 'Standard Session',
+		description: 'Most common choice for billing, credentialing, PSYPACT, or practice operations questions.',
+		featured: true,
+	},
+	{
+		duration: '90 Min',
+		price: '$250',
+		label: 'Extended Session',
+		description: 'Complex or multi-part situations — comprehensive EHR audits or multi-payer credentialing.',
+	},
 ];
 
 const facts = [
-	{ label: 'Format', value: 'Virtual consultation via secure video' },
+	{ label: 'Format', value: 'Virtual via secure video' },
 	{ label: 'Audience', value: 'Psychologists, LPAs, LPCAs, therapists' },
-	{ label: 'Focus', value: 'Billing, credentialing, and practice operations' },
-	{ label: 'Booking', value: 'By inquiry — tailored to your stage' },
+	{ label: 'Payment', value: 'Due at time of service' },
+	{ label: 'Accepts', value: 'Credit card, Zelle, Venmo' },
 ];
 ---
 
 <Layout
 	title="Clinician Consultations | Morningtide Consulting and Collective"
-	description="Consulting for clinicians on billing, insurance workflows, credentialing, practice operations, and PSYPACT logistics. Led by Dr. Heather Cornett."
+	description="Consulting sessions for clinicians on insurance billing, EHR audits, credentialing, payer setup, and PSYPACT. 30-min ($150), 60-min ($180), 90-min ($250). Insurance recoupment assistance available. Led by Dr. Heather Cornett."
 >
 	<main id="main-content" class="page-main">
 		<section class="hero-shell mx-auto max-w-6xl space-y-8">
 			<p class="eyebrow">Clinician Consultations</p>
 			<h1 class="max-w-4xl text-5xl leading-none text-(--color-ink) sm:text-6xl">Operational Consulting for Clinicians Who Want Experienced, Direct Guidance</h1>
 			<p class="max-w-3xl text-lg leading-8 text-(--color-muted)">
-				Consulting is grounded in day-to-day practice operations, including billing systems, credentialing timelines, and multi-state telehealth logistics.
+				Direct sessions on billing, insurance payer setup, EHR audits, credentialing, and multi-state telehealth logistics — grounded in day-to-day practice operations.
 			</p>
 		</section>
 
-		<section class="mx-auto mt-12 grid max-w-6xl gap-6 lg:grid-cols-[1fr_0.95fr]">
+		<!-- SESSION TIERS -->
+		<section class="mx-auto mt-12 max-w-6xl px-4 sm:px-6 lg:px-10" aria-labelledby="sessions-heading">
+			<FadeIn>
+				<p class="eyebrow">Session Rates</p>
+				<h2 id="sessions-heading" class="text-3xl leading-none text-(--color-ink)">Choose Your Session Length</h2>
+				<p class="mt-3 mb-8 max-w-2xl text-sm leading-7 text-(--color-muted)">
+					All sessions are paid at the time of service. <strong class="text-(--color-ink)">Credit card accepted.</strong>
+				</p>
+			</FadeIn>
+			<div class="grid gap-5 sm:grid-cols-3">
+				{sessionTiers.map((tier, i) => (
+					<AnimatedCard
+						index={i}
+						stagger={100}
+						className={`relative rounded-4xl p-7 ${tier.featured ? 'ring-2 ring-brand/50' : ''}`}
+					>
+						{tier.featured && (
+							<span class="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-accent px-4 py-1 text-[0.65rem] font-bold uppercase tracking-widest text-button-ink shadow-brand">
+								Most Popular
+							</span>
+						)}
+						<p class="text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-(--color-brand)">{tier.duration}</p>
+						<div class="mt-2 flex items-baseline gap-2">
+							<span class="text-3xl font-black text-(--color-ink)">{tier.price}</span>
+						</div>
+						<p class="mt-1 text-sm font-semibold text-(--color-ink)">{tier.label}</p>
+						<p class="mt-2 text-sm leading-6 text-(--color-muted)">{tier.description}</p>
+					</AnimatedCard>
+				))}
+			</div>
+		</section>
+
+		<!-- WHAT THIS COVERS + DETAILS -->
+		<section class="mx-auto mt-10 grid max-w-6xl gap-6 px-4 sm:px-6 lg:grid-cols-[1fr_0.95fr] lg:px-10">
 			<div class="premium-card rounded-4xl p-8">
 				<p class="eyebrow">What This Covers</p>
 				<h2 class="mt-4 text-4xl leading-none text-(--color-ink)">Practical Depth From Someone Who Runs It Daily</h2>
@@ -46,7 +105,7 @@ const facts = [
 			</div>
 
 			<div class="premium-card rounded-4xl p-8">
-				<p class="eyebrow">Consultation Details</p>
+				<p class="eyebrow">Session Details</p>
 				<div class="mt-6 grid gap-4 sm:grid-cols-2">
 					{facts.map((fact) => (
 						<div class="premium-card rounded-3xl p-5">
@@ -57,20 +116,51 @@ const facts = [
 				</div>
 				<div class="mt-6 rounded-4xl border border-(--color-line-soft) bg-(--color-section-tint) p-5">
 					<p class="text-sm font-semibold text-(--color-ink)">Tailored to You</p>
-					<p class="mt-2 text-sm leading-6 text-(--color-muted)">Consultations are structured around your specific bottleneck — whether that is credentialing strategy, billing efficiency, transitioning to private-pay, or building a testing arm. No cookie-cutter advice.</p>
+					<p class="mt-2 text-sm leading-6 text-(--color-muted)">Share your specific bottleneck in the inquiry form. Morningtide will reply within 1–2 business days to discuss fit, confirm a session length, and schedule the consultation. No cookie-cutter advice.</p>
 				</div>
 			</div>
 		</section>
 
-		<section class="cta-strip mx-auto mt-10 max-w-6xl">
+		<!-- INSURANCE RECOUPMENT -->
+		<section class="mx-auto mt-10 max-w-6xl px-4 sm:px-6 lg:px-10" aria-labelledby="recoupment-consulting-heading">
+			<div class="premium-card rounded-4xl p-8">
+				<p class="eyebrow">Insurance Recoupment</p>
+				<h2 id="recoupment-consulting-heading" class="mt-4 text-3xl leading-none text-(--color-ink)">Recoupment Assistance — No Upfront Charge</h2>
+				<p class="mt-4 max-w-2xl text-sm leading-7 text-(--color-muted)">
+					When an insurer demands money back through overpayment letters, retroactive adjustments, or audit findings, Morningtide can help review, dispute, and resolve those demands.
+				</p>
+				<div class="mt-6 grid gap-5 sm:grid-cols-3">
+					<div class="rounded-3xl border border-(--color-line-soft) bg-(--color-section-tint) p-5">
+						<p class="text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-(--color-brand)">Initial Charge</p>
+						<p class="mt-2 text-2xl font-black text-(--color-ink)">$0</p>
+						<p class="mt-1 text-xs text-(--color-muted)">No upfront cost</p>
+					</div>
+					<div class="rounded-3xl border border-(--color-line-soft) bg-(--color-section-tint) p-5">
+						<p class="text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-(--color-brand)">Fee</p>
+						<p class="mt-2 text-2xl font-black text-(--color-ink)">10%</p>
+						<p class="mt-1 text-xs text-(--color-muted)">Of amount recovered</p>
+					</div>
+					<div class="rounded-3xl border border-(--color-line-soft) bg-(--color-section-tint) p-5">
+						<p class="text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-(--color-brand)">Minimum</p>
+						<p class="mt-2 text-2xl font-black text-(--color-ink)">$200</p>
+						<p class="mt-1 text-xs text-(--color-muted)">Regardless of amount</p>
+					</div>
+				</div>
+				<p class="mt-5 text-sm text-(--color-muted)">
+					Scope and feasibility are discussed before work begins. <a class="font-semibold text-accent-text underline underline-offset-4 transition-colors hover:text-(--color-brand)" href="/pricing#recoupment-heading">See full recoupment details →</a>
+				</p>
+			</div>
+		</section>
+
+		<section class="cta-strip mx-auto mt-10 max-w-6xl px-4 sm:px-6 lg:px-10">
 			<div class="grid gap-8 lg:grid-cols-3">
 				<div>
 					<p class="eyebrow">Who This Is For</p>
-					<p class="mt-4 text-base leading-8 text-(--color-muted)">Clinicians at any stage — from early-career providers learning billing to experienced practitioners optimizing their practice operations or expanding into testing.</p>
+					<p class="mt-4 text-base leading-8 text-(--color-muted)">Clinicians at any stage — from early-career providers navigating billing to experienced practitioners optimizing operations or expanding into multi-state work.</p>
 				</div>
 				<div>
 					<p class="eyebrow">What Clinicians Get</p>
-					<p class="mt-4 text-base leading-8 text-(--color-muted)">Actionable guidance that you can implement immediately. No vague coaching — just direct answers from someone who has navigated the same systems.</p>
+					<p class="mt-4 text-base leading-8 text-(--color-muted)">Actionable guidance you can implement immediately. Direct answers from someone who has navigated the same systems.</p>
 				</div>
 				<div>
 					<p class="eyebrow">Next Step</p>

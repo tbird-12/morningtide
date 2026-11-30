@@ -11,12 +11,8 @@ interface NavItem {
 const navigation: NavItem[] = [
 	{ label: 'Consulting', href: '/consulting' },
 	{ label: 'Education', href: '/services/ceu-trainings' },
-	{ label: 'FAQ', href: '/faq' },
 	{ label: 'Pricing', href: '/pricing' },
 ];
-
-const leftNavigation = navigation.slice(0, 2);
-const rightNavigation = navigation.slice(2);
 
 const isActivePath = (currentPath: string, href: string) =>
 	currentPath === href || (href !== '/' && currentPath.startsWith(`${href}/`));
@@ -161,62 +157,55 @@ export default function Header({ currentPath }: { currentPath: string }) {
 
 	return (
 		<>
-			<header className="fixed top-0 left-0 right-0 z-60 border-b border-line-soft bg-header-bg backdrop-blur-xl md:sticky">
-				<div className="mx-auto hidden max-w-7xl px-4 py-4 md:block md:px-6 lg:px-8">
-					<div className="rounded-full border border-white/10 bg-[#0d0d13]/80 p-2 shadow-[0_20px_80px_rgba(138,92,246,0.22)] ring-1 ring-inset ring-white/5 backdrop-blur-2xl">
-						<div className="grid grid-cols-[1fr_auto_1fr] items-center gap-4">
-							<nav aria-label="Primary" className="flex items-center justify-start gap-2.5 pl-2">
-								{leftNavigation.map((item) => (
-									<a
-										key={item.href}
-										className={`inline-flex min-h-11 items-center rounded-full border border-transparent px-3 py-2 text-[0.7rem] font-semibold uppercase tracking-[0.18em] transition-all duration-200 hover:border-white/10 hover:bg-white/3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${isActivePath(currentPath, item.href) ? 'border-white/10 bg-white/4 text-ink' : 'text-muted'}`}
-										href={item.href}
-										aria-current={isActivePath(currentPath, item.href) ? 'page' : undefined}
-									>
-										{item.label}
-									</a>
-								))}
-							</nav>
+			<header className="sticky top-0 left-0 right-0 z-60 border-b border-line-soft bg-[#0d0d13]/95 backdrop-blur-xl">
+				{/* ── Desktop ── */}
+				<div className="mx-auto hidden max-w-7xl items-center justify-between px-4 py-3 md:flex md:px-6 lg:px-8">
+					{/* Logo + brand name */}
+					<a
+						href="/"
+						className="flex shrink-0 items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+						aria-label="Morningtide Consulting and Collective home"
+					>
+						<figure className="h-10 w-10 overflow-hidden rounded-xl border border-white/15 shadow-soft">
+							<img
+								src={logoLight.src}
+								alt="Morningtide Consulting and Collective Logo"
+								className="h-full w-full object-cover"
+								loading="eager"
+								fetchPriority="high"
+							/>
+						</figure>
+						<span className="text-sm font-black uppercase tracking-[0.22em] text-ink">Morningtide</span>
+					</a>
 
-							<a
-								className="group relative flex h-16 w-16 items-center justify-center rounded-full border border-white/10 bg-[#121218] p-2 shadow-[0_0_35px_rgba(167,139,250,0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_45px_rgba(167,139,250,0.45)]"
-								href="/"
-								aria-label="Morningtide Consulting and Collective home"
-							>
-								<span className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(167,139,250,0.45),rgba(167,139,250,0.12)_32%,transparent_70%)] opacity-90 group-hover:opacity-100" />
-								<figure className="relative h-full w-full overflow-hidden rounded-full border border-white/10 bg-black/20">
-									<img
-										src={logoLight.src}
-										alt="Morningtide Consulting and Collective Logo"
-										className="h-full w-full object-cover"
-										loading="eager"
-										fetchPriority="high"
-									/>
-								</figure>
-							</a>
-
-							<nav aria-label="Secondary" className="flex items-center justify-end gap-2.5 pr-2">
-								{rightNavigation.map((item) => (
-									<a
-										key={item.href}
-										className={`inline-flex min-h-11 items-center rounded-full border border-transparent px-3 py-2 text-[0.7rem] font-semibold uppercase tracking-[0.18em] transition-all duration-200 hover:border-white/10 hover:bg-white/3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${isActivePath(currentPath, item.href) ? 'border-white/10 bg-white/4 text-ink' : 'text-muted'}`}
-										href={item.href}
-										aria-current={isActivePath(currentPath, item.href) ? 'page' : undefined}
-									>
-										{item.label}
-									</a>
-								))}
+					{/* Nav links + CTA */}
+					<div className="flex items-center gap-1">
+						<nav aria-label="Primary" className="flex items-center gap-0.5">
+							{navigation.map((item) => (
 								<a
-									className="inline-flex min-h-11 items-center rounded-full bg-[linear-gradient(135deg,#a78bfa_0%,#d8b4fe_100%)] px-4 py-2.5 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-[#120f1d] shadow-[0_12px_30px_rgba(167,139,250,0.4)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_20px_36px_rgba(167,139,250,0.5)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-									href="/#contact"
+									key={item.href}
+									href={item.href}
+									className={`inline-flex min-h-9 items-center rounded-full px-4 py-2 text-[0.7rem] font-semibold uppercase tracking-[0.16em] transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+										isActivePath(currentPath, item.href)
+											? 'bg-white/8 text-ink'
+											: 'text-muted hover:bg-white/4 hover:text-ink'
+									}`}
+									aria-current={isActivePath(currentPath, item.href) ? 'page' : undefined}
 								>
-									Book a Consultation
+									{item.label}
 								</a>
-							</nav>
-						</div>
+							))}
+						</nav>
+						<a
+							href="/#contact"
+							className="ml-3 inline-flex min-h-9 items-center rounded-full bg-[linear-gradient(135deg,#a78bfa_0%,#d8b4fe_100%)] px-5 py-2 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-[#120f1d] shadow-[0_12px_30px_rgba(167,139,250,0.4)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_20px_36px_rgba(167,139,250,0.5)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+						>
+							Book a Consultation
+						</a>
 					</div>
 				</div>
 
+				{/* ── Mobile ── */}
 				<div className="md:hidden">
 					<div className="flex h-[calc(var(--header-height-mobile)+env(safe-area-inset-top,0px))] items-end px-3 pb-2">
 						<div className="flex h-[calc(var(--header-height-mobile)-0.5rem)] w-full items-center justify-between rounded-3xl border border-white/10 bg-[#0d1019]/90 px-3 shadow-[0_18px_45px_rgba(11,8,24,0.45)] ring-1 ring-inset ring-white/10 backdrop-blur-2xl">
@@ -225,7 +214,7 @@ export default function Header({ currentPath }: { currentPath: string }) {
 								href="/"
 								aria-label="Morningtide Consulting and Collective home"
 							>
-								<figure className="h-11 w-11 overflow-hidden rounded-2xl border border-white/15 shadow-soft">
+								<figure className="h-9 w-9 overflow-hidden rounded-xl border border-white/15 shadow-soft">
 									<img
 										src={logoLight.src}
 										alt="Morningtide Consulting and Collective Logo"
@@ -234,34 +223,30 @@ export default function Header({ currentPath }: { currentPath: string }) {
 										fetchPriority="high"
 									/>
 								</figure>
-								<div className="min-w-0">
-									<p className="text-base font-black uppercase tracking-[0.22em] text-ink">MCC</p>
-								</div>
+								<span className="text-sm font-black uppercase tracking-[0.22em] text-ink">Morningtide</span>
 							</a>
 
-							<div>
-								<button
-									type="button"
-										className="inline-flex min-h-11 min-w-21 items-center justify-center gap-2 rounded-full border border-white/10 bg-white/3 px-3 text-xs font-semibold uppercase tracking-[0.14em] text-ink transition-all duration-300 hover:border-white/20 hover:bg-white/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-									aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-									aria-expanded={mobileOpen}
-									aria-controls="mobile-navigation"
-									onClick={() => setMobileOpen((prev) => !prev)}
-								>
-									<span className="relative inline-flex h-4 w-4 flex-col items-center justify-center gap-1">
-										<span
-											className={`h-0.5 w-4 rounded-full bg-current transition-all duration-300 ${mobileOpen ? 'translate-y-1.5 rotate-45' : ''}`}
-										/>
-										<span
-											className={`h-0.5 w-4 rounded-full bg-current transition-all duration-300 ${mobileOpen ? 'opacity-0' : ''}`}
-										/>
-										<span
-											className={`h-0.5 w-4 rounded-full bg-current transition-all duration-300 ${mobileOpen ? '-translate-y-1.5 -rotate-45' : ''}`}
-										/>
-									</span>
-									Menu
-								</button>
-							</div>
+							<button
+								type="button"
+								className="inline-flex min-h-9 min-w-20 items-center justify-center gap-2 rounded-full border border-white/10 bg-white/3 px-3 text-xs font-semibold uppercase tracking-[0.14em] text-ink transition-all duration-300 hover:border-white/20 hover:bg-white/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+								aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+								aria-expanded={mobileOpen}
+								aria-controls="mobile-navigation"
+								onClick={() => setMobileOpen((prev) => !prev)}
+							>
+								<span className="relative inline-flex h-4 w-4 flex-col items-center justify-center gap-1">
+									<span
+										className={`h-0.5 w-4 rounded-full bg-current transition-all duration-300 ${mobileOpen ? 'translate-y-1.5 rotate-45' : ''}`}
+									/>
+									<span
+										className={`h-0.5 w-4 rounded-full bg-current transition-all duration-300 ${mobileOpen ? 'opacity-0' : ''}`}
+									/>
+									<span
+										className={`h-0.5 w-4 rounded-full bg-current transition-all duration-300 ${mobileOpen ? '-translate-y-1.5 -rotate-45' : ''}`}
+									/>
+								</span>
+								Menu
+							</button>
 						</div>
 					</div>
 				</div>

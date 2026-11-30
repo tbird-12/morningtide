@@ -70,46 +70,6 @@ const orgSchema = {
   priceRange: '$$',
 };
 
-const faqSchema = pathname.startsWith('/faq')
-  ? {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'What is MCC?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Morningtide Consulting and Collective (MCC) offers practice consulting and continuing education for mental health clinicians.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Who leads MCC?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Dr. Heather Cornett, Ph.D., LP, a licensed psychologist, former assistant professor, and multi-state practice owner.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'What services does MCC offer?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'MCC offers practice consulting (billing, credentialing, PSYPACT navigation) and continuing education trainings on ADHD and autism assessment.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'How is pricing determined?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Pricing is tailored to scope, audience size, and format. Consulting and CEU trainings are quoted based on each clinician or organization\'s needs.',
-          },
-        },
-      ],
-    }
-  : undefined;
 ---
 
 <meta name="description" content={description} />
@@ -133,4 +93,3 @@ const faqSchema = pathname.startsWith('/faq')
 {imageUrl && <meta name="twitter:image:alt" content={title} />}
 
 <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
-{faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}

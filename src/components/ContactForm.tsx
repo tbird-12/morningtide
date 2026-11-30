@@ -7,6 +7,8 @@ interface FormState {
 	email: string;
 	practice: string;
 	service: string;
+	preferredDate: string;
+	preferredTime: string;
 	message: string;
 }
 
@@ -33,6 +35,31 @@ function validate(f: FormState): FormErrors {
 const inputBase =
 	'w-full rounded-2xl border bg-surface px-4 py-3 text-sm text-ink placeholder:text-muted transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-0';
 
+const serviceOptions = [
+	{ value: '', label: 'Select a service…' },
+	{ value: '30min', label: '30-Min Session — $150 (Billing / EHR / Payer Setup)', rate: '$150' },
+	{ value: '60min', label: '60-Min Session — $180 (Standard Consultation)', rate: '$180' },
+	{ value: '90min', label: '90-Min Session — $250 (Complex / Multi-Payer)', rate: '$250' },
+	{ value: 'recoupment', label: 'Insurance Recoupment Assistance (10%, $200 min)', rate: null },
+	{ value: 'ceu', label: 'CEU Training', rate: null },
+	{ value: 'consulting', label: 'General Practice Consulting', rate: null },
+	{ value: 'other', label: 'Other / Not Sure Yet', rate: null },
+];
+
+const timeOptions = [
+	{ value: '', label: 'No preference' },
+	{ value: 'morning', label: 'Morning (8 am – 12 pm ET)' },
+	{ value: 'afternoon', label: 'Afternoon (12 pm – 5 pm ET)' },
+	{ value: 'evening', label: 'Evening (5 pm – 7 pm ET)' },
+];
+
+function getRateNote(service: string): string | null {
+	const opt = serviceOptions.find((o) => o.value === service);
+	if (opt?.rate) return `Rate: ${opt.rate} — due at time of service. Credit card accepted.`;
+	if (service === 'recoupment') return 'No upfront charge. 10% of amount recovered, $200 minimum.';
+	return null;
+}
+
 export default function ContactForm() {
 	const uid = useId();
 	const id = (field: string) => `${uid}-${field}`;
@@ -42,6 +69,8 @@ export default function ContactForm() {
 		email: '',
 		practice: '',
 		service: '',
+		preferredDate: '',
+		preferredTime: '',
 		message: '',
 	});
 	const [errors, setErrors] = useState<FormErrors>({});
@@ -103,11 +132,14 @@ export default function ContactForm() {
 				</span>
 				<h3 className="text-xl font-semibold text-ink">Message received!</h3>
 				<p className="max-w-xs text-sm leading-6 text-muted">
-					Thank you for reaching out. We typically reply within 1–2 business days.
+					Thank you for reaching out. We typically reply within 1–2 business days to confirm your session.
 				</p>
 			</div>
 		);
 	}
+
+	const rateNote = getRateNote(form.service);
+	const showScheduler = ['30min', '60min', '90min'].includes(form.service);
 
 	return (
 		<form onSubmit={handleSubmit} noValidate className="space-y-4" aria-label="Contact inquiry form">
@@ -190,14 +222,57 @@ export default function ContactForm() {
 						onChange={handleChange}
 						className={`${inputBase} border-line hover:border-brand appearance-none`}
 					>
-						<option value="">Select a service…</option>
-						<option value="consulting">Practice Consulting</option>
-						<option value="ceu">CEU Training</option>
-						<option value="both">Both</option>
-						<option value="other">Something else</option>
+						{serviceOptions.map((opt) => (
+							<option key={opt.value} value={opt.value}>{opt.label}</option>
+						))}
 					</select>
+					{rateNote && (
+						<p className="mt-1.5 text-xs font-medium text-brand/80">{rateNote}</p>
+					)}
 				</div>
 			</div>
+
+			{/* Appointment scheduler — shown for timed sessions */}
+			{showScheduler && (
+				<div className="rounded-2xl border border-brand/20 bg-brand/5 p-4 space-y-3">
+					<p className="text-xs font-semibold uppercase tracking-wide text-brand">Preferred Appointment</p>
+					<div className="grid gap-4 sm:grid-cols-2">
+						<div>
+							<label htmlFor={id('preferredDate')} className="mb-1.5 block text-xs font-semibold text-muted">
+								Preferred Date
+							</label>
+							<input
+								id={id('preferredDate')}
+								name="preferredDate"
+								type="date"
+								value={form.preferredDate}
+								onChange={handleChange}
+								min={new Date().toISOString().split('T')[0]}
+								className={`${inputBase} border-line hover:border-brand`}
+							/>
+						</div>
+						<div>
+							<label htmlFor={id('preferredTime')} className="mb-1.5 block text-xs font-semibold text-muted">
+								Preferred Time Window
+							</label>
+							<select
+								id={id('preferredTime')}
+								name="preferredTime"
+								value={form.preferredTime}
+								onChange={handleChange}
+								className={`${inputBase} border-line hover:border-brand appearance-none`}
+							>
+								{timeOptions.map((opt) => (
+									<option key={opt.value} value={opt.value}>{opt.label}</option>
+								))}
+							</select>
+						</div>
+					</div>
+					<p className="text-[0.68rem] text-muted/70">
+						We'll confirm availability by email within 1–2 business days.
+					</p>
+				</div>
+			)}
 
 			{/* Message */}
 			<div>
@@ -224,7 +299,7 @@ export default function ContactForm() {
 			</div>
 
 			{status === 'error' && (
-					<p role="alert" aria-live="assertive" className="rounded-2xl border border-red-900/50 bg-red-950/40 px-4 py-3 text-sm text-red-300">
+				<p role="alert" aria-live="assertive" className="rounded-2xl border border-red-900/50 bg-red-950/40 px-4 py-3 text-sm text-red-300">
 					Something went wrong. Please email us directly at{' '}
 					<a href={`mailto:${CONTACT_EMAIL}`} className="underline">
 						{CONTACT_EMAIL}
@@ -241,18 +316,9 @@ export default function ContactForm() {
 			>
 				{status === 'submitting' ? (
 					<>
-						<svg
-							className="h-4 w-4 animate-spin"
-							viewBox="0 0 24 24"
-							fill="none"
-							aria-hidden="true"
-						>
+						<svg className="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
 							<circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" className="opacity-25" />
-							<path
-								fill="currentColor"
-								className="opacity-75"
-								d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
-							/>
+							<path fill="currentColor" className="opacity-75" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
 						</svg>
 						Sending…
 					</>
