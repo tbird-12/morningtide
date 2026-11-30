@@ -2,24 +2,18 @@
 import { socialMedia, contactInfo, logoConfig, clinicalServicesUrl } from '../data/socialMedia';
 import logoLight from '../assets/logo-light.jpg';
 
-const services = [
-	{ label: 'Consulting', href: '/consulting' },
-	{ label: 'CEU Trainings', href: '/services/ceu-trainings' },
-];
-
-const practice = [
-	{ label: 'About Dr. Cornett', href: '/about' },
+const explore = [
+	{ label: 'Consulting & Training', href: '/consulting' },
 	{ label: 'Pricing & Payment', href: '/pricing' },
+	{ label: 'About Dr. Cornett', href: '/#about' },
 ];
 
 const year = new Date().getFullYear();
 
 // Inline SVG paths per platform — avoids brittle createLucideIcon deep import
 const socialIcons: Record<string, string> = {
-	twitter: '<path d="M18 6L6 18M6 6l12 12"/>',
 	linkedin: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 10v6"/><path d="M12 16v-3a2 2 0 0 1 4 0v3"/><path d="M12 10v6"/><circle cx="8" cy="8" r="1"/>',
 	facebook: '<path d="M18 2h-3a6 6 0 0 0-6 6v3H7v4h2v8h4v-8h3l1-4h-4V8a2 2 0 0 1 2-2h1z"/>',
-	instagram: '<rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>',
 };
 ---
 
@@ -43,30 +37,17 @@ const socialIcons: Record<string, string> = {
 			<div class="space-y-4 pt-1">
 				<h2 class="text-3xl font-bold leading-none text-ink">Morningtide Consulting and Collective</h2>
 				<p class="max-w-md text-base leading-7 text-muted">
-					Consulting and continuing education for mental health clinicians.
+					Clinical consultation, assessment training, and practice-operations guidance for mental health clinicians.
 				</p>
 			</div>
 		</div>
 
-		<!-- Four-column navigation grid -->
-		<div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-			<!-- Services -->
-			<nav aria-label="Services" class="space-y-3">
-				<p class="text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-brand">Services</p>
-				{services.map(link => (
-					<a
-						href={link.href}
-						class="block py-2 text-sm font-semibold text-muted transition-all duration-200 hover:translate-x-1 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-					>
-						{link.label}
-					</a>
-				))}
-			</nav>
-
-			<!-- Practice -->
-			<nav aria-label="Practice" class="space-y-3">
-				<p class="text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-brand">Practice</p>
-				{practice.map(link => (
+		<!-- Balanced three-column navigation grid -->
+		<div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+			<!-- Explore -->
+			<nav aria-label="Explore" class="space-y-3">
+				<p class="text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-brand">Explore</p>
+				{explore.map(link => (
 					<a
 						href={link.href}
 						class="block py-2 text-sm font-semibold text-muted transition-all duration-200 hover:translate-x-1 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
@@ -116,9 +97,9 @@ const socialIcons: Record<string, string> = {
 				<p class="py-2 text-sm font-semibold text-muted">{contactInfo.locationDisplay}</p>
 			</nav>
 
-			<!-- Social -->
+			<!-- Connect -->
 			<div class="space-y-3">
-				<p class="text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-brand">Follow</p>
+				<p class="text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-brand">Connect</p>
 				<div class="flex items-center gap-3">
 					{socialMedia.map(social => (
 						<a
@@ -142,7 +123,7 @@ const socialIcons: Record<string, string> = {
 						</a>
 					))}
 				</div>
-				<p class="text-xs leading-5 text-muted">{contactInfo.email}</p>
+				<p class="max-w-xs pt-1 text-sm leading-6 text-muted">Follow Morningtide for clinical, education, and private-practice updates.</p>
 			</div>
 		</div>
 	</div>

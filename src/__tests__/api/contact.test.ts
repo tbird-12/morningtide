@@ -111,6 +111,24 @@ describe('POST /api/contact — validation', () => {
 		consoleSpy.mockRestore();
 	});
 
+	it('accepts an established-client follow-up selection', async () => {
+		const consoleSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
+		const { POST } = await loadContact();
+		const res = await POST({
+			request: makeRequest({
+				name: 'Dana',
+				email: 'dana@example.com',
+				message: 'Continue our prior practice-operations work.',
+				service: 'followup',
+				consultationFocus: 'practice-operations',
+				preferredDate: '2026-12-15',
+				preferredTime: 'afternoon',
+			}),
+		} as never);
+		expect(res.status).toBe(200);
+		consoleSpy.mockRestore();
+	});
+
 	it('does not fail when name contains HTML special characters', async () => {
 		const consoleSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
 		const { POST } = await loadContact();

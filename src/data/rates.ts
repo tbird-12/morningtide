@@ -10,7 +10,7 @@ export const rates = {
 			currency: 'USD',
 			duration: '30 minutes',
 			description:
-				'Focused session for a targeted question — insurance billing, EHR audit, or insurance payer setup.',
+				'Focused consultation for one clinical, assessment, administrative, or private-practice question.',
 			paymentNote: 'Due at time of service. Credit card accepted.',
 		},
 		sixtyMin: {
@@ -19,7 +19,7 @@ export const rates = {
 			currency: 'USD',
 			duration: '60 minutes',
 			description:
-				'Standard consultation covering billing workflows, credentialing strategy, or practice operations.',
+				'Standard consultation for case review, assessment interpretation, credentialing, or practice operations.',
 			paymentNote: 'Due at time of service. Credit card accepted.',
 		},
 		ninetyMin: {
@@ -28,7 +28,16 @@ export const rates = {
 			currency: 'USD',
 			duration: '90 minutes',
 			description:
-				'Extended session for complex billing situations, comprehensive EHR audits, or multi-payer credentialing.',
+				'Extended consultation for complex cases, multi-measure interpretation, or broad practice and revenue reviews.',
+			paymentNote: 'Due at time of service. Credit card accepted.',
+		},
+		followUp: {
+			name: 'Established-Client Follow-Up',
+			price: 150,
+			currency: 'USD',
+			duration: '60 minutes',
+			description:
+				'One-hour follow-up for established clients continuing or combining prior consultation topics.',
 			paymentNote: 'Due at time of service. Credit card accepted.',
 		},
 	},
@@ -44,7 +53,7 @@ export const rates = {
 	ceuTrainings: {
 		name: 'CEU Training Programs',
 		currency: 'USD',
-		description: 'Continuing education for clinicians on ADHD and autism assessment. Quoted by audience and format.',
+		description: 'Continuing education for clinicians on cases, differential diagnosis, assessment administration and interpretation, ADHD, autism, and high-masking adults.',
 		minHours: 3,
 		maxHours: 30,
 	},

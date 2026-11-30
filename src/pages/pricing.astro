@@ -3,31 +3,36 @@ import Layout from '../layouts/Layout.astro';
 import FadeIn from '../components/FadeIn.tsx';
 import AnimatedText from '../components/AnimatedText.tsx';
 import AnimatedCard from '../components/AnimatedCard.tsx';
+import { rates } from '../data';
+
+const { insuranceRecoupment } = rates;
 
 const sessionTiers = [
 	{
 		duration: '30 Min',
-		price: '$150',
+		price: `$${rates.clinicianSessions.thirtyMin.price}`,
 		label: 'Focused Session',
-		description: 'Ideal for a targeted question: insurance billing setup, a specific EHR workflow, or adding a single insurance payer.',
-		uses: ['Insurance billing question', 'EHR audit (single issue)', 'Insurance payer setup'],
+		description: 'A focused clinical, assessment, administrative, or business question with one clear decision point.',
+		uses: ['Case or diagnostic question', 'Assessment interpretation question', 'Credentialing, staffing, or revenue question'],
 	},
 	{
 		duration: '60 Min',
-		price: '$180',
+		price: `$${rates.clinicianSessions.sixtyMin.price}`,
 		label: 'Standard Consultation',
-		description: 'The most common choice — covers billing workflows, credentialing strategy, PSYPACT navigation, or practice operations in depth.',
-		uses: ['Billing workflow review', 'Credentialing strategy', 'PSYPACT / telehealth setup'],
+		description: 'A standard consultation for case formulation, assessment review, credentialing, or a defined operations workflow.',
+		uses: ['High-masking or differential diagnosis review', 'Multi-source assessment interpretation', 'Payer, hiring, or revenue workflow review'],
 		featured: true,
 	},
 	{
 		duration: '90 Min',
-		price: '$250',
+		price: `$${rates.clinicianSessions.ninetyMin.price}`,
 		label: 'Extended Session',
-		description: 'For complex or multi-part situations — comprehensive EHR audits, multi-payer credentialing, or practice-wide systems overhaul.',
-		uses: ['Comprehensive EHR audit', 'Multi-payer credentialing', 'Practice systems overhaul'],
+		description: 'Extended time for complex case consultation or a broad, multi-part review of clinical-assessment or practice systems.',
+		uses: ['Complex case and assessment integration', 'Comprehensive EHR or revenue audit', 'Practice structure and administrative review'],
 	},
 ];
+
+const followUpRate = rates.clinicianSessions.followUp;
 
 const ceuDetails = [
 	{ label: 'Format', value: 'Virtual or on-site' },
@@ -36,19 +41,11 @@ const ceuDetails = [
 	{ label: 'Custom', value: 'Tailored programs available' },
 ];
 
-const consultingServices = [
-	'Billing workflows and denial management',
-	'Credentialing and paneling strategy',
-	'PSYPACT navigation and multi-state logistics',
-	'Practice systems: intake, scheduling, consent',
-	'Transitioning to private pay or hybrid models',
-	'Building and operationalizing a testing arm',
-];
 ---
 
 <Layout
 	title="Pricing | Morningtide Consulting and Collective"
-	description="Transparent pricing for clinician consulting sessions at Morningtide. 30-min ($150), 60-min ($180), and 90-min ($250) sessions for insurance billing, EHR audits, credentialing, and more. Insurance recoupment assistance at 10%."
+	description="30-minute, 60-minute, and 90-minute clinical and private-practice consultation sessions for case consultation, assessments, credentialing, staffing, payer rates, revenue, and administration."
 >
 	<main id="main-content" class="page-main">
 		<section class="hero-shell mx-auto max-w-6xl space-y-8">
@@ -65,7 +62,7 @@ const consultingServices = [
 			/>
 			<FadeIn delay={400}>
 				<p class="max-w-3xl text-lg leading-8 text-muted">
-					Three session lengths for direct consulting, plus insurance recoupment assistance and CEU training programs. All rates are transparent — no hidden fees.
+					The same transparent session lengths support two distinct scopes: credential-informed clinical consultation and experience-based private-practice operations guidance.
 				</p>
 			</FadeIn>
 		</section>
@@ -76,7 +73,7 @@ const consultingServices = [
 				<p class="eyebrow">Clinician Sessions</p>
 				<h2 id="sessions-heading" class="text-4xl leading-none text-ink sm:text-5xl">Choose the Right Session Length</h2>
 				<p class="mt-4 max-w-2xl text-base leading-8 text-muted">
-					Sessions cover insurance billing, EHR audits, credentialing, payer setup, PSYPACT, and practice operations. <strong class="text-ink font-semibold">Payment is due at the time of service. Credit card accepted.</strong>
+					Clinical sessions cover cases, high-masking presentations, differential diagnosis, assessment administration, and interpretation. Practice-operations sessions cover credentialing, administration, staffing, payer rates, revenue, websites, SEO, hosting, AI, and agency escalation. Services may be mixed and matched within a session.
 				</p>
 			</FadeIn>
 
@@ -117,9 +114,25 @@ const consultingServices = [
 				))}
 			</div>
 
+			<FadeIn delay={150}>
+				<div class="premium-card flex flex-col gap-5 rounded-4xl p-7 sm:flex-row sm:items-center sm:justify-between">
+					<div>
+						<p class="eyebrow">Established Clients</p>
+						<h3 class="mt-3 text-2xl font-semibold text-ink">One-Hour Follow-Up Sessions</h3>
+						<p class="mt-2 max-w-2xl text-sm leading-6 text-muted">
+							Schedule one or multiple follow-ups to continue earlier work or combine related clinical and practice-operations topics as implementation progresses.
+						</p>
+					</div>
+					<div class="shrink-0 sm:text-right">
+						<p class="text-3xl font-black text-ink">${followUpRate.price}</p>
+						<p class="text-sm text-muted">per {followUpRate.duration} follow-up</p>
+					</div>
+				</div>
+			</FadeIn>
+
 			<FadeIn delay={200}>
-				<div class="rounded-3xl border border-line-soft bg-section-tint p-5 text-sm text-muted leading-6">
-					<strong class="text-ink">Payment policy:</strong> All sessions are paid at the time of service. Credit card is accepted. No refunds after the session begins.
+				<div class="space-y-3 rounded-3xl border border-line-soft bg-section-tint p-5 text-sm text-muted leading-6">
+					<p><strong class="text-ink">Scope policy:</strong> Clinical consultation supports the treating or evaluating clinician's work and does not replace supervision. Guidance on S-corps, sole proprietorships, 1099/W-2 classification, tax, accounting, technology, AI, regulatory, or legal matters is generalist practice experience—not legal, tax, accounting, cybersecurity, compliance, or technology advice. Agency and payer requirements must be confirmed directly with the relevant organization.</p>
 				</div>
 			</FadeIn>
 		</section>
@@ -144,11 +157,11 @@ const consultingServices = [
 						</li>
 						<li class="flex gap-3">
 							<span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-(--color-brand)"></span>
-							<span><strong class="text-ink">10% of the amount recouped.</strong> If we recover $3,000 from a demand, the fee is $300.</span>
+							<span><strong class="text-ink">{insuranceRecoupment.ratePercent}% of the amount recouped.</strong> If we recover $3,000 from a demand, the fee is ${3_000 * insuranceRecoupment.ratePercent / 100}.</span>
 						</li>
 						<li class="flex gap-3">
 							<span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-(--color-brand)"></span>
-							<span><strong class="text-ink">$200 minimum fee</strong> applies regardless of the amount recovered.</span>
+							<span><strong class="text-ink">${insuranceRecoupment.minimumFee} minimum fee</strong> applies regardless of the amount recovered.</span>
 						</li>
 						<li class="flex gap-3">
 							<span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-(--color-brand)"></span>
@@ -188,7 +201,7 @@ const consultingServices = [
 		<section class="mx-auto mt-14 max-w-6xl space-y-6 px-4 sm:px-6 lg:px-10" aria-labelledby="ceu-pricing-heading">
 			<FadeIn>
 				<p class="eyebrow">CEU Trainings</p>
-				<h2 id="ceu-pricing-heading" class="text-4xl leading-none text-ink sm:text-5xl">Quoted After Reviewing Your Goals</h2>
+				<h2 id="ceu-pricing-heading" class="text-4xl leading-none text-ink sm:text-5xl">Custom Training Quotes</h2>
 				<p class="mt-4 max-w-2xl text-base leading-8 text-muted">
 					CEU training pricing is based on audience size, delivery format (virtual or on-site), and the level of customization required. Reach out with your training goals and we'll provide a quote.
 				</p>
@@ -205,20 +218,9 @@ const consultingServices = [
 
 			<FadeIn delay={200}>
 				<div class="premium-card rounded-4xl p-8">
-					<p class="eyebrow">Available Trainings</p>
-					<div class="mt-4 grid gap-6 sm:grid-cols-2">
-						<div>
-							<h3 class="text-xl font-semibold text-ink">ADHD Assessment</h3>
-							<p class="mt-2 text-sm leading-7 text-muted">A deep dive into evidence-based ADHD evaluation methodology for clinicians working with children, adolescents, and adults. Includes current diagnostic frameworks and practical tools for immediate clinical use.</p>
-						</div>
-						<div>
-							<h3 class="text-xl font-semibold text-ink">Autism Testing & Evaluation</h3>
-							<p class="mt-2 text-sm leading-7 text-muted">Covers autism assessment methodology, neuro-affirming frameworks, and practical application across the lifespan. Designed for clinicians who want to expand or refine their diagnostic toolkit.</p>
-						</div>
-					</div>
-					<div class="mt-6 border-t border-(--color-line-soft) pt-6">
-						<p class="text-sm text-muted">Trainings can be tailored for organizations, group practices, or graduate programs. <a class="font-semibold text-accent-text underline underline-offset-4 transition-colors duration-200 hover:text-(--color-brand) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-brand)" href="/services/ceu-trainings">Learn more about CEU trainings →</a></p>
-					</div>
+					<p class="eyebrow">What Determines the Quote</p>
+					<p class="mt-4 text-sm leading-7 text-muted">Quote inputs include audience size, preparation time, delivery length, virtual or on-site format, customization, and travel when applicable. Program scope and payment schedule are confirmed before booking.</p>
+					<p class="mt-5 text-sm text-muted"><a class="font-semibold text-accent-text underline underline-offset-4 transition-colors duration-200 hover:text-(--color-brand) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-brand)" href="/consulting#clinical-training">Review training topics →</a></p>
 				</div>
 			</FadeIn>
 		</section>
@@ -253,7 +255,7 @@ const consultingServices = [
 				<div class="grid gap-8 lg:grid-cols-3">
 					<div>
 						<p class="eyebrow">Not Sure Which Scope?</p>
-						<p class="mt-4 text-base leading-8 text-muted">Describe your billing, payer, EHR, credentialing, or training needs. Heather will help determine the right session length or custom engagement.</p>
+						<p class="mt-4 text-base leading-8 text-muted">Describe whether your question is clinical (case, diagnosis, assessment) or operational (credentialing, staffing, structure, revenue), and Heather will help determine the right scope.</p>
 					</div>
 					<div>
 						<p class="eyebrow">Ready to Book?</p>

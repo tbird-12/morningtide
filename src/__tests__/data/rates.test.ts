@@ -9,7 +9,7 @@ describe('rates', () => {
 	});
 
 	describe('clinicianSessions', () => {
-		const tiers = ['thirtyMin', 'sixtyMin', 'ninetyMin'] as const;
+		const tiers = ['thirtyMin', 'sixtyMin', 'ninetyMin', 'followUp'] as const;
 
 		it.each(tiers)('%s has a positive price', (key) => {
 			expect(rates.clinicianSessions[key].price).toBeGreaterThan(0);
@@ -23,6 +23,13 @@ describe('rates', () => {
 			const { thirtyMin, sixtyMin, ninetyMin } = rates.clinicianSessions;
 			expect(thirtyMin.price).toBeLessThan(sixtyMin.price);
 			expect(sixtyMin.price).toBeLessThan(ninetyMin.price);
+		});
+
+		it('follow-up is a 60-minute session at $150 for established clients', () => {
+			const { followUp } = rates.clinicianSessions;
+			expect(followUp.price).toBe(150);
+			expect(followUp.duration).toBe('60 minutes');
+			expect(followUp.description).toMatch(/established clients/i);
 		});
 
 		it.each(tiers)('%s has a paymentNote', (key) => {

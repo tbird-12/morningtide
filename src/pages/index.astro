@@ -24,16 +24,23 @@ const credentials = [
 
 const serviceCards = [
 	{
-		title: 'Practice Consulting',
-		description: 'Direct operational support on billing workflows, credentialing strategy, PSYPACT navigation, and the practice systems that actually sustain a clinical business.',
+		title: 'Clinical Consultation',
+		description: 'Credential-informed case consultation and assessment support for high-masking adults, differential diagnosis, test administration, and interpretation.',
+		href: '/consulting#clinical-consultation',
+		icon: Shield,
+		cta: 'Explore clinical consultation',
+	},
+	{
+		title: 'Practice Operations',
+		description: 'Experience-based guidance on credentialing, private practice systems, staffing, payer rate increases, revenue audits, and practice finances.',
 		href: '/consulting',
 		icon: Briefcase,
-		cta: 'Explore consulting',
+		cta: 'Explore practice consulting',
 	},
 	{
 		title: 'CEU Trainings',
-		description: 'Continuing education on ADHD and autism assessment — designed for immediate clinical application so what you learn is useful the next time you see a client.',
-		href: '/services/ceu-trainings',
+		description: 'Clinical education on ADHD, autism, high-masking adults, differential diagnosis, case consultation, assessment administration, and interpretation.',
+		href: '/consulting#clinical-training',
 		icon: BookOpen,
 		cta: 'Browse trainings',
 	},
@@ -42,11 +49,11 @@ const serviceCards = [
 const differentiators = [
 	{
 		title: 'Grounded in Active Practice',
-		description: 'Advice shaped by the real systems and challenges of running a multi-state practice — not a theoretical model.',
+		description: 'Clinical insight and business guidance shaped by an active multi-state assessment and private practice — not a theoretical model.',
 	},
 	{
-		title: 'Direct, No-Fluff Guidance',
-		description: 'Clear answers on billing, credentialing, PSYPACT, and the operational questions clinicians actually face.',
+		title: 'Clear Scope',
+		description: 'Credentialed clinical consultation is separated from generalist practice-operations guidance, so you know the expertise behind each service.',
 	},
 	{
 		title: 'CEUs That Transfer',
@@ -56,9 +63,10 @@ const differentiators = [
 
 const populations = [
 	'Solo practitioners and group practices',
-	'Clinicians transitioning to private pay',
+	'Clinicians building an assessment practice',
 	'Multi-state and telehealth practices',
-	'Clinicians building a testing arm',
+	'Practice owners managing administrative growth',
+	'Clinicians evaluating hiring and business structure',
 	'Community mental health agencies',
 	'Graduate training programs',
 ];
@@ -67,7 +75,7 @@ const resourceCards = [
 	{
 		icon: Tag,
 		title: 'Pricing',
-		description: 'Transparent information on consulting rates, CEU training costs, and payment options.',
+		description: 'Session lengths, recoupment fees, training quotes, and payment terms in one place.',
 		href: '/pricing',
 		cta: 'View pricing',
 	},
@@ -83,7 +91,7 @@ const resourceCards = [
 
 <Layout
 	title="Practice Consulting and CEU Trainings for Clinicians | Morningtide Consulting and Collective"
-	description="Starting or growing a private practice is hard. Morningtide helps clinicians navigate billing, credentialing, PSYPACT, and continuing education — led by Dr. Heather Cornett, licensed psychologist."
+	description="Clinical consultation, assessment training, and private practice guidance for mental health clinicians—from high-masking adults and differential diagnosis to credentialing, staffing, billing, and revenue systems."
 >
 	<main id="main-content" class="page-main">
 
@@ -105,7 +113,7 @@ const resourceCards = [
 				/>
 				<FadeIn delay={600}>
 					<p class="mt-8 max-w-3xl text-lg leading-8 text-muted sm:text-xl">
-						Billing systems, credentialing, PSYPACT, practice operations — new clinicians hit all of it at once with no roadmap. Morningtide exists to change that, with direct guidance from someone who has built and run it herself.
+						Clinical questions and business decisions require different kinds of expertise. Morningtide pairs credentialed consultation on assessment and diagnosis with practical, experience-based guidance on running a sustainable private practice.
 					</p>
 				</FadeIn>
 				<FadeIn delay={950}>
@@ -154,7 +162,7 @@ const resourceCards = [
 						Dr. Cornett served as an Assistant Professor in Departments of Psychology, teaching graduate and postdoctoral students in assessment, psychopathology, and child psychology — while maintaining an active clinical practice throughout.
 					</p>
 					<p class="mt-4 text-base leading-8 text-muted">
-						She later transitioned to a full-time multi-state private practice, building operational systems for billing, credentialing, PSYPACT navigation, and telehealth logistics from the ground up. That hands-on experience now drives her consulting and training work with other clinicians.
+						She later transitioned to a full-time multi-state private practice, building operational systems for billing, credentialing, staffing, revenue review, telehealth, and administration from the ground up. Her clinical credentials support case and assessment consultation; her practice-owner experience supports the separate, generalist operations guidance.
 					</p>
 					<p class="mt-6 text-sm text-muted">
 						For clinical services including psychological evaluations, visit
@@ -176,7 +184,7 @@ const resourceCards = [
 					<p class="eyebrow">Who She Helps</p>
 					<h2 id="clients-heading" class="max-w-2xl text-4xl leading-none text-ink sm:text-5xl">Clinicians at Every Stage</h2>
 					<p class="mt-4 mb-8 max-w-2xl text-base leading-8 text-muted">
-						From brand-new providers navigating their first credentialing application to seasoned practitioners untangling a billing mess or expanding into multi-state work.
+						From clinicians refining diagnostic and assessment skills to practice owners navigating credentialing, staffing, business structure, payer rates, and revenue systems.
 					</p>
 				</FadeIn>
 				<FadeIn delay={200}>
@@ -194,12 +202,12 @@ const resourceCards = [
 			<div class="mx-auto w-full max-w-6xl space-y-10 px-4 sm:px-6 lg:px-10">
 				<FadeIn>
 					<p class="eyebrow">What Heather Offers</p>
-					<h2 id="services-heading" class="text-4xl leading-none text-ink sm:text-5xl">Two Ways to Work Together</h2>
+					<h2 id="services-heading" class="text-4xl leading-none text-ink sm:text-5xl">Three Ways to Work Together</h2>
 					<p class="mt-4 max-w-2xl text-base leading-8 text-muted">
-						Consulting and continuing education that connect directly to the realities of clinical practice.
+						Clinical consultation, private practice operations, and continuing education—with each service clearly framed around the experience supporting it.
 					</p>
 				</FadeIn>
-				<div class="grid gap-6 lg:grid-cols-2">
+				<div class="grid gap-6 lg:grid-cols-3">
 					{serviceCards.map((service, i) => {
 						const Icon = service.icon;
 						return (
@@ -278,7 +286,7 @@ const resourceCards = [
 								<p class="eyebrow">Ready to work together?</p>
 								<h2 class="text-4xl leading-none text-ink sm:text-5xl">Let's talk about your practice needs.</h2>
 								<p class="text-base leading-8 text-muted">
-									Whether you need consulting on billing, credentialing, or PSYPACT — or you're interested in a CEU training — reach out and Heather will follow up to discuss the right next step.
+									Reach out for clinical case or assessment consultation, private-practice operations guidance, or CEU training. Heather will follow up to identify the appropriate scope and next step.
 								</p>
 							</div>
 							<div class="space-y-3 pt-2">

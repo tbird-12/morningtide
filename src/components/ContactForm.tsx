@@ -1,4 +1,5 @@
 import { useState, useCallback, useId } from 'react';
+import { rates } from '../data';
 
 const CONTACT_EMAIL = 'info@morningtidecc.com';
 
@@ -7,6 +8,7 @@ interface FormState {
 	email: string;
 	practice: string;
 	service: string;
+	consultationFocus: string;
 	preferredDate: string;
 	preferredTime: string;
 	message: string;
@@ -37,13 +39,21 @@ const inputBase =
 
 const serviceOptions = [
 	{ value: '', label: 'Select a service…' },
-	{ value: '30min', label: '30-Min Session — $150 (Billing / EHR / Payer Setup)', rate: '$150' },
-	{ value: '60min', label: '60-Min Session — $180 (Standard Consultation)', rate: '$180' },
-	{ value: '90min', label: '90-Min Session — $250 (Complex / Multi-Payer)', rate: '$250' },
-	{ value: 'recoupment', label: 'Insurance Recoupment Assistance (10%, $200 min)', rate: null },
+	{ value: '30min', label: `30-Min Consultation — $${rates.clinicianSessions.thirtyMin.price}`, rate: `$${rates.clinicianSessions.thirtyMin.price}` },
+	{ value: '60min', label: `60-Min Consultation — $${rates.clinicianSessions.sixtyMin.price}`, rate: `$${rates.clinicianSessions.sixtyMin.price}` },
+	{ value: '90min', label: `90-Min Consultation — $${rates.clinicianSessions.ninetyMin.price}`, rate: `$${rates.clinicianSessions.ninetyMin.price}` },
+	{ value: 'followup', label: `Established-Client 60-Min Follow-Up — $${rates.clinicianSessions.followUp.price}`, rate: `$${rates.clinicianSessions.followUp.price}` },
+	{ value: 'recoupment', label: `Insurance Recoupment Assistance (${rates.insuranceRecoupment.ratePercent}%, $${rates.insuranceRecoupment.minimumFee} min)`, rate: null },
 	{ value: 'ceu', label: 'CEU Training', rate: null },
-	{ value: 'consulting', label: 'General Practice Consulting', rate: null },
+	{ value: 'consulting', label: 'Practice Operations / Custom-Scope Project', rate: null },
 	{ value: 'other', label: 'Other / Not Sure Yet', rate: null },
+];
+
+const focusOptions = [
+	{ value: '', label: 'Select a consultation focus…' },
+	{ value: 'clinical', label: 'Clinical case or assessment consultation' },
+	{ value: 'practice-operations', label: 'Practice operations or business guidance' },
+	{ value: 'unsure', label: 'Not sure which area fits' },
 ];
 
 const timeOptions = [
@@ -56,7 +66,7 @@ const timeOptions = [
 function getRateNote(service: string): string | null {
 	const opt = serviceOptions.find((o) => o.value === service);
 	if (opt?.rate) return `Rate: ${opt.rate} — due at time of service. Credit card accepted.`;
-	if (service === 'recoupment') return 'No upfront charge. 10% of amount recovered, $200 minimum.';
+	if (service === 'recoupment') return rates.insuranceRecoupment.description;
 	return null;
 }
 
@@ -69,6 +79,7 @@ export default function ContactForm() {
 		email: '',
 		practice: '',
 		service: '',
+		consultationFocus: '',
 		preferredDate: '',
 		preferredTime: '',
 		message: '',
@@ -139,7 +150,7 @@ export default function ContactForm() {
 	}
 
 	const rateNote = getRateNote(form.service);
-	const showScheduler = ['30min', '60min', '90min'].includes(form.service);
+	const showScheduler = ['30min', '60min', '90min', 'followup'].includes(form.service);
 
 	return (
 		<form onSubmit={handleSubmit} noValidate className="space-y-4" aria-label="Contact inquiry form">
@@ -235,7 +246,26 @@ export default function ContactForm() {
 			{/* Appointment scheduler — shown for timed sessions */}
 			{showScheduler && (
 				<div className="rounded-2xl border border-brand/20 bg-brand/5 p-4 space-y-3">
-					<p className="text-xs font-semibold uppercase tracking-wide text-brand">Preferred Appointment</p>
+					<p className="text-xs font-semibold uppercase tracking-wide text-brand">Consultation Scope & Preferred Appointment</p>
+					<div>
+						<label htmlFor={id('consultationFocus')} className="mb-1.5 block text-xs font-semibold text-muted">
+							Consultation Focus
+						</label>
+						<select
+							id={id('consultationFocus')}
+							name="consultationFocus"
+							value={form.consultationFocus}
+							onChange={handleChange}
+							className={`${inputBase} border-line hover:border-brand appearance-none`}
+						>
+							{focusOptions.map((opt) => (
+								<option key={opt.value} value={opt.value}>{opt.label}</option>
+							))}
+						</select>
+						<p className="mt-1.5 text-[0.68rem] text-muted/70">
+							Clinical work draws on credentials and assessment expertise. Practice-operations topics are generalist, experience-based guidance.
+						</p>
+					</div>
 					<div className="grid gap-4 sm:grid-cols-2">
 						<div>
 							<label htmlFor={id('preferredDate')} className="mb-1.5 block text-xs font-semibold text-muted">
@@ -289,7 +319,7 @@ export default function ContactForm() {
 					aria-invalid={!!errors.message || undefined}
 					aria-describedby={errors.message ? id('message-err') : undefined}
 					className={`${inputBase} resize-none ${errors.message ? 'border-red-400' : 'border-line hover:border-brand'}`}
-					placeholder="Tell us about your practice and what you're working through — billing, credentialing, CEU training needs, etc."
+					placeholder="Describe the clinical case or assessment question, or the private-practice operations topic, you would like to discuss. Please do not include client-identifying information."
 				/>
 				{errors.message && (
 					<p id={id('message-err')} role="alert" className="mt-1 text-xs text-red-500">

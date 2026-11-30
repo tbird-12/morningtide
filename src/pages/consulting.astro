@@ -1,101 +1,69 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import AnimatedCard from '../components/AnimatedCard.tsx';
 import FadeIn from '../components/FadeIn.tsx';
 
-const topics = [
-	'Insurance billing workflows, documentation habits, and common denial patterns',
-	'Credentialing and paneling strategy — which panels to join and when to stay off-panel',
-	'Practice systems refinement: intake, scheduling, consent, and communication workflows',
-	'Transitioning from insurance-based to private-pay or hybrid practice models',
-	'Operationalizing testing services — from referral pipeline to report delivery',
-	'Navigating PSYPACT, telehealth compliance, and multi-state practice logistics',
-	'EHR audits — identifying documentation gaps and billing inefficiencies',
-	'Adding and credentialing with new insurance payers',
+const clinicalTopics = [
+	'Case consultation and complex clinical formulations',
+	'Identifying high-masking adults and subtle compensatory presentations',
+	'Differential diagnosis across ADHD, autism, anxiety, trauma, mood, and related conditions',
+	'Selecting and administering clinical assessment measures',
+	'Integrating scores, records, interviews, observations, and collateral information',
+	'Interpreting assessment results and communicating findings in useful reports',
+	'Building and operationalizing a psychologically grounded testing service',
 ];
 
-const sessionTiers = [
-	{
-		duration: '30 Min',
-		price: '$150',
-		label: 'Focused Session',
-		description: 'Best for a single targeted question — billing setup, one EHR issue, or adding a payer.',
-	},
-	{
-		duration: '60 Min',
-		price: '$180',
-		label: 'Standard Session',
-		description: 'Most common choice for billing, credentialing, PSYPACT, or practice operations questions.',
-		featured: true,
-	},
-	{
-		duration: '90 Min',
-		price: '$250',
-		label: 'Extended Session',
-		description: 'Complex or multi-part situations — comprehensive EHR audits or multi-payer credentialing.',
-	},
+const practiceTopics = [
+	'Insurance credentialing, payer setup, paneling strategy, and rate-increase requests',
+	'Billing workflows, denial patterns, EHR audits, recoupment review, and revenue-cycle gaps',
+	'Running a private practice: intake, scheduling, administration, policies, and quality control',
+	'Hiring and staffing considerations, including practical 1099-versus-W-2 questions',
+	'Sole proprietorship versus S-corp considerations from an owner-operator perspective',
+	'Auditing practice revenue and organizing year-round expense categories',
+	'Transitioning between insurance, private pay, hybrid, telehealth, and multi-state models',
+	'Planning practice websites, hosting, search visibility, local SEO, and useful content structure',
+	'Using AI in private practice for administrative support, with privacy, consent, and clinical-boundary considerations',
+	'Preparing escalation paths for payer disputes, including state Departments of Insurance and ombudsman resources',
+	'Preparing Medicaid-related escalation questions for the appropriate state Department of Medicaid Services or equivalent agency',
 ];
 
 const facts = [
 	{ label: 'Format', value: 'Virtual via secure video' },
 	{ label: 'Audience', value: 'Psychologists, LPAs, LPCAs, therapists' },
-	{ label: 'Payment', value: 'Due at time of service' },
-	{ label: 'Accepts', value: 'Credit card, Zelle, Venmo' },
+	{ label: 'Scope', value: 'Clinical case and assessment support' },
+	{ label: 'Boundary', value: 'Does not replace supervision' },
+];
+
+const trainingTopics = [
+	'ADHD assessment: battery selection, administration, interpretation, and differential diagnosis',
+	'Autism evaluation: ADOS-2, MIGDAS-2, integrated data, and neuro-affirming feedback and reports',
+	'Identifying high-masking adults and understanding compensatory presentation',
+	'Case consultation and clinical reasoning across complex or overlapping presentations',
+	'Administering clinical assessments and interpreting results across multiple sources of data',
+	'Custom clinical training for practices, agencies, and graduate programs',
 ];
 ---
 
 <Layout
-	title="Clinician Consultations | Morningtide Consulting and Collective"
-	description="Consulting sessions for clinicians on insurance billing, EHR audits, credentialing, payer setup, and PSYPACT. 30-min ($150), 60-min ($180), 90-min ($250). Insurance recoupment assistance available. Led by Dr. Heather Cornett."
+	title="Clinical and Practice Consultation | Morningtide Consulting and Collective"
+	description="Clinical case consultation and assessment guidance for high-masking adults, differential diagnosis, test administration, and interpretation, plus generalist private-practice operations consulting."
 >
 	<main id="main-content" class="page-main">
 		<section class="hero-shell mx-auto max-w-6xl space-y-8">
-			<p class="eyebrow">Clinician Consultations</p>
-			<h1 class="max-w-4xl text-5xl leading-none text-(--color-ink) sm:text-6xl">Operational Consulting for Clinicians Who Want Experienced, Direct Guidance</h1>
+			<p class="eyebrow">Clinical & Practice Consultation</p>
+			<h1 class="max-w-4xl text-5xl leading-none text-(--color-ink) sm:text-6xl">Clinical Insight and Private Practice Guidance, Clearly Separated</h1>
 			<p class="max-w-3xl text-lg leading-8 text-(--color-muted)">
-				Direct sessions on billing, insurance payer setup, EHR audits, credentialing, and multi-state telehealth logistics — grounded in day-to-day practice operations.
+				Choose credential-informed consultation for cases and assessments, or experience-based generalist guidance for the administrative and business realities of running a practice. Topics can be mixed and matched within a session and across a series of follow-ups.
 			</p>
 		</section>
 
-		<!-- SESSION TIERS -->
-		<section class="mx-auto mt-12 max-w-6xl px-4 sm:px-6 lg:px-10" aria-labelledby="sessions-heading">
-			<FadeIn>
-				<p class="eyebrow">Session Rates</p>
-				<h2 id="sessions-heading" class="text-3xl leading-none text-(--color-ink)">Choose Your Session Length</h2>
-				<p class="mt-3 mb-8 max-w-2xl text-sm leading-7 text-(--color-muted)">
-					All sessions are paid at the time of service. <strong class="text-(--color-ink)">Credit card accepted.</strong>
-				</p>
-			</FadeIn>
-			<div class="grid gap-5 sm:grid-cols-3">
-				{sessionTiers.map((tier, i) => (
-					<AnimatedCard
-						index={i}
-						stagger={100}
-						className={`relative rounded-4xl p-7 ${tier.featured ? 'ring-2 ring-brand/50' : ''}`}
-					>
-						{tier.featured && (
-							<span class="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-accent px-4 py-1 text-[0.65rem] font-bold uppercase tracking-widest text-button-ink shadow-brand">
-								Most Popular
-							</span>
-						)}
-						<p class="text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-(--color-brand)">{tier.duration}</p>
-						<div class="mt-2 flex items-baseline gap-2">
-							<span class="text-3xl font-black text-(--color-ink)">{tier.price}</span>
-						</div>
-						<p class="mt-1 text-sm font-semibold text-(--color-ink)">{tier.label}</p>
-						<p class="mt-2 text-sm leading-6 text-(--color-muted)">{tier.description}</p>
-					</AnimatedCard>
-				))}
-			</div>
-		</section>
-
-		<!-- WHAT THIS COVERS + DETAILS -->
-		<section class="mx-auto mt-10 grid max-w-6xl gap-6 px-4 sm:px-6 lg:grid-cols-[1fr_0.95fr] lg:px-10">
+		<!-- CLINICAL CONSULTATION -->
+		<section id="clinical-consultation" class="mx-auto mt-12 grid max-w-6xl gap-6 px-4 sm:px-6 lg:grid-cols-[1fr_0.95fr] lg:px-10">
 			<div class="premium-card rounded-4xl p-8">
-				<p class="eyebrow">What This Covers</p>
-				<h2 class="mt-4 text-4xl leading-none text-(--color-ink)">Practical Depth From Someone Who Runs It Daily</h2>
+				<p class="eyebrow">Credentialed Clinical Consultation</p>
+				<h2 class="mt-4 text-4xl leading-none text-(--color-ink)">Case and Assessment Consultation</h2>
+				<p class="mt-4 text-sm leading-7 text-(--color-muted)">Grounded in Dr. Cornett's psychology doctorate, licensure, assessment work, and university teaching.</p>
 				<ul class="mt-6 space-y-3 text-sm leading-7 text-(--color-muted)">
-					{topics.map((item) => (
+					{clinicalTopics.map((item) => (
 						<li class="flex gap-3">
 							<span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-(--color-brand)"></span>
 							<span>{item}</span>
@@ -115,9 +83,46 @@ const facts = [
 					))}
 				</div>
 				<div class="mt-6 rounded-4xl border border-(--color-line-soft) bg-(--color-section-tint) p-5">
-					<p class="text-sm font-semibold text-(--color-ink)">Tailored to You</p>
-					<p class="mt-2 text-sm leading-6 text-(--color-muted)">Share your specific bottleneck in the inquiry form. Morningtide will reply within 1–2 business days to discuss fit, confirm a session length, and schedule the consultation. No cookie-cutter advice.</p>
+					<p class="text-sm font-semibold text-(--color-ink)">Clinical Scope</p>
+					<p class="mt-2 text-sm leading-6 text-(--color-muted)">Consultation supports your clinical reasoning; it does not replace supervision, transfer responsibility for diagnosis or treatment, or establish a therapist-client relationship.</p>
 				</div>
+			</div>
+		</section>
+
+		<!-- PRACTICE OPERATIONS -->
+		<section id="practice-operations" class="mx-auto mt-10 max-w-6xl px-4 sm:px-6 lg:px-10" aria-labelledby="practice-operations-heading">
+			<div class="premium-card rounded-4xl p-8">
+				<p class="eyebrow">Experience-Based Practice Operations</p>
+				<h2 id="practice-operations-heading" class="mt-4 text-4xl leading-none text-(--color-ink)">Generalist Guidance for the Business Side of Practice</h2>
+				<p class="mt-4 max-w-3xl text-sm leading-7 text-(--color-muted)">Drawing on Dr. Cornett's experience building and operating a multi-state private practice, these sessions focus on practical questions and decision preparation—from day-to-day administration to digital systems and payer escalation.</p>
+				<ul class="mt-6 grid gap-3 text-sm leading-7 text-(--color-muted) md:grid-cols-2">
+					{practiceTopics.map((item) => (
+						<li class="flex gap-3">
+							<span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-(--color-brand)"></span>
+							<span>{item}</span>
+						</li>
+					))}
+				</ul>
+				<div class="mt-6 rounded-3xl border border-amber-200/20 bg-amber-200/5 p-5 text-sm leading-6 text-muted">
+					<strong class="text-ink">Scope note:</strong> Business-structure, worker-classification, tax, accounting, technology, AI, regulatory, and legal topics are general operational guidance from a practice owner's experience—not legal, tax, accounting, cybersecurity, compliance, or technology assurance. Confirm requirements with qualified professionals and the relevant payer or agency. Do not submit protected health information to tools or representatives without an approved basis for doing so.
+				</div>
+			</div>
+		</section>
+
+		<!-- CLINICAL TRAINING -->
+		<section id="clinical-training" class="mx-auto mt-10 max-w-6xl px-4 sm:px-6 lg:px-10" aria-labelledby="clinical-training-heading">
+			<div class="premium-card rounded-4xl p-8">
+				<p class="eyebrow">Clinical Education & Training</p>
+				<h2 id="clinical-training-heading" class="mt-4 text-4xl leading-none text-(--color-ink)">Practice-Grounded Training for Clinical Teams</h2>
+				<p class="mt-4 max-w-3xl text-sm leading-7 text-(--color-muted)">Live virtual or on-site programs draw from Dr. Cornett's doctorate, licensure, university teaching, and active assessment practice. Programs can be adapted for individuals, groups, agencies, and graduate training settings.</p>
+				<ul class="mt-6 grid gap-3 text-sm leading-7 text-(--color-muted) md:grid-cols-2">
+					{trainingTopics.map((item) => (
+						<li class="flex gap-3">
+							<span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-(--color-brand)"></span>
+							<span>{item}</span>
+						</li>
+					))}
+				</ul>
 			</div>
 		</section>
 
@@ -125,29 +130,12 @@ const facts = [
 		<section class="mx-auto mt-10 max-w-6xl px-4 sm:px-6 lg:px-10" aria-labelledby="recoupment-consulting-heading">
 			<div class="premium-card rounded-4xl p-8">
 				<p class="eyebrow">Insurance Recoupment</p>
-				<h2 id="recoupment-consulting-heading" class="mt-4 text-3xl leading-none text-(--color-ink)">Recoupment Assistance — No Upfront Charge</h2>
+				<h2 id="recoupment-consulting-heading" class="mt-4 text-3xl leading-none text-(--color-ink)">Insurance Recoupment Support</h2>
 				<p class="mt-4 max-w-2xl text-sm leading-7 text-(--color-muted)">
 					When an insurer demands money back through overpayment letters, retroactive adjustments, or audit findings, Morningtide can help review, dispute, and resolve those demands.
 				</p>
-				<div class="mt-6 grid gap-5 sm:grid-cols-3">
-					<div class="rounded-3xl border border-(--color-line-soft) bg-(--color-section-tint) p-5">
-						<p class="text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-(--color-brand)">Initial Charge</p>
-						<p class="mt-2 text-2xl font-black text-(--color-ink)">$0</p>
-						<p class="mt-1 text-xs text-(--color-muted)">No upfront cost</p>
-					</div>
-					<div class="rounded-3xl border border-(--color-line-soft) bg-(--color-section-tint) p-5">
-						<p class="text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-(--color-brand)">Fee</p>
-						<p class="mt-2 text-2xl font-black text-(--color-ink)">10%</p>
-						<p class="mt-1 text-xs text-(--color-muted)">Of amount recovered</p>
-					</div>
-					<div class="rounded-3xl border border-(--color-line-soft) bg-(--color-section-tint) p-5">
-						<p class="text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-(--color-brand)">Minimum</p>
-						<p class="mt-2 text-2xl font-black text-(--color-ink)">$200</p>
-						<p class="mt-1 text-xs text-(--color-muted)">Regardless of amount</p>
-					</div>
-				</div>
 				<p class="mt-5 text-sm text-(--color-muted)">
-					Scope and feasibility are discussed before work begins. <a class="font-semibold text-accent-text underline underline-offset-4 transition-colors hover:text-(--color-brand)" href="/pricing#recoupment-heading">See full recoupment details →</a>
+					Scope and feasibility are discussed before work begins. <a class="font-semibold text-accent-text underline underline-offset-4 transition-colors hover:text-(--color-brand)" href="/pricing#recoupment-heading">See the recoupment fee structure →</a>
 				</p>
 			</div>
 		</section>
@@ -156,14 +144,15 @@ const facts = [
 			<div class="grid gap-8 lg:grid-cols-3">
 				<div>
 					<p class="eyebrow">Who This Is For</p>
-					<p class="mt-4 text-base leading-8 text-(--color-muted)">Clinicians at any stage — from early-career providers navigating billing to experienced practitioners optimizing operations or expanding into multi-state work.</p>
+					<p class="mt-4 text-base leading-8 text-(--color-muted)">Clinicians developing assessment skills, experienced providers seeking case consultation, and practice owners navigating administrative, staffing, or revenue questions.</p>
 				</div>
 				<div>
 					<p class="eyebrow">What Clinicians Get</p>
-					<p class="mt-4 text-base leading-8 text-(--color-muted)">Actionable guidance you can implement immediately. Direct answers from someone who has navigated the same systems.</p>
+					<p class="mt-4 text-base leading-8 text-(--color-muted)">Actionable, scoped guidance with the clinical and non-clinical foundations made explicit. Combine related topics, then schedule follow-ups as your implementation progresses.</p>
 				</div>
 				<div>
 					<p class="eyebrow">Next Step</p>
+					<p class="mt-4 text-base leading-8 text-(--color-muted)"><a class="font-semibold text-accent-text underline underline-offset-4 transition-colors hover:text-(--color-brand)" href="/pricing">Review session rates and payment terms</a> before sending your inquiry.</p>
 					<a class="mt-4 inline-flex min-h-11 items-center rounded-full bg-(--color-accent) px-5 py-3 text-sm font-semibold text-(--color-button-ink) shadow-(--shadow-brand) transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-brand)" href="/#contact">Start with an inquiry</a>
 				</div>
 			</div>

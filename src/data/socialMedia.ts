@@ -2,12 +2,10 @@
  * Social Media: Standardized social media accounts and contact information
  */
 
-import type { LucideIcon } from 'lucide-react';
-
 export interface SocialLink {
 	label: string;
 	href: string;
-	platform: 'twitter' | 'linkedin' | 'facebook' | 'instagram';
+	platform: 'linkedin' | 'facebook';
 	ariaLabel: string;
 }
 
@@ -25,12 +23,6 @@ export interface LogoConfig {
 }
 
 export const socialMedia: SocialLink[] = [
-	{
-		label: 'Morningtide on X',
-		href: 'https://twitter.com/morningtideCC',
-		platform: 'twitter',
-		ariaLabel: 'Follow Morningtide Consulting on X (formerly Twitter)',
-	},
 	{
 		label: 'Morningtide on LinkedIn',
 		href: 'https://www.linkedin.com/company/morningtide-consulting-collective',

@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { escapeHtml } from '../../utils/html';
 import { EMAIL_REGEX } from '../../utils/validation';
+import { rates } from '../../data';
 
 export const GET: APIRoute = () =>
 	new Response(JSON.stringify({ ok: true, message: 'Contact API is available.' }), {
@@ -21,6 +22,7 @@ export const POST: APIRoute = async ({ request }) => {
 		const email = data.get('email')?.toString().trim() ?? '';
 		const practice = data.get('practice')?.toString().trim() ?? '';
 		const service = data.get('service')?.toString().trim() ?? '';
+		const consultationFocus = data.get('consultationFocus')?.toString().trim() ?? '';
 		const preferredDate = data.get('preferredDate')?.toString().trim() ?? '';
 		const preferredTime = data.get('preferredTime')?.toString().trim() ?? '';
 		const message = data.get('message')?.toString().trim() ?? '';
@@ -36,18 +38,25 @@ export const POST: APIRoute = async ({ request }) => {
 		const toEmail = import.meta.env.CONTACT_TO_EMAIL ?? 'info@morningtidecc.com';
 
 		if (!apiKey) {
-			console.log('[contact] no RESEND_API_KEY — would have sent:', { name, email, service, preferredDate, preferredTime, message });
+			console.log('[contact] no RESEND_API_KEY — would have sent:', { name, email, service, consultationFocus, preferredDate, preferredTime, message });
 			return json({ success: true });
 		}
 
 		const serviceLabel: Record<string, string> = {
-			'30min': '30-Min Session ($150) — Billing / EHR / Payer Setup',
-			'60min': '60-Min Session ($180) — Standard Consultation',
-			'90min': '90-Min Session ($250) — Complex / Multi-Payer',
-			recoupment: 'Insurance Recoupment Assistance (10%, $200 min)',
+			'30min': `30-Min Consultation ($${rates.clinicianSessions.thirtyMin.price})`,
+			'60min': `60-Min Consultation ($${rates.clinicianSessions.sixtyMin.price})`,
+			'90min': `90-Min Consultation ($${rates.clinicianSessions.ninetyMin.price})`,
+			followup: `Established-Client 60-Min Follow-Up ($${rates.clinicianSessions.followUp.price})`,
+			recoupment: `Insurance Recoupment Assistance (${rates.insuranceRecoupment.ratePercent}%, $${rates.insuranceRecoupment.minimumFee} min)`,
 			ceu: 'CEU Training',
-			consulting: 'General Practice Consulting',
+			consulting: 'Practice Operations / Custom-Scope Project',
 			other: 'Other',
+		};
+
+		const focusLabel: Record<string, string> = {
+			clinical: 'Clinical case or assessment consultation',
+			'practice-operations': 'Practice operations or business guidance',
+			unsure: 'Not sure which area fits',
 		};
 
 		const timeLabel: Record<string, string> = {
@@ -61,10 +70,11 @@ export const POST: APIRoute = async ({ request }) => {
 		const safePractice = escapeHtml(practice);
 		const safeMessage = escapeHtml(message);
 		const safeServiceLabel = escapeHtml(serviceLabel[service] ?? service);
+		const safeConsultationFocus = escapeHtml(focusLabel[consultationFocus] ?? consultationFocus);
 		const safePreferredDate = escapeHtml(preferredDate);
 		const safePreferredTime = escapeHtml(timeLabel[preferredTime] ?? preferredTime);
 
-		const isTimedSession = ['30min', '60min', '90min'].includes(service);
+		const isTimedSession = ['30min', '60min', '90min', 'followup'].includes(service);
 
 		const html = `
 <div style="font-family:sans-serif;max-width:600px;color:#2d3230">
@@ -75,6 +85,7 @@ export const POST: APIRoute = async ({ request }) => {
     <tr><td style="padding:8px 0;color:#6b7571;font-size:13px">Reply-to</td><td style="padding:8px 0"><a href="mailto:${safeEmail}">${safeEmail}</a></td></tr>
     ${safePractice ? `<tr><td style="padding:8px 0;color:#6b7571;font-size:13px">Practice</td><td style="padding:8px 0">${safePractice}</td></tr>` : ''}
     ${service ? `<tr><td style="padding:8px 0;color:#6b7571;font-size:13px">Service</td><td style="padding:8px 0;font-weight:600">${safeServiceLabel}</td></tr>` : ''}
+    ${isTimedSession && safeConsultationFocus ? `<tr><td style="padding:8px 0;color:#6b7571;font-size:13px">Consultation Focus</td><td style="padding:8px 0">${safeConsultationFocus}</td></tr>` : ''}
     ${isTimedSession && safePreferredDate ? `<tr><td style="padding:8px 0;color:#6b7571;font-size:13px">Preferred Date</td><td style="padding:8px 0">${safePreferredDate}</td></tr>` : ''}
     ${isTimedSession && safePreferredTime ? `<tr><td style="padding:8px 0;color:#6b7571;font-size:13px">Preferred Time</td><td style="padding:8px 0">${safePreferredTime}</td></tr>` : ''}
   </table>

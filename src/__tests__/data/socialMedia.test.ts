@@ -20,7 +20,7 @@ describe('socialMedia', () => {
 	});
 
 	it('platforms are valid values', () => {
-		const validPlatforms = ['twitter', 'linkedin', 'facebook', 'instagram'];
+		const validPlatforms = ['linkedin', 'facebook'];
 		socialMedia.forEach((link) => {
 			expect(validPlatforms).toContain(link.platform);
 		});
