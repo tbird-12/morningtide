@@ -9,7 +9,8 @@ interface NavItem {
 }
 
 const navigation: NavItem[] = [
-	{ label: 'Consulting & Training', href: '/consulting' },
+	{ label: 'Clinical & CEU', href: '/consulting' },
+	{ label: 'Practice Consulting', href: '/practice-consulting' },
 	{ label: 'Pricing', href: '/pricing' },
 ];
 

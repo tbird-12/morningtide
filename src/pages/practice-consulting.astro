@@ -1,0 +1,145 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const practiceAreas = [
+	{
+		eyebrow: 'Credentialing & Payers',
+		title: 'Insurance Setup and Rate Strategy',
+		description: 'Practical planning for payer relationships and reimbursement systems, from initial setup through escalation.',
+		items: [
+			'Insurance credentialing, payer setup, paneling strategy, and rate-increase requests',
+			'Billing workflows, denial patterns, EHR audits, and revenue-cycle gaps',
+			'Preparing payer disputes and questions for state insurance or Medicaid agencies',
+		],
+	},
+	{
+		eyebrow: 'Administration & Revenue',
+		title: 'Sustainable Day-to-Day Operations',
+		description: 'Experience-based guidance for the systems that support intake, scheduling, quality control, and financial visibility.',
+		items: [
+			'Intake, scheduling, administration, policies, and quality control',
+			'Auditing practice revenue and organizing year-round expense categories',
+			'Comparing insurance, private-pay, hybrid, telehealth, and multi-state models',
+		],
+	},
+	{
+		eyebrow: 'Staffing & Structure',
+		title: 'Practice Growth Decisions',
+		description: 'Owner-operator perspective on staffing and business structure questions, with professional boundaries made explicit.',
+		items: [
+			'Hiring systems and practical staffing considerations',
+			'General discussion of sole proprietorship versus S-corp structure',
+			'General discussion of 1099-versus-W-2 questions',
+		],
+	},
+	{
+		eyebrow: 'Digital Operations',
+		title: 'Websites and Administrative Technology',
+		description: 'Plan the digital foundation supporting a practice, from visibility and hosting to administrative workflows.',
+		items: [
+			'Practice websites, hosting, search visibility, local SEO, and content structure',
+			'Using administrative technology to reduce operational friction',
+			'Preparing privacy-conscious requirements for vendors and support tools',
+		],
+	},
+	{
+		eyebrow: 'AI in Private Practice',
+		title: 'Bounded Administrative Support',
+		description: 'Explore where AI may support administration while protecting clinical boundaries, privacy, and informed consent.',
+		items: [
+			'Identifying low-risk administrative use cases',
+			'Creating boundaries for protected health information and clinical decision-making',
+			'Developing questions for compliance, privacy, and technology professionals',
+		],
+	},
+	{
+		eyebrow: 'Escalation Planning',
+		title: 'Payer and Agency Questions',
+		description: 'Organize the facts, documentation, and decision path before bringing an issue to the appropriate payer, regulator, or agency.',
+		items: [
+			'Preparing escalation paths for payer disputes and recoupment questions',
+			'Organizing records for Departments of Insurance or ombudsman resources',
+			'Preparing Medicaid-related questions for the relevant state agency',
+		],
+	},
+];
+---
+
+<Layout
+	title="Private Practice Consulting | Morningtide"
+	description="General administrative and operations consulting for private practices, including credentialing, billing, staffing, revenue, websites, AI boundaries, and payer escalation."
+>
+	<main id="main-content" class="page-main">
+		<section class="hero-shell mx-auto max-w-6xl space-y-8">
+			<p class="eyebrow">Private Practice Consulting</p>
+			<h1 class="max-w-4xl text-5xl leading-none text-ink sm:text-6xl">Practical Guidance for the Business Behind Your Practice</h1>
+			<p class="max-w-3xl text-lg leading-8 text-muted">
+				Generalist, experience-based consulting for practice owners navigating administrative systems, payer relationships, staffing, revenue, technology, and growth decisions. This service is intentionally separate from credentialed clinical consultation and CEU training.
+			</p>
+		</section>
+
+		<section id="practice-operations" class="mx-auto mt-12 max-w-6xl space-y-8 px-4 sm:px-6 lg:px-10" aria-labelledby="practice-operations-heading">
+			<div class="max-w-3xl">
+				<p class="eyebrow">Practice Operations</p>
+				<h2 id="practice-operations-heading" class="mt-4 text-4xl leading-none text-ink sm:text-5xl">Distinct Support for Distinct Operational Questions</h2>
+				<p class="mt-4 text-base leading-8 text-muted">
+					Each subsection reflects a separate part of practice ownership. Start with the area closest to your immediate decision, then combine related topics within a consultation when useful.
+				</p>
+			</div>
+
+			<div class="grid gap-6 md:grid-cols-2">
+				{practiceAreas.map((area) => (
+					<article class="premium-card rounded-4xl p-8">
+						<p class="eyebrow">{area.eyebrow}</p>
+						<h3 class="mt-4 text-2xl leading-tight text-ink">{area.title}</h3>
+						<p class="mt-4 text-sm leading-7 text-muted">{area.description}</p>
+						<ul class="mt-6 space-y-3 text-sm leading-7 text-muted">
+							{area.items.map((item) => (
+								<li class="flex gap-3">
+									<span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand"></span>
+									<span>{item}</span>
+								</li>
+							))}
+						</ul>
+					</article>
+				))}
+			</div>
+		</section>
+
+		<section class="mx-auto mt-20 max-w-6xl px-4 sm:px-6 lg:px-10" aria-labelledby="recoupment-consulting-heading">
+			<div class="premium-card rounded-4xl p-8 lg:p-10">
+				<p class="eyebrow">Insurance Recoupment</p>
+				<h2 id="recoupment-consulting-heading" class="mt-4 text-3xl leading-none text-ink">Insurance Recoupment Support</h2>
+				<p class="mt-4 max-w-3xl text-sm leading-7 text-muted">
+					When an insurer demands money back through overpayment letters, retroactive adjustments, or audit findings, Morningtide can help assess, organize, and plan a response. Scope and feasibility are discussed before work begins.
+				</p>
+				<a class="mt-5 inline-flex font-semibold text-accent-text underline underline-offset-4 transition-colors hover:text-brand" href="/pricing#recoupment-heading">See the recoupment fee structure →</a>
+			</div>
+		</section>
+
+		<section class="mx-auto mt-10 max-w-6xl px-4 sm:px-6 lg:px-10">
+			<div class="rounded-4xl border border-amber-200/20 bg-amber-200/5 p-6 text-sm leading-7 text-muted">
+				<strong class="text-ink">Scope note:</strong> Business-structure, worker-classification, tax, accounting, technology, AI, regulatory, and legal topics are general operational guidance from a practice owner's experience—not legal, tax, accounting, cybersecurity, compliance, or technology assurance. Confirm requirements with qualified professionals and the relevant payer or agency. Do not submit protected health information to tools or representatives without an approved basis for doing so.
+			</div>
+		</section>
+
+		<section class="cta-strip mx-auto mt-20 max-w-6xl px-4 sm:px-6 lg:px-10">
+			<div class="grid gap-8 lg:grid-cols-3">
+				<div>
+					<p class="eyebrow">Who This Is For</p>
+					<p class="mt-4 text-base leading-8 text-muted">Solo practitioners, group practices, and practice owners managing administrative growth, payer complexity, or operational decisions.</p>
+				</div>
+				<div>
+					<p class="eyebrow">Same Session Rates</p>
+					<p class="mt-4 text-base leading-8 text-muted">Private-practice operations and clinical consultations use the same 30-, 60-, and 90-minute session rates.</p>
+					<a class="mt-3 inline-flex font-semibold text-accent-text underline underline-offset-4" href="/pricing">Review pricing →</a>
+				</div>
+				<div>
+					<p class="eyebrow">Next Step</p>
+					<p class="mt-4 text-base leading-8 text-muted">Share the operational question, desired outcome, and preferred session length. Heather will respond within 1–2 business days.</p>
+					<a class="mt-4 inline-flex min-h-11 items-center rounded-full bg-accent px-5 py-3 text-sm font-semibold text-button-ink shadow-brand transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand" href="/#contact">Start with an inquiry</a>
+				</div>
+			</div>
+		</section>
+	</main>
+</Layout>

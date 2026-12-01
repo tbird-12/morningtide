@@ -1,158 +1,172 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import FadeIn from '../components/FadeIn.tsx';
 
-const clinicalTopics = [
-	'Case consultation and complex clinical formulations',
-	'Identifying high-masking adults and subtle compensatory presentations',
-	'Differential diagnosis across ADHD, autism, anxiety, trauma, mood, and related conditions',
-	'Selecting and administering clinical assessment measures',
-	'Integrating scores, records, interviews, observations, and collateral information',
-	'Interpreting assessment results and communicating findings in useful reports',
-	'Building and operationalizing a psychologically grounded testing service',
+const consultationAreas = [
+	{
+		eyebrow: 'Case Consultation',
+		title: 'Complex Clinical Formulations',
+		description: 'A focused space to examine case formulations, diagnostic questions, and overlapping presentations while keeping responsibility with the treating or evaluating clinician.',
+		items: [
+			'Case consultation across complex or ambiguous presentations',
+			'Differential diagnosis across ADHD, autism, anxiety, trauma, mood, and related conditions',
+			'Recognizing high-masking adults and subtle compensatory strategies',
+		],
+	},
+	{
+		eyebrow: 'Assessment Consultation',
+		title: 'From Test Selection to Interpretation',
+		description: 'Consultation can support the full assessment process or a specific decision point, from selecting a battery through synthesizing findings.',
+		items: [
+			'Selecting and administering clinical assessment measures',
+			'Integrating scores, records, interviews, observations, and collateral information',
+			'Interpreting results and communicating findings in useful reports',
+		],
+	},
+	{
+		eyebrow: 'Assessment Services',
+		title: 'Building a Testing Practice',
+		description: 'Translate clinical assessment expertise into a clear, psychologically grounded testing service that is practical for your setting.',
+		items: [
+			'Operationalizing an assessment workflow within a practice',
+			'Developing consistent evaluation, interpretation, and feedback processes',
+			'Planning service structure and quality-control checkpoints',
+		],
+	},
 ];
 
-const practiceTopics = [
-	'Insurance credentialing, payer setup, paneling strategy, and rate-increase requests',
-	'Billing workflows, denial patterns, EHR audits, recoupment review, and revenue-cycle gaps',
-	'Running a private practice: intake, scheduling, administration, policies, and quality control',
-	'Hiring and staffing considerations, including practical 1099-versus-W-2 questions',
-	'Sole proprietorship versus S-corp considerations from an owner-operator perspective',
-	'Auditing practice revenue and organizing year-round expense categories',
-	'Transitioning between insurance, private pay, hybrid, telehealth, and multi-state models',
-	'Planning practice websites, hosting, search visibility, local SEO, and useful content structure',
-	'Using AI in private practice for administrative support, with privacy, consent, and clinical-boundary considerations',
-	'Preparing escalation paths for payer disputes, including state Departments of Insurance and ombudsman resources',
-	'Preparing Medicaid-related escalation questions for the appropriate state Department of Medicaid Services or equivalent agency',
+const trainingPrograms = [
+	{
+		eyebrow: 'ADHD Training',
+		title: 'ADHD Assessment',
+		description: 'Battery selection, administration, interpretation, and differential diagnosis for complex ADHD referrals.',
+	},
+	{
+		eyebrow: 'Autism Training',
+		title: 'Autism Evaluation',
+		description: 'ADOS-2, MIGDAS-2, integrated data, neuro-affirming feedback, and report writing.',
+	},
+	{
+		eyebrow: 'High-Masking Presentations',
+		title: 'Clinical Reasoning for Subtle Presentations',
+		description: 'Identifying compensatory strategies and clarifying clinical reasoning across overlapping presentations.',
+	},
+	{
+		eyebrow: 'Assessment Training',
+		title: 'Administration and Interpretation',
+		description: 'Using multiple sources of data to support defensible, clinically useful assessment conclusions.',
+	},
+	{
+		eyebrow: 'Custom Programs',
+		title: 'Training for Your Team',
+		description: 'Tailored clinical education for practices, agencies, professional groups, and graduate programs.',
+	},
 ];
 
 const facts = [
-	{ label: 'Format', value: 'Virtual via secure video' },
-	{ label: 'Audience', value: 'Psychologists, LPAs, LPCAs, therapists' },
-	{ label: 'Scope', value: 'Clinical case and assessment support' },
-	{ label: 'Boundary', value: 'Does not replace supervision' },
-];
-
-const trainingTopics = [
-	'ADHD assessment: battery selection, administration, interpretation, and differential diagnosis',
-	'Autism evaluation: ADOS-2, MIGDAS-2, integrated data, and neuro-affirming feedback and reports',
-	'Identifying high-masking adults and understanding compensatory presentation',
-	'Case consultation and clinical reasoning across complex or overlapping presentations',
-	'Administering clinical assessments and interpreting results across multiple sources of data',
-	'Custom clinical training for practices, agencies, and graduate programs',
+	{ label: 'Consultation Format', value: 'Virtual via secure video' },
+	{ label: 'Training Format', value: 'Virtual or on-site' },
+	{ label: 'Audience', value: 'Clinicians, teams, agencies, and programs' },
+	{ label: 'Clinical Boundary', value: 'Does not replace supervision' },
 ];
 ---
 
 <Layout
-	title="Clinical and Practice Consultation | Morningtide Consulting and Collective"
-	description="Clinical case consultation and assessment guidance for high-masking adults, differential diagnosis, test administration, and interpretation, plus generalist private-practice operations consulting."
+	title="Clinical Consultation & CEU Training | Morningtide"
+	description="Credential-informed clinical case consultation, assessment support, and CEU training for ADHD, autism, high-masking adults, differential diagnosis, and clinical interpretation."
 >
 	<main id="main-content" class="page-main">
 		<section class="hero-shell mx-auto max-w-6xl space-y-8">
-			<p class="eyebrow">Clinical & Practice Consultation</p>
-			<h1 class="max-w-4xl text-5xl leading-none text-(--color-ink) sm:text-6xl">Clinical Insight and Private Practice Guidance, Clearly Separated</h1>
+			<p class="eyebrow">Clinical Consultation & CEU Training</p>
+			<h1 class="max-w-4xl text-5xl leading-none text-(--color-ink) sm:text-6xl">Clinical Expertise, Focused on the Questions You Bring</h1>
 			<p class="max-w-3xl text-lg leading-8 text-(--color-muted)">
-				Choose credential-informed consultation for cases and assessments, or experience-based generalist guidance for the administrative and business realities of running a practice. Topics can be mixed and matched within a session and across a series of follow-ups.
+				Work directly with a licensed psychologist on clinical case questions, assessment decisions, and practical education for clinicians and teams. Each consultation and training is grounded in doctorate-level clinical training, university teaching, and active assessment practice.
 			</p>
 		</section>
 
-		<!-- CLINICAL CONSULTATION -->
-		<section id="clinical-consultation" class="mx-auto mt-12 grid max-w-6xl gap-6 px-4 sm:px-6 lg:grid-cols-[1fr_0.95fr] lg:px-10">
-			<div class="premium-card rounded-4xl p-8">
-				<p class="eyebrow">Credentialed Clinical Consultation</p>
-				<h2 class="mt-4 text-4xl leading-none text-(--color-ink)">Case and Assessment Consultation</h2>
-				<p class="mt-4 text-sm leading-7 text-(--color-muted)">Grounded in Dr. Cornett's psychology doctorate, licensure, assessment work, and university teaching.</p>
-				<ul class="mt-6 space-y-3 text-sm leading-7 text-(--color-muted)">
-					{clinicalTopics.map((item) => (
-						<li class="flex gap-3">
-							<span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-(--color-brand)"></span>
-							<span>{item}</span>
-						</li>
-					))}
-				</ul>
+		<section id="clinical-consultation" class="mx-auto mt-12 max-w-6xl space-y-8 px-4 sm:px-6 lg:px-10" aria-labelledby="clinical-consultation-heading">
+			<div class="max-w-3xl">
+				<p class="eyebrow">Clinical Consultation</p>
+				<h2 id="clinical-consultation-heading" class="mt-4 text-4xl leading-none text-(--color-ink) sm:text-5xl">Case and Assessment Support</h2>
+				<p class="mt-4 text-base leading-8 text-(--color-muted)">
+					Choose a specific consultation area or combine closely related questions within a session. Guidance supports your clinical reasoning without transferring responsibility for diagnosis or treatment.
+				</p>
 			</div>
 
-			<div class="premium-card rounded-4xl p-8">
-				<p class="eyebrow">Session Details</p>
-				<div class="mt-6 grid gap-4 sm:grid-cols-2">
+			<div class="grid gap-6 lg:grid-cols-3">
+				{consultationAreas.map((area) => (
+					<article class="premium-card flex flex-col rounded-4xl p-8">
+						<p class="eyebrow">{area.eyebrow}</p>
+						<h3 class="mt-4 text-2xl leading-tight text-(--color-ink)">{area.title}</h3>
+						<p class="mt-4 text-sm leading-7 text-(--color-muted)">{area.description}</p>
+						<ul class="mt-6 space-y-3 text-sm leading-7 text-(--color-muted)">
+							{area.items.map((item) => (
+								<li class="flex gap-3">
+									<span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-(--color-brand)"></span>
+									<span>{item}</span>
+								</li>
+							))}
+						</ul>
+					</article>
+				))}
+			</div>
+
+			<div class="rounded-4xl border border-(--color-line-soft) bg-(--color-section-tint) p-6 sm:p-8">
+				<p class="text-sm font-semibold text-(--color-ink)">Clinical scope</p>
+				<p class="mt-2 max-w-4xl text-sm leading-7 text-(--color-muted)">
+					Consultation supports your independent clinical judgment; it does not replace supervision, establish a therapist-client relationship, or transfer responsibility for diagnosis, treatment, or evaluation decisions.
+				</p>
+			</div>
+		</section>
+
+		<section id="clinical-training" class="mx-auto mt-20 max-w-6xl space-y-8 px-4 sm:px-6 lg:px-10" aria-labelledby="clinical-training-heading">
+			<div class="max-w-3xl">
+				<p class="eyebrow">Clinical Education & CEU Training</p>
+				<h2 id="clinical-training-heading" class="mt-4 text-4xl leading-none text-(--color-ink) sm:text-5xl">Practice-Grounded Training for Clinical Teams</h2>
+				<p class="mt-4 text-base leading-8 text-(--color-muted)">
+					Live virtual or on-site programs draw from Dr. Cornett's doctorate, licensure, university teaching, and active assessment practice. Programs can be adapted to the needs of individuals, groups, agencies, and graduate training settings.
+				</p>
+			</div>
+
+			<div class="grid gap-6 md:grid-cols-2">
+				{trainingPrograms.map((program) => (
+					<article class="premium-card rounded-4xl p-7">
+						<p class="eyebrow">{program.eyebrow}</p>
+						<h3 class="mt-4 text-2xl leading-tight text-(--color-ink)">{program.title}</h3>
+						<p class="mt-4 text-sm leading-7 text-(--color-muted)">{program.description}</p>
+					</article>
+				))}
+			</div>
+		</section>
+
+		<section class="mx-auto mt-20 max-w-6xl px-4 sm:px-6 lg:px-10" aria-labelledby="session-details-heading">
+			<div class="premium-card rounded-4xl p-8 lg:p-10">
+				<p class="eyebrow">At a Glance</p>
+				<h2 id="session-details-heading" class="mt-4 text-3xl leading-tight text-(--color-ink)">Session and Training Details</h2>
+				<div class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
 					{facts.map((fact) => (
-						<div class="premium-card rounded-3xl p-5">
+						<div class="rounded-3xl border border-(--color-line-soft) bg-(--color-section-tint) p-5">
 							<p class="text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-(--color-brand)">{fact.label}</p>
 							<p class="mt-3 text-base font-semibold text-(--color-ink)">{fact.value}</p>
 						</div>
 					))}
 				</div>
-				<div class="mt-6 rounded-4xl border border-(--color-line-soft) bg-(--color-section-tint) p-5">
-					<p class="text-sm font-semibold text-(--color-ink)">Clinical Scope</p>
-					<p class="mt-2 text-sm leading-6 text-(--color-muted)">Consultation supports your clinical reasoning; it does not replace supervision, transfer responsibility for diagnosis or treatment, or establish a therapist-client relationship.</p>
-				</div>
 			</div>
 		</section>
 
-		<!-- PRACTICE OPERATIONS -->
-		<section id="practice-operations" class="mx-auto mt-10 max-w-6xl px-4 sm:px-6 lg:px-10" aria-labelledby="practice-operations-heading">
-			<div class="premium-card rounded-4xl p-8">
-				<p class="eyebrow">Experience-Based Practice Operations</p>
-				<h2 id="practice-operations-heading" class="mt-4 text-4xl leading-none text-(--color-ink)">Generalist Guidance for the Business Side of Practice</h2>
-				<p class="mt-4 max-w-3xl text-sm leading-7 text-(--color-muted)">Drawing on Dr. Cornett's experience building and operating a multi-state private practice, these sessions focus on practical questions and decision preparation—from day-to-day administration to digital systems and payer escalation.</p>
-				<ul class="mt-6 grid gap-3 text-sm leading-7 text-(--color-muted) md:grid-cols-2">
-					{practiceTopics.map((item) => (
-						<li class="flex gap-3">
-							<span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-(--color-brand)"></span>
-							<span>{item}</span>
-						</li>
-					))}
-				</ul>
-				<div class="mt-6 rounded-3xl border border-amber-200/20 bg-amber-200/5 p-5 text-sm leading-6 text-muted">
-					<strong class="text-ink">Scope note:</strong> Business-structure, worker-classification, tax, accounting, technology, AI, regulatory, and legal topics are general operational guidance from a practice owner's experience—not legal, tax, accounting, cybersecurity, compliance, or technology assurance. Confirm requirements with qualified professionals and the relevant payer or agency. Do not submit protected health information to tools or representatives without an approved basis for doing so.
-				</div>
-			</div>
-		</section>
-
-		<!-- CLINICAL TRAINING -->
-		<section id="clinical-training" class="mx-auto mt-10 max-w-6xl px-4 sm:px-6 lg:px-10" aria-labelledby="clinical-training-heading">
-			<div class="premium-card rounded-4xl p-8">
-				<p class="eyebrow">Clinical Education & Training</p>
-				<h2 id="clinical-training-heading" class="mt-4 text-4xl leading-none text-(--color-ink)">Practice-Grounded Training for Clinical Teams</h2>
-				<p class="mt-4 max-w-3xl text-sm leading-7 text-(--color-muted)">Live virtual or on-site programs draw from Dr. Cornett's doctorate, licensure, university teaching, and active assessment practice. Programs can be adapted for individuals, groups, agencies, and graduate training settings.</p>
-				<ul class="mt-6 grid gap-3 text-sm leading-7 text-(--color-muted) md:grid-cols-2">
-					{trainingTopics.map((item) => (
-						<li class="flex gap-3">
-							<span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-(--color-brand)"></span>
-							<span>{item}</span>
-						</li>
-					))}
-				</ul>
-			</div>
-		</section>
-
-		<!-- INSURANCE RECOUPMENT -->
-		<section class="mx-auto mt-10 max-w-6xl px-4 sm:px-6 lg:px-10" aria-labelledby="recoupment-consulting-heading">
-			<div class="premium-card rounded-4xl p-8">
-				<p class="eyebrow">Insurance Recoupment</p>
-				<h2 id="recoupment-consulting-heading" class="mt-4 text-3xl leading-none text-(--color-ink)">Insurance Recoupment Support</h2>
-				<p class="mt-4 max-w-2xl text-sm leading-7 text-(--color-muted)">
-					When an insurer demands money back through overpayment letters, retroactive adjustments, or audit findings, Morningtide can help review, dispute, and resolve those demands.
-				</p>
-				<p class="mt-5 text-sm text-(--color-muted)">
-					Scope and feasibility are discussed before work begins. <a class="font-semibold text-accent-text underline underline-offset-4 transition-colors hover:text-(--color-brand)" href="/pricing#recoupment-heading">See the recoupment fee structure →</a>
-				</p>
-			</div>
-		</section>
-
-		<section class="cta-strip mx-auto mt-10 max-w-6xl px-4 sm:px-6 lg:px-10">
+		<section class="cta-strip mx-auto mt-20 max-w-6xl px-4 sm:px-6 lg:px-10">
 			<div class="grid gap-8 lg:grid-cols-3">
 				<div>
 					<p class="eyebrow">Who This Is For</p>
-					<p class="mt-4 text-base leading-8 text-(--color-muted)">Clinicians developing assessment skills, experienced providers seeking case consultation, and practice owners navigating administrative, staffing, or revenue questions.</p>
+					<p class="mt-4 text-base leading-8 text-(--color-muted)">Clinicians developing assessment skills, experienced providers seeking case consultation, and organizations planning focused clinical training.</p>
 				</div>
 				<div>
-					<p class="eyebrow">What Clinicians Get</p>
-					<p class="mt-4 text-base leading-8 text-(--color-muted)">Actionable, scoped guidance with the clinical and non-clinical foundations made explicit. Combine related topics, then schedule follow-ups as your implementation progresses.</p>
+					<p class="eyebrow">Shared Consultation Rates</p>
+					<p class="mt-4 text-base leading-8 text-(--color-muted)">Clinical and practice-operations consultations use the same hourly session rates. CEU programs are quoted for the requested audience and format.</p>
+					<a class="mt-3 inline-flex font-semibold text-accent-text underline underline-offset-4" href="/pricing">Review pricing →</a>
 				</div>
 				<div>
 					<p class="eyebrow">Next Step</p>
-					<p class="mt-4 text-base leading-8 text-(--color-muted)"><a class="font-semibold text-accent-text underline underline-offset-4 transition-colors hover:text-(--color-brand)" href="/pricing">Review session rates and payment terms</a> before sending your inquiry.</p>
+					<p class="mt-4 text-base leading-8 text-(--color-muted)">Share your clinical question or training goals, and Heather will confirm fit and next steps within 1–2 business days.</p>
 					<a class="mt-4 inline-flex min-h-11 items-center rounded-full bg-(--color-accent) px-5 py-3 text-sm font-semibold text-(--color-button-ink) shadow-(--shadow-brand) transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-brand)" href="/#contact">Start with an inquiry</a>
 				</div>
 			</div>

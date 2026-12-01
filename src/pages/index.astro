@@ -1,5 +1,5 @@
 ---
-import { BookOpen, Briefcase, GraduationCap, Shield, MapPin, Tag, HelpCircle, ExternalLink } from 'lucide-react';
+import { BookOpen, Briefcase, GraduationCap, Shield, MapPin, ExternalLink } from 'lucide-react';
 import Layout from '../layouts/Layout.astro';
 import FadeIn from '../components/FadeIn.tsx';
 import AnimatedText from '../components/AnimatedText.tsx';
@@ -33,7 +33,7 @@ const serviceCards = [
 	{
 		title: 'Practice Operations',
 		description: 'Experience-based guidance on credentialing, private practice systems, staffing, payer rate increases, revenue audits, and practice finances.',
-		href: '/consulting',
+		href: '/practice-consulting',
 		icon: Briefcase,
 		cta: 'Explore practice consulting',
 	},
@@ -71,22 +71,6 @@ const populations = [
 	'Graduate training programs',
 ];
 
-const resourceCards = [
-	{
-		icon: Tag,
-		title: 'Pricing',
-		description: 'Session lengths, recoupment fees, training quotes, and payment terms in one place.',
-		href: '/pricing',
-		cta: 'View pricing',
-	},
-	{
-		icon: HelpCircle,
-		title: 'Getting Started',
-		description: 'Share your goals and preferred session length. Heather will reply within 1–2 business days to discuss fit and confirm next steps.',
-		href: '/#contact',
-		cta: 'Start an inquiry',
-	},
-];
 ---
 
 <Layout
@@ -148,7 +132,7 @@ const resourceCards = [
 					<ul class="mt-6 space-y-3 text-sm leading-7 text-muted">
 						{credentials.map((item) => (
 							<li class="flex gap-3">
-								<span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-(--color-brand)"></span>
+								<span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand"></span>
 								<span>{item}</span>
 							</li>
 						))}
@@ -204,7 +188,7 @@ const resourceCards = [
 					<p class="eyebrow">What Heather Offers</p>
 					<h2 id="services-heading" class="text-4xl leading-none text-ink sm:text-5xl">Three Ways to Work Together</h2>
 					<p class="mt-4 max-w-2xl text-base leading-8 text-muted">
-						Clinical consultation, private practice operations, and continuing education—with each service clearly framed around the experience supporting it.
+						Clinical consultation, private practice operations, and continuing education—with each service clearly framed around the experience supporting it. All consultation sessions use the same <a class="font-semibold text-accent-text underline underline-offset-4" href="/pricing">transparent hourly rates</a>.
 					</p>
 				</FadeIn>
 				<div class="grid gap-6 lg:grid-cols-3">
@@ -247,35 +231,6 @@ const resourceCards = [
 			</div>
 		</section>
 
-		<!-- ── RESOURCES ── -->
-		<section class="home-section bg-section-tint" aria-label="Resources">
-			<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-10">
-				<FadeIn>
-					<p class="eyebrow">Before You Reach Out</p>
-					<h2 class="text-4xl leading-none text-ink sm:text-5xl mb-10">Pricing &amp; Getting Started</h2>
-				</FadeIn>
-				<div class="grid gap-6 lg:grid-cols-2">
-					{resourceCards.map((card, i) => {
-						const Icon = card.icon;
-						return (
-							<AnimatedCard href={card.href} index={i} stagger={120} className="rounded-4xl p-8">
-								<div class="flex items-center gap-3 mb-4">
-									<div class="brand-icon-wrap">
-										<Icon className="h-5 w-5" aria-hidden="true" />
-									</div>
-									<h3 class="mb-0 text-2xl leading-none text-ink">{card.title}</h3>
-								</div>
-								<p class="text-base leading-8 text-muted">{card.description}</p>
-								<span class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-accent">
-									{card.cta}
-								</span>
-							</AnimatedCard>
-						);
-					})}
-				</div>
-			</div>
-		</section>
-
 		<!-- ── CONTACT ── -->
 		<section id="contact" class="home-section">
 			<div class="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-10">
@@ -288,25 +243,11 @@ const resourceCards = [
 								<p class="text-base leading-8 text-muted">
 									Reach out for clinical case or assessment consultation, private-practice operations guidance, or CEU training. Heather will follow up to identify the appropriate scope and next step.
 								</p>
+								<p class="text-sm leading-7 text-muted">
+									Share your goals and preferred session length. Heather will reply within 1–2 business days to discuss fit and confirm next steps. <a class="font-semibold text-accent-text underline underline-offset-4" href="/pricing">Review pricing before reaching out</a>.
+								</p>
 							</div>
-							<div class="space-y-3 pt-2">
-								<div class="flex items-center gap-3 text-sm font-semibold text-muted">
-									<svg class="h-4 w-4 shrink-0 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-									<a href={`mailto:${contactInfo.email}`} class="hover:text-ink transition-colors">{contactInfo.email}</a>
-								</div>
-								<div class="flex items-center gap-3 text-sm font-semibold text-muted">
-									<svg class="h-4 w-4 shrink-0 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.5a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.56 3h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l.81-.81a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 17z"/></svg>
-									<a href={`tel:${contactInfo.phone}`} class="hover:text-ink transition-colors">{contactInfo.phoneDisplay}</a>
-								</div>
-								<div class="flex items-center gap-3 text-sm font-semibold text-muted">
-									<svg class="h-4 w-4 shrink-0 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
-									<span>Remote / Virtual Sessions</span>
-								</div>
-								<div class="flex items-center gap-3 text-sm font-semibold text-muted">
-									<svg class="h-4 w-4 shrink-0 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-									<span>Response within 1–2 business days</span>
-								</div>
-							</div>
+							
 						</div>
 						<div class="rounded-3xl border border-line-soft bg-surface p-6 shadow-medium sm:p-8">
 							<ContactForm client:visible />
