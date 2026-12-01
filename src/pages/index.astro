@@ -5,7 +5,6 @@ import FadeIn from '../components/FadeIn.tsx';
 import AnimatedText from '../components/AnimatedText.tsx';
 import AnimatedCard from '../components/AnimatedCard.tsx';
 import ContactForm from '../components/ContactForm.tsx';
-import { contactInfo } from '../data';
 
 const trustCredentials = [
 	{ icon: Shield, label: 'Clinical Consultation' },
@@ -46,21 +45,6 @@ const serviceCards = [
 	},
 ];
 
-const differentiators = [
-	{
-		title: 'Grounded in Active Practice',
-		description: 'Clinical insight and business guidance shaped by an active multi-state assessment and private practice — not a theoretical model.',
-	},
-	{
-		title: 'Clear Scope',
-		description: 'Credentialed clinical consultation is separated from generalist practice-operations guidance, so you know the expertise behind each service.',
-	},
-	{
-		title: 'CEUs That Transfer',
-		description: 'Trainings built for immediate clinical application — useful the next time you see a client.',
-	},
-];
-
 const populations = [
 	'Solo practitioners and group practices',
 	'Clinicians building an assessment practice',
@@ -80,46 +64,51 @@ const populations = [
 	<main id="main-content" class="page-main">
 
 		<!-- ── HERO ── -->
-		<section class="hero-shell relative overflow-hidden">
-			<div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_90%_60%_at_50%_-15%,rgba(167,139,250,0.18),transparent),radial-gradient(ellipse_50%_35%_at_5%_0%,rgba(139,92,246,0.12),transparent),radial-gradient(ellipse_50%_35%_at_95%_5%,rgba(167,139,250,0.09),transparent)]"></div>
-			<div class="mx-auto flex max-w-5xl flex-col items-center text-center">
-				<FadeIn delay={0} duration={800}>
-					<p class="eyebrow">Morningtide Consulting and Collective</p>
-				</FadeIn>
-				<AnimatedText
-					text="Private practice is hard. You don't have to figure it out alone."
-					as="h1"
-					split="word"
-					stagger={35}
-					delay={150}
-					duration={600}
-					class="mt-6 max-w-4xl text-wrap-balance text-5xl leading-[1.08] text-ink sm:text-6xl lg:text-7xl"
-				/>
-				<FadeIn delay={600}>
-					<p class="mt-8 max-w-3xl text-lg leading-8 text-muted sm:text-xl">
-						Clinical questions and business decisions require different kinds of expertise. Morningtide pairs credentialed consultation on assessment and diagnosis with practical, experience-based guidance on running a sustainable private practice.
-					</p>
-				</FadeIn>
-				<FadeIn delay={950}>
-					<div class="mt-10 flex flex-wrap justify-center gap-4">
-						<a class="inline-flex min-h-11 items-center rounded-full bg-accent px-6 py-3 text-sm font-semibold text-button-ink shadow-brand transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand" href="#contact">
-							Get Guidance
-						</a>
-						<a class="inline-flex min-h-11 items-center rounded-full border border-line bg-surface px-6 py-3 text-sm font-semibold text-ink transition-all duration-300 hover:-translate-y-0.5 hover:shadow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand" href="#about">
-											Meet the Founder
-						</a>
-					</div>
-				</FadeIn>
-				<FadeIn delay={1150}>
-					<div class="mt-12 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 border-t border-line-soft pt-8">
-						{trustCredentials.map(({ icon: Icon, label }) => (
-							<div class="flex items-center gap-2 text-xs font-semibold text-muted">
-								<Icon className="h-4 w-4 shrink-0 text-brand" aria-hidden="true" />
-								<span>{label}</span>
-							</div>
-						))}
-					</div>
-				</FadeIn>
+		<section class="hero-shell home-hero relative overflow-hidden">
+			<div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_90%_60%_at_50%_-15%,rgba(103,82,138,0.15),transparent),radial-gradient(ellipse_50%_35%_at_5%_0%,rgba(79,127,117,0.1),transparent),radial-gradient(ellipse_50%_35%_at_95%_5%,rgba(103,82,138,0.08),transparent)]"></div>
+			<div class="home-hero__grid mx-auto grid max-w-7xl items-center">
+				<div class="home-hero__heading">
+					<FadeIn delay={0} duration={800}>
+						<p class="eyebrow">Morningtide Consulting and Collective</p>
+					</FadeIn>
+					<AnimatedText
+						text="Eliminating the Stress of Running Private practice."
+						as="h1"
+						split="word"
+						stagger={35}
+						delay={150}
+						duration={600}
+						class="hero-title mt-5 max-w-3xl text-wrap-balance text-5xl leading-[1.04] text-ink lg:text-7xl"
+					/>
+				</div>
+
+				<div class="home-hero__details">
+					<FadeIn delay={600}>
+						<p class="hero-description max-w-2xl text-lg leading-8 text-muted">
+							Clinical questions and business decisions require different kinds of expertise. Morningtide pairs credentialed consultation on assessment and diagnosis with practical, experience-based guidance on running a sustainable private practice.
+						</p>
+					</FadeIn>
+					<FadeIn delay={950}>
+						<div class="hero-actions mt-8 flex flex-wrap gap-3">
+							<a class="inline-flex min-h-11 items-center rounded-full bg-accent px-6 py-3 text-sm font-semibold text-button-ink shadow-brand transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand" href="#contact">
+								Get Guidance
+							</a>
+							<a class="inline-flex min-h-11 items-center rounded-full border border-line bg-surface px-6 py-3 text-sm font-semibold text-ink transition-all duration-300 hover:-translate-y-0.5 hover:shadow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand" href="#about">
+								Meet the Founder
+							</a>
+						</div>
+					</FadeIn>
+					<FadeIn delay={1150}>
+						<div class="hero-trust mt-9 grid grid-cols-2 gap-x-5 gap-y-3 border-t border-line-soft pt-6 lg:flex lg:flex-wrap lg:gap-x-6">
+							{trustCredentials.map(({ icon: Icon, label }) => (
+								<div class="flex items-center gap-2 text-xs font-semibold text-muted">
+									<Icon className="h-4 w-4 shrink-0 text-brand" aria-hidden="true" />
+									<span>{label}</span>
+								</div>
+							))}
+						</div>
+					</FadeIn>
+				</div>
 			</div>
 		</section>
 
@@ -213,24 +202,6 @@ const populations = [
 			</div>
 		</section>
 
-		<!-- ── WHY MORNINGTIDE ── -->
-		<section class="home-section" aria-labelledby="why-heading">
-			<div class="mx-auto w-full max-w-6xl space-y-10 px-4 sm:px-6 lg:px-10">
-				<FadeIn>
-					<p class="eyebrow">Why Clinicians Choose Morningtide</p>
-					<h2 id="why-heading" class="text-4xl leading-none text-ink sm:text-5xl">Built for Clinicians Who Want Useful Answers</h2>
-				</FadeIn>
-				<div class="grid gap-6 lg:grid-cols-3">
-					{differentiators.map((item, i) => (
-						<AnimatedCard index={i} stagger={140} className="differentiator-card rounded-[1.75rem] p-6">
-							<h3 class="mb-0 text-2xl leading-tight text-ink">{item.title}</h3>
-							<p class="mt-4 text-base leading-8 text-muted">{item.description}</p>
-						</AnimatedCard>
-					))}
-				</div>
-			</div>
-		</section>
-
 		<!-- ── CONTACT ── -->
 		<section id="contact" class="home-section">
 			<div class="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-10">
@@ -260,26 +231,26 @@ const populations = [
 </Layout>
 
 <style>
+	.home-hero {
+		display: flex;
+		min-height: calc(100svh - var(--header-height-desktop));
+		padding: clamp(2.5rem, 7vh, 5rem) clamp(1rem, 4vw, 2.5rem);
+	}
+
+	.home-hero__grid {
+		width: 100%;
+		grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+		gap: clamp(3rem, 7vw, 8rem);
+	}
+
+	.home-hero__heading,
+	.home-hero__details {
+		position: relative;
+		z-index: 1;
+	}
+
 	.home-section {
 		padding-block: clamp(3.5rem, 8vw, 5.5rem);
-	}
-
-	.section-rail {
-		position: relative;
-		padding-top: 1.25rem;
-	}
-
-	.section-rail::before {
-		content: '';
-		position: absolute;
-		left: 0;
-		top: 0;
-		width: min(9rem, 35vw);
-		height: 2px;
-		border-radius: 999px;
-		background: linear-gradient(90deg, rgba(167, 139, 250, 0.18), rgba(167, 139, 250, 1), rgba(167, 139, 250, 0.18));
-		background-size: 220% 100%;
-		animation: railShift 8s ease-in-out infinite;
 	}
 
 	.service-card {
@@ -294,25 +265,9 @@ const populations = [
 		height: 2px;
 		width: 100%;
 		border-radius: 999px;
-		background: linear-gradient(90deg, transparent, rgba(167, 139, 250, 0.95), transparent);
+		background: linear-gradient(90deg, transparent, var(--color-secondary), transparent);
 		background-size: 200% 100%;
 		animation: railShift 10s linear infinite;
-	}
-
-	.differentiator-card {
-		position: relative;
-		overflow: hidden;
-	}
-
-	.differentiator-card::after {
-		content: '';
-		position: absolute;
-		inset: 0;
-		border-radius: inherit;
-		pointer-events: none;
-		background: linear-gradient(120deg, transparent 30%, rgba(167, 139, 250, 0.12) 50%, transparent 70%);
-		transform: translateX(-140%);
-		animation: sheen 9s ease-in-out infinite;
 	}
 
 	@keyframes railShift {
@@ -321,21 +276,41 @@ const populations = [
 		}
 	}
 
-	@keyframes sheen {
-		0%,
-		40%,
-		100% {
-			transform: translateX(-140%);
+	@media (max-width: 1023px) {
+		.home-hero {
+			min-height: calc(100svh - var(--header-height-mobile));
+			padding: clamp(1.25rem, 4vh, 2.5rem) 1rem clamp(1.5rem, 5vh, 3rem);
 		}
-		60% {
-			transform: translateX(140%);
+
+		.home-hero__grid {
+			display: block;
+			max-width: 48rem;
+		}
+
+		.hero-title {
+			margin-top: 0.75rem;
+			font-size: clamp(2.45rem, 9vw, 4rem);
+			line-height: 1.02;
+		}
+
+		.hero-description {
+			margin-top: 1.5rem;
+			font-size: 1rem;
+			line-height: 1.6;
+		}
+
+		.hero-actions {
+			margin-top: 1.5rem;
+		}
+
+		.hero-trust {
+			margin-top: 1.5rem;
+			padding-top: 1.25rem;
 		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.section-rail::before,
-		.service-card::before,
-		.differentiator-card::after {
+		.service-card::before {
 			animation: none !important;
 		}
 	}

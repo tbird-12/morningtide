@@ -1,32 +1,34 @@
-/* ── Theme: Midnight Iris — Dark Premium Design System ── */
+/* Theme: Daybreak Iris - Light, calm, and modern */
 
 :root {
     /* Color System */
-    --color-page: #09090b;
-    --color-surface: #18181b;
-    --color-surface-strong: #27272a;
-    --color-brand: #a78bfa;
-    --color-brand-soft: rgba(167, 139, 250, 0.1);
-    --color-accent: #a78bfa;
-    --color-accent-soft: rgba(167, 139, 250, 0.06);
-    --color-accent-text: #c4b5fd;
-    --color-ink: #fafafa;
-    --color-muted: #a1a1aa;
-    --color-line: #3f3f46;
-    --color-line-soft: rgba(250, 250, 250, 0.06);
-    --color-header-bg: rgba(9, 9, 11, 0.85);
-    --color-button-ink: #09090b;
-    --color-section-tint: #141417;
-    --color-overlay: rgba(0, 0, 0, 0.7);
+    --color-page: #f8f7f3;
+    --color-surface: #fffefa;
+    --color-surface-strong: #e8e3ed;
+    --color-brand: #67528a;
+    --color-brand-soft: rgba(103, 82, 138, 0.1);
+    --color-secondary: #4f7f75;
+    --color-secondary-soft: rgba(79, 127, 117, 0.12);
+    --color-accent: #67528a;
+    --color-accent-soft: rgba(103, 82, 138, 0.06);
+    --color-accent-text: #584475;
+    --color-ink: #292735;
+    --color-muted: #686572;
+    --color-line: #c8c2cf;
+    --color-line-soft: rgba(55, 47, 66, 0.12);
+    --color-header-bg: rgba(248, 247, 243, 0.92);
+    --color-button-ink: #ffffff;
+    --color-section-tint: #efedf3;
+    --color-overlay: rgba(41, 39, 53, 0.28);
 
-    /* Shadows — pronounced depth for dark theme */
-    --shadow-soft: 0 2px 20px rgba(0, 0, 0, 0.4);
-    --shadow-medium: 0 12px 60px rgba(0, 0, 0, 0.6);
-    --shadow-brand: 0 8px 32px rgba(167, 139, 250, 0.25);
+    /* Shadows */
+    --shadow-soft: 0 4px 20px rgba(55, 47, 66, 0.08);
+    --shadow-medium: 0 18px 56px rgba(55, 47, 66, 0.12);
+    --shadow-brand: 0 8px 28px rgba(103, 82, 138, 0.2);
 
     /* Body ambient glows */
-    --body-glow-brand: rgba(167, 139, 250, 0.07);
-    --body-glow-muted: rgba(139, 92, 246, 0.04);
+    --body-glow-brand: rgba(103, 82, 138, 0.08);
+    --body-glow-muted: rgba(79, 127, 117, 0.07);
 
     /* Typography */
     --font-body: 'Inter', 'Manrope', sans-serif;
@@ -39,6 +41,8 @@
     --color-surface-strong: var(--color-surface-strong);
     --color-brand: var(--color-brand);
     --color-brand-soft: var(--color-brand-soft);
+    --color-secondary: var(--color-secondary);
+    --color-secondary-soft: var(--color-secondary-soft);
     --color-accent: var(--color-accent);
     --color-accent-soft: var(--color-accent-soft);
     --color-accent-text: var(--color-accent-text);

@@ -329,7 +329,7 @@ export default function ContactForm() {
 			</div>
 
 			{status === 'error' && (
-				<p role="alert" aria-live="assertive" className="rounded-2xl border border-red-900/50 bg-red-950/40 px-4 py-3 text-sm text-red-300">
+				<p role="alert" aria-live="assertive" className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
 					Something went wrong. Please email us directly at{' '}
 					<a href={`mailto:${CONTACT_EMAIL}`} className="underline">
 						{CONTACT_EMAIL}

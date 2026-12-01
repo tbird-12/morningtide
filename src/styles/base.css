@@ -19,7 +19,7 @@ body {
     line-height: 1.75;
     font-weight: 400;
     background:
-        radial-gradient(ellipse 100% 50% at 50% -8%, rgba(167, 139, 250, 0.14), transparent),
+        radial-gradient(ellipse 100% 50% at 50% -8%, rgba(103, 82, 138, 0.12), transparent),
         radial-gradient(at 0% 0%, var(--body-glow-brand), transparent 50%),
         radial-gradient(at 100% 0%, var(--body-glow-muted), transparent 50%),
         var(--color-page);
@@ -75,7 +75,7 @@ p {
 }
 
 ::selection {
-    background: rgba(167, 139, 250, 0.25);
+    background: rgba(103, 82, 138, 0.2);
     color: var(--color-ink);
 }
 

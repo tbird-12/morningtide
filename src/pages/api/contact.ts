@@ -78,8 +78,8 @@ export const POST: APIRoute = async ({ request }) => {
 
 		const html = `
 <div style="font-family:sans-serif;max-width:600px;color:#2d3230">
-  <h2 style="color:#a3957d;margin-bottom:8px">New Inquiry — Morningtide MCC</h2>
-  <hr style="border:none;border-top:1px solid #e8e5dd;margin-bottom:24px"/>
+  <h2 style="color:#67528a;margin-bottom:8px">New Inquiry — Morningtide MCC</h2>
+  <hr style="border:none;border-top:1px solid #c8c2cf;margin-bottom:24px"/>
   <table style="border-collapse:collapse;width:100%">
     <tr><td style="padding:8px 0;color:#6b7571;font-size:13px;width:160px">Name</td><td style="padding:8px 0;font-weight:600">${safeName}</td></tr>
     <tr><td style="padding:8px 0;color:#6b7571;font-size:13px">Reply-to</td><td style="padding:8px 0"><a href="mailto:${safeEmail}">${safeEmail}</a></td></tr>
@@ -89,7 +89,7 @@ export const POST: APIRoute = async ({ request }) => {
     ${isTimedSession && safePreferredDate ? `<tr><td style="padding:8px 0;color:#6b7571;font-size:13px">Preferred Date</td><td style="padding:8px 0">${safePreferredDate}</td></tr>` : ''}
     ${isTimedSession && safePreferredTime ? `<tr><td style="padding:8px 0;color:#6b7571;font-size:13px">Preferred Time</td><td style="padding:8px 0">${safePreferredTime}</td></tr>` : ''}
   </table>
-  <hr style="border:none;border-top:1px solid #e8e5dd;margin:16px 0"/>
+  <hr style="border:none;border-top:1px solid #c8c2cf;margin:16px 0"/>
   <p style="white-space:pre-wrap;line-height:1.6">${safeMessage}</p>
 </div>`.trim();
 

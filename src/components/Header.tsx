@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { Mail } from 'lucide-react';
 import { contactInfo } from '../data';
-import logoLight from '../assets/logo-light.jpg';
+import logoLight from '../assets/logo-dark.jpg';
 
 interface NavItem {
 	label: string;
@@ -72,7 +72,7 @@ function MobileNav({ currentPath, open, onClose }: { currentPath: string; open: 
 			<div
 				className="fixed inset-0 z-40 backdrop-blur-md md:hidden"
 				style={{
-					background: 'linear-gradient(180deg, rgba(7, 8, 13, 0.74) 0%, rgba(7, 8, 13, 0.9) 100%)',
+					background: 'linear-gradient(180deg, rgba(248, 247, 243, 0.72) 0%, rgba(239, 237, 243, 0.9) 100%)',
 					opacity: open ? 1 : 0,
 					pointerEvents: open ? 'auto' : 'none',
 					transition: 'opacity 320ms cubic-bezier(0.16,1,0.3,1)',
@@ -87,7 +87,7 @@ function MobileNav({ currentPath, open, onClose }: { currentPath: string; open: 
 				role="dialog"
 				aria-label="Navigation menu"
 				aria-modal="true"
-				className="fixed z-50 max-h-[calc(100vh-var(--header-height-mobile)-env(safe-area-inset-top,0px)-1.5rem)] overflow-hidden rounded-3xl border border-white/10 bg-[#0b0d15]/95 ring-1 ring-inset ring-white/10 backdrop-blur-2xl md:hidden"
+				className="fixed z-50 max-h-[calc(100vh-var(--header-height-mobile)-env(safe-area-inset-top,0px)-1.5rem)] overflow-hidden rounded-3xl border border-line-soft bg-surface/95 ring-1 ring-inset ring-line-soft backdrop-blur-2xl md:hidden"
 				style={{
 					top: 'calc(var(--header-height-mobile) + env(safe-area-inset-top, 0px) + 0.5rem)',
 					left: '0.75rem',
@@ -96,12 +96,12 @@ function MobileNav({ currentPath, open, onClose }: { currentPath: string; open: 
 					transform: open ? 'translateY(0) scale(1)' : 'translateY(-16px) scale(0.985)',
 					pointerEvents: open ? 'auto' : 'none',
 					transition: 'opacity 320ms cubic-bezier(0.16,1,0.3,1), transform 320ms cubic-bezier(0.16,1,0.3,1)',
-					boxShadow: open ? '0 34px 82px rgba(12, 10, 24, 0.65)' : 'none',
+					boxShadow: open ? '0 34px 82px rgba(55, 47, 66, 0.22)' : 'none',
 				}}
 				aria-hidden={!open}
 			>
 				<div className="flex h-full flex-col">
-					<div className="border-b border-white/10 px-5 pt-5 pb-4">
+					<div className="border-b border-line-soft px-5 pt-5 pb-4">
 						<p className="text-[0.64rem] font-semibold uppercase tracking-[0.2em] text-brand/80">Navigation</p>
 						<p className="mt-2 text-lg font-semibold text-ink">Explore Morningtide</p>
 					</div>
@@ -112,8 +112,8 @@ function MobileNav({ currentPath, open, onClose }: { currentPath: string; open: 
 								key={item.href}
 								className={`flex min-h-12 items-center justify-between rounded-2xl border px-4 py-3 text-sm font-semibold shadow-soft transition-all duration-300 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
 									isActivePath(currentPath, item.href)
-										? 'border-brand/35 bg-white/5 text-ink'
-										: 'border-white/10 bg-white/2 text-muted hover:border-white/20 hover:text-ink'
+										? 'border-brand/35 bg-brand-soft text-ink'
+										: 'border-line-soft bg-page text-muted hover:border-brand/20 hover:text-ink'
 								}`}
 								href={item.href}
 								onClick={onClose}
@@ -127,7 +127,7 @@ function MobileNav({ currentPath, open, onClose }: { currentPath: string; open: 
 						))}
 					</div>
 
-					<div className="space-y-3 border-t border-white/10 px-4 pt-4 pb-5">
+					<div className="space-y-3 border-t border-line-soft px-4 pt-4 pb-5">
 						<a
 							className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-accent px-5 py-3 text-sm font-semibold text-button-ink shadow-brand transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
 							href="/#contact"
@@ -157,7 +157,7 @@ export default function Header({ currentPath }: { currentPath: string }) {
 
 	return (
 		<>
-			<header className="sticky top-0 left-0 right-0 z-60 border-b border-line-soft bg-[#0d0d13]/95 backdrop-blur-xl">
+			<header className="sticky top-0 left-0 right-0 z-60 border-b border-line-soft bg-(--color-header-bg) backdrop-blur-xl">
 				{/* ── Desktop ── */}
 				<div className="mx-auto hidden max-w-7xl items-center justify-between px-4 py-3 md:flex md:px-6 lg:px-8">
 					{/* Logo + brand name */}
@@ -166,7 +166,7 @@ export default function Header({ currentPath }: { currentPath: string }) {
 						className="flex shrink-0 items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
 						aria-label="Morningtide Consulting and Collective home"
 					>
-						<figure className="h-10 w-10 overflow-hidden rounded-xl border border-white/15 shadow-soft">
+						<figure className="h-10 w-10 overflow-hidden rounded-xl border border-line-soft shadow-soft">
 							<img
 								src={logoLight.src}
 								alt="Morningtide Consulting and Collective Logo"
@@ -187,8 +187,8 @@ export default function Header({ currentPath }: { currentPath: string }) {
 									href={item.href}
 									className={`inline-flex min-h-9 items-center rounded-full px-4 py-2 text-[0.7rem] font-semibold uppercase tracking-[0.16em] transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
 										isActivePath(currentPath, item.href)
-											? 'bg-white/8 text-ink'
-											: 'text-muted hover:bg-white/4 hover:text-ink'
+											? 'bg-brand-soft text-ink'
+											: 'text-muted hover:bg-section-tint hover:text-ink'
 									}`}
 									aria-current={isActivePath(currentPath, item.href) ? 'page' : undefined}
 								>
@@ -198,7 +198,7 @@ export default function Header({ currentPath }: { currentPath: string }) {
 						</nav>
 						<a
 							href="/#contact"
-							className="ml-3 inline-flex min-h-9 items-center rounded-full bg-[linear-gradient(135deg,#a78bfa_0%,#d8b4fe_100%)] px-5 py-2 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-[#120f1d] shadow-[0_12px_30px_rgba(167,139,250,0.4)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_20px_36px_rgba(167,139,250,0.5)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+							className="ml-3 inline-flex min-h-9 items-center rounded-full bg-[linear-gradient(135deg,var(--color-brand),var(--color-secondary))] px-5 py-2 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-button-ink shadow-brand transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
 						>
 							Book a Consultation
 						</a>
@@ -208,13 +208,13 @@ export default function Header({ currentPath }: { currentPath: string }) {
 				{/* ── Mobile ── */}
 				<div className="md:hidden">
 					<div className="flex h-[calc(var(--header-height-mobile)+env(safe-area-inset-top,0px))] items-end px-3 pb-2">
-						<div className="flex h-[calc(var(--header-height-mobile)-0.5rem)] w-full items-center justify-between rounded-3xl border border-white/10 bg-[#0d1019]/90 px-3 shadow-[0_18px_45px_rgba(11,8,24,0.45)] ring-1 ring-inset ring-white/10 backdrop-blur-2xl">
+						<div className="flex h-[calc(var(--header-height-mobile)-0.5rem)] w-full items-center justify-between rounded-3xl border border-line-soft bg-surface/90 px-3 shadow-medium ring-1 ring-inset ring-line-soft backdrop-blur-2xl">
 							<a
 								className="group flex min-w-0 items-center gap-3"
 								href="/"
 								aria-label="Morningtide Consulting and Collective home"
 							>
-								<figure className="h-9 w-9 overflow-hidden rounded-xl border border-white/15 shadow-soft">
+								<figure className="h-9 w-9 overflow-hidden rounded-xl border border-line-soft shadow-soft">
 									<img
 										src={logoLight.src}
 										alt="Morningtide Consulting and Collective Logo"
@@ -228,7 +228,7 @@ export default function Header({ currentPath }: { currentPath: string }) {
 
 							<button
 								type="button"
-								className="inline-flex min-h-9 min-w-20 items-center justify-center gap-2 rounded-full border border-white/10 bg-white/3 px-3 text-xs font-semibold uppercase tracking-[0.14em] text-ink transition-all duration-300 hover:border-white/20 hover:bg-white/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+								className="inline-flex min-h-9 min-w-20 items-center justify-center gap-2 rounded-full border border-line-soft bg-page px-3 text-xs font-semibold uppercase tracking-[0.14em] text-ink transition-all duration-300 hover:border-brand/30 hover:bg-section-tint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
 								aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
 								aria-expanded={mobileOpen}
 								aria-controls="mobile-navigation"
