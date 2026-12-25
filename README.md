@@ -65,6 +65,10 @@ Global GA script loading is prepared and only activates when a measurement ID is
 5. Deploy:
    - `npm run deploy`
 
+For Cloudflare Workers Builds, configure the dashboard deploy command as
+`npx cf deploy --prebuilt`. Do not use `npx wrangler deploy`: Astro's Cloudflare
+adapter produces `.cloudflare/output`, which is deployed by the `cf` CLI.
+
 `src/pages/api/contact.ts` is server-side only (`prerender = false`) and includes:
 - required field validation
 - email format validation

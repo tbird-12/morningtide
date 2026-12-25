@@ -223,7 +223,7 @@ rg '//' src/ | grep -i 'unused\|dead\|old'
 ### Build & Test
 ```bash
 npm run build        # Verify build succeeds
-npm run preview      # Local preview (requires Wrangler)
+npm run preview      # Local preview (Cloudflare cf CLI)
 ```
 
 ---
