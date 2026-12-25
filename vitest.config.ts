@@ -13,5 +13,11 @@ export default defineConfig({
 	resolve: {
 		// Prevent Astro/Cloudflare plugins from loading during test runs
 		conditions: ['node'],
+		alias: {
+			'cloudflare:workers': new URL(
+				'./src/__tests__/mocks/cloudflare-workers.ts',
+				import.meta.url,
+			).pathname,
+		},
 	},
 });

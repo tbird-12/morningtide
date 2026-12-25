@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { env } from 'cloudflare:workers';
 import { Resend } from 'resend';
 import { escapeHtml } from '../../utils/html';
 import { EMAIL_REGEX } from '../../utils/validation';
@@ -54,8 +55,8 @@ export const POST: APIRoute = async ({ request }) => {
 			return json({ error: 'Invalid email address.' }, 400);
 		}
 
-		const apiKey = import.meta.env.RESEND_API_KEY;
-		const toEmail = import.meta.env.CONTACT_TO_EMAIL ?? 'info@morningtidecc.com';
+		const apiKey = env.RESEND_API_KEY;
+		const toEmail = env.CONTACT_TO_EMAIL || 'info@morningtidecc.com';
 		if (!apiKey) {
 			console.error('[contact] Missing RESEND_API_KEY.');
 			return json({ error: 'Email service is not configured.' }, 500);
@@ -106,7 +107,7 @@ export const POST: APIRoute = async ({ request }) => {
 
 		if (response.error) {
 			console.error('[contact] Resend error:', response.error);
-			return json({ error: 'Email delivery failed. Please try again.' }, 502);
+			return json({ error: 'Email delivery failed.' }, 502);
 		}
 
 		return json({ success: true });

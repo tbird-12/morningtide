@@ -44,6 +44,7 @@ export default function InquiryForm() {
 	const uid = useId();
 	const id = (field: string) => `${uid}-${field}`;
 	const [status, setStatus] = useState<Status>('idle');
+	const [errorMessage, setErrorMessage] = useState('');
 	const [errors, setErrors] = useState<FormErrors>({});
 
 	const [form, setForm] = useState<FormState>({
@@ -100,6 +101,7 @@ export default function InquiryForm() {
 			}
 
 			setStatus('submitting');
+			setErrorMessage('');
 			try {
 				const payload = new FormData();
 				payload.set('name', form.name);
@@ -124,8 +126,20 @@ export default function InquiryForm() {
 					method: 'POST',
 					body: payload,
 				});
-				setStatus(response.ok ? 'success' : 'error');
+				if (response.ok) {
+					setStatus('success');
+					return;
+				}
+
+				const body = (await response.json().catch(() => null)) as
+					| { error?: string }
+					| null;
+				setErrorMessage(
+					body?.error ?? 'Submission failed. Please try again.',
+				);
+				setStatus('error');
 			} catch {
+				setErrorMessage('Unable to reach the contact service. Please try again.');
 				setStatus('error');
 			}
 		},
@@ -319,7 +333,7 @@ export default function InquiryForm() {
 
 			{status === 'error' && (
 				<p role="alert" className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-					Submission failed. Please email{' '}
+					{errorMessage} Please email{' '}
 					<a href={`mailto:${CONTACT_EMAIL}`} className="underline">
 						{CONTACT_EMAIL}
 					</a>{' '}
