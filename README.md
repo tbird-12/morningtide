@@ -55,10 +55,10 @@ Global GA script loading is prepared and only activates when a measurement ID is
 ## Contact delivery (Resend + Cloudflare)
 
 1. Install deps: `npm install`
-2. Set Wrangler secret:
-   - `npx wrangler secret put RESEND_API_KEY`
+2. Set the required Worker secret:
+   - `npx cf workers secrets update RESEND_API_KEY --worker morningtide`
 3. Optional destination override:
-   - `npx wrangler secret put CONTACT_TO_EMAIL`
+   - `npx cf workers secrets update CONTACT_TO_EMAIL --worker morningtide`
 4. Verify sending domain in Resend:
    - Add and verify DNS records in Cloudflare DNS for your chosen sender domain.
    - Wait for SPF/DKIM verification to show as complete in Resend before production sending.
