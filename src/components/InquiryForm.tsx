@@ -1,4 +1,4 @@
-import { useState, useCallback, useId, useMemo } from 'react';
+import { useState, useCallback, useId, useMemo, useEffect, useRef } from 'react';
 
 const CONTACT_EMAIL = 'info@morningtidecc.com';
 
@@ -46,6 +46,7 @@ export default function InquiryForm() {
 	const [status, setStatus] = useState<Status>('idle');
 	const [errorMessage, setErrorMessage] = useState('');
 	const [errors, setErrors] = useState<FormErrors>({});
+	const formOpenedAt = useRef(0);
 
 	const [form, setForm] = useState<FormState>({
 		name: '',
@@ -59,6 +60,10 @@ export default function InquiryForm() {
 	});
 
 	const isEvaluation = form.inquiryType === 'evaluation';
+
+	useEffect(() => {
+		formOpenedAt.current = Date.now();
+	}, []);
 
 	const stateGuidance = useMemo(() => {
 		switch (form.evaluationState) {
@@ -120,6 +125,7 @@ export default function InquiryForm() {
 				);
 				payload.set('message', form.message);
 				payload.set('website', form.website);
+				payload.set('formOpenedAt', formOpenedAt.current.toString());
 				payload.set('practice', '');
 
 				const response = await fetch('/api/contact', {

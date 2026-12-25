@@ -489,6 +489,7 @@ var contact_exports = /* @__PURE__ */ __exportAll({
 	POST: () => POST,
 	prerender: () => false
 });
+var MIN_FORM_COMPLETION_MS = 2e3;
 var INQUIRY_LABELS = {
 	"self-pay-virtual-evaluation": "Self-Pay Virtual Evaluation",
 	"clinician-consultation": "Clinician Case Consultation",
@@ -512,6 +513,9 @@ var POST = async ({ request }) => {
 	try {
 		const data = await request.formData();
 		if (data.get("website")?.toString().trim() ?? "") return json({ success: true });
+		const formOpenedAt = Number(data.get("formOpenedAt"));
+		const elapsedMs = Date.now() - formOpenedAt;
+		if (!Number.isFinite(formOpenedAt) || formOpenedAt <= 0 || elapsedMs < MIN_FORM_COMPLETION_MS) return json({ success: true });
 		const name = data.get("name")?.toString().trim() ?? "";
 		const email = data.get("email")?.toString().trim() ?? "";
 		const phone = data.get("phone")?.toString().trim() ?? "";

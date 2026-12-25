@@ -6,6 +6,8 @@ import { EMAIL_REGEX } from '../../utils/validation';
 
 export const prerender = false;
 
+const MIN_FORM_COMPLETION_MS = 2_000;
+
 const INQUIRY_LABELS: Record<string, string> = {
 	'self-pay-virtual-evaluation': 'Self-Pay Virtual Evaluation',
 	'clinician-consultation': 'Clinician Case Consultation',
@@ -13,14 +15,14 @@ const INQUIRY_LABELS: Record<string, string> = {
 };
 
 const EVALUATION_STATE_LABELS: Record<string, string> = {
-	'new-mexico': 'New Mexico (Albuquerque, Santa Fe, or Las Cruces)',
+	'new-mexico': 'New Mexico (e.g., Albuquerque, Santa Fe)',
 	psypact: 'Another PSYPACT participating state',
-	other: 'Other State',
+	other: 'Other State (Not PSYPACT)',
 };
 
 const AGE_FIT_LABELS: Record<string, string> = {
 	'late-teen-adult': 'Late teen to adult (best fit for virtual testing)',
-	'younger-than-late-teen': 'Younger than late teen (fit reviewed case-by-case)',
+	'younger-than-late-teen': 'Younger than 15 (fit reviewed case-by-case)',
 	'not-sure': 'Not sure',
 };
 
@@ -36,6 +38,16 @@ export const POST: APIRoute = async ({ request }) => {
 
 		const website = data.get('website')?.toString().trim() ?? '';
 		if (website) {
+			return json({ success: true });
+		}
+
+		const formOpenedAt = Number(data.get('formOpenedAt'));
+		const elapsedMs = Date.now() - formOpenedAt;
+		if (
+			!Number.isFinite(formOpenedAt) ||
+			formOpenedAt <= 0 ||
+			elapsedMs < MIN_FORM_COMPLETION_MS
+		) {
 			return json({ success: true });
 		}
 
