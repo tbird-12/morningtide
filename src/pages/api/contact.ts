@@ -97,7 +97,7 @@ export const POST: APIRoute = async ({ request }) => {
 `.trim();
 
 		const response = await resend.emails.send({
-			from: 'Morningtide Contact Form <noreply@morningtidecc.com>',
+			from: 'Morningtide Contact Form <info@morningtidecc.com>',
 			to: toEmail,
 			replyTo: email,
 			subject: `New inquiry — ${INQUIRY_LABELS[service] ?? service}`,
