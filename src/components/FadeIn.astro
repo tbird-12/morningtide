@@ -1,0 +1,36 @@
+---
+interface Props {
+	as?: 'div' | 'section' | 'article';
+	direction?: 'up' | 'down' | 'left' | 'right' | 'none';
+	delay?: number;
+	duration?: number;
+	distance?: number;
+	animate?: boolean;
+	class?: string;
+}
+
+const {
+	as: Tag = 'div',
+	direction = 'up',
+	delay = 0,
+	duration = 700,
+	distance = 24,
+	animate = false,
+	class: className = '',
+} = Astro.props;
+
+const style = animate
+	? {
+			'--enter-delay': `${delay}ms`,
+			'--enter-duration': `${duration}ms`,
+			'--enter-distance': `${distance}px`,
+		}
+	: undefined;
+---
+
+<Tag
+	class={`${animate ? `enter-fade enter-fade--${direction}` : ''} ${className}`.trim()}
+	style={style}
+>
+	<slot />
+</Tag>

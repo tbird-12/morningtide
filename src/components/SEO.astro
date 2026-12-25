@@ -1,4 +1,6 @@
 ---
+import { credentials } from '../data';
+
 interface Props {
   title: string;
   description: string;
@@ -53,6 +55,13 @@ const orgSchema = {
     honorificPrefix: 'Dr.',
     honorificSuffix: 'Ph.D.',
     jobTitle: 'Licensed Psychologist',
+    description:
+      'Licensed psychologist with more than nine years of psychological evaluation experience, specializing in high-masking neurodivergence and complex differential diagnosis.',
+    affiliation: {
+      '@type': 'Organization',
+      name: 'Twilight Psychology',
+      url: credentials.twilightPsychology.url,
+    },
     hasCredential: [
       {
         '@type': 'EducationalOccupationalCredential',
@@ -105,6 +114,8 @@ const orgSchema = {
     'Self-pay virtual psychological evaluations',
     'Medication effects in psychological evaluation',
     'Medication-aware psychological assessment',
+    'Differential diagnosis across neurodivergent comorbidities',
+    'Neurodivergent pharmacotherapy',
     'Clinician consultation',
     'CEU offerings',
     'PSYPACT telepsychology options',

@@ -47,6 +47,7 @@ export default function InquiryForm() {
 	const [errorMessage, setErrorMessage] = useState('');
 	const [errors, setErrors] = useState<FormErrors>({});
 	const formOpenedAt = useRef(0);
+	const formRef = useRef<HTMLFormElement>(null);
 
 	const [form, setForm] = useState<FormState>({
 		name: '',
@@ -102,6 +103,14 @@ export default function InquiryForm() {
 			const validationErrors = validate(form);
 			if (Object.keys(validationErrors).length > 0) {
 				setErrors(validationErrors);
+				const firstInvalidField = Object.keys(validationErrors)[0];
+				requestAnimationFrame(() => {
+					formRef.current
+						?.querySelector<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(
+							`[name="${firstInvalidField}"]`,
+						)
+						?.focus();
+				});
 				return;
 			}
 
@@ -154,7 +163,11 @@ export default function InquiryForm() {
 
 	if (status === 'success') {
 		return (
-			<div className="flex flex-col items-center gap-4 rounded-3xl border border-line-soft bg-section-tint p-8 text-center">
+			<div
+				className="flex flex-col items-center gap-4 rounded-3xl border border-line-soft bg-section-tint p-8 text-center"
+				role="status"
+				aria-live="polite"
+			>
 				<span className="flex h-12 w-12 items-center justify-center rounded-full bg-accent text-button-ink">
 					<svg
 						className="h-6 w-6"
@@ -178,11 +191,17 @@ export default function InquiryForm() {
 	}
 
 	return (
-		<form onSubmit={handleSubmit} noValidate className="space-y-4" aria-label="Morningtide inquiry form">
+		<form
+			ref={formRef}
+			onSubmit={handleSubmit}
+			noValidate
+			className="space-y-4"
+			aria-label="Morningtide inquiry form"
+		>
 			<div className="rounded-2xl border border-brand/20 bg-brand/5 p-4 text-xs leading-6 text-muted">
-				<strong className="text-ink">Privacy note:</strong> Please keep this first message non-clinical and avoid protected health details.
-				<br />
-				[PLACEHOLDER: Privacy / HIPAA / Tele-Testing / CEU Approval Disclaimer]
+				<strong className="text-ink">Privacy note:</strong> This form is for scheduling and
+				fit questions only. Do not include protected health information, treatment details, or
+				other sensitive clinical information.
 			</div>
 
 			<div className="grid gap-4 sm:grid-cols-2">
@@ -346,6 +365,10 @@ export default function InquiryForm() {
 					directly.
 				</p>
 			)}
+
+			<p className="sr-only" aria-live="polite">
+				{status === 'submitting' ? 'Sending your inquiry.' : ''}
+			</p>
 
 			<button
 				type="submit"

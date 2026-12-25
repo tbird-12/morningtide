@@ -1,7 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import FadeIn from '../components/FadeIn.tsx';
-import AnimatedText from '../components/AnimatedText.tsx';
+import FadeIn from '../components/FadeIn.astro';
+import AnimatedText from '../components/AnimatedText.astro';
+import AtAGlance from '../components/AtAGlance.astro';
 ---
 
 <Layout
@@ -12,7 +13,7 @@ import AnimatedText from '../components/AnimatedText.tsx';
 
 		<!-- ── HERO ── -->
 		<section class="hero-shell mx-auto max-w-6xl space-y-6 px-4 sm:px-6 lg:px-10">
-			<FadeIn>
+			<FadeIn animate>
 				<p class="eyebrow">Continuing education</p>
 			</FadeIn>
 			<AnimatedText
@@ -22,43 +23,61 @@ import AnimatedText from '../components/AnimatedText.tsx';
 				stagger={30}
 				delay={100}
 				duration={600}
-				class="max-w-4xl text-5xl leading-none text-ink sm:text-6xl"
+				class="page-title text-ink"
 			/>
-			<FadeIn delay={280}>
+			<FadeIn delay={180} animate>
 				<p class="max-w-3xl text-xl font-medium leading-8 text-ink">
 					Workshops built around the cases that actually challenge you.
 				</p>
 			</FadeIn>
-			<FadeIn delay={450}>
+			<FadeIn delay={300} animate>
 				<p class="max-w-3xl text-lg leading-8 text-muted">
-					CEU offerings through Morningtide are built around the clinical situations that actually challenge practitioners — not the cases that fit neatly in a textbook. The focus is high-masking neurodivergence, complex differential diagnosis, and the overlap between neurodevelopmental and psychiatric presentations.
+					CEU offerings through Morningtide are grounded in more than nine years of
+					psychological evaluation experience, high-masking neurodivergence, complex differential
+					diagnosis, assessment supervision, and the overlap between neurodevelopmental and
+					psychiatric presentations.
 				</p>
 			</FadeIn>
+		</section>
+
+		<section class="mx-auto mt-8 max-w-6xl px-4 sm:px-6 lg:px-10">
+			<AtAGlance
+				title="Before requesting a training"
+				items={[
+					{ label: 'Audience', value: 'Psychologists, therapists, counselors, and mental health teams.' },
+					{ label: 'Format', value: 'Custom live virtual or practice-specific training, based on inquiry.' },
+					{ label: 'CE details', value: 'Hours and approval details are published per offering before registration.' },
+					{ label: 'Include in inquiry', value: 'Format, audience, desired topics, and learning goals.' },
+				]}
+			/>
 		</section>
 
 		<!-- ── OFFERINGS ── -->
 		<section class="mx-auto mt-14 max-w-6xl px-4 sm:px-6 lg:px-10" aria-labelledby="ceu-heading">
 			<FadeIn>
 				<p class="eyebrow">What's available</p>
-				<h2 id="ceu-heading" class="text-4xl leading-none text-ink sm:text-5xl">Current and upcoming offerings</h2>
+				<h2 id="ceu-heading" class="section-title text-ink">Current and upcoming offerings</h2>
 			</FadeIn>
 			<div class="mt-8 grid gap-6 lg:grid-cols-3">
 				<FadeIn class="premium-card rounded-4xl p-8">
 					<p class="eyebrow">Format</p>
 					<p class="text-sm leading-7 text-muted">
-						[PLACEHOLDER: CEU Format — e.g., live virtual workshops, recorded modules, in-person trainings, or a combination]
+						Custom live virtual workshops and practice-specific trainings are available by
+						request. Individual course schedules are announced as offerings open.
 					</p>
 				</FadeIn>
-				<FadeIn delay={80} class="premium-card rounded-4xl p-8">
+				<FadeIn class="premium-card rounded-4xl p-8">
 					<p class="eyebrow">Topics</p>
 					<p class="text-sm leading-7 text-muted">
-						[PLACEHOLDER: CEU Topics — specific workshop or course titles, learning objectives, and clinical focus areas]
+						Current inquiry areas include high-masking neurodivergence, complex differential
+						diagnosis, medication-aware assessment, and neurodevelopmental/psychiatric overlap.
 					</p>
 				</FadeIn>
-				<FadeIn delay={160} class="premium-card rounded-4xl p-8">
+				<FadeIn class="premium-card rounded-4xl p-8">
 					<p class="eyebrow">Approval status</p>
 					<p class="text-sm leading-7 text-muted">
-						[PLACEHOLDER: CEU Accreditation/Approval Status — CE credit hours, approving bodies, eligible professions]
+						CE credit, approving organizations, eligible professions, and learning objectives
+						will be listed for each offering before registration opens.
 					</p>
 				</FadeIn>
 			</div>
@@ -69,7 +88,7 @@ import AnimatedText from '../components/AnimatedText.tsx';
 			<FadeIn>
 				<div class="premium-card rounded-4xl p-8 lg:p-10">
 					<p class="eyebrow">Who attends</p>
-					<h2 id="ceu-audience-heading" class="mt-4 text-3xl leading-tight text-ink">For clinicians who work with the cases that resist easy answers</h2>
+					<h2 id="ceu-audience-heading" class="content-title text-ink">For clinicians who work with the cases that resist easy answers</h2>
 					<p class="mt-5 text-base leading-8 text-muted">
 						These trainings are designed for psychologists, therapists, counselors, and other mental health professionals who want to do better work with neurodivergent clients — particularly those whose presentations have been missed, minimized, or misunderstood by standard frameworks.
 					</p>

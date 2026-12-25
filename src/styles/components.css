@@ -9,17 +9,16 @@
     border: 1px solid var(--color-line-soft);
     box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.85);
     backdrop-filter: blur(12px);
-    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.premium-card:hover {
-    transform: translateY(-4px);
-    border-color: rgba(26, 124, 124, 0.22);
-    box-shadow: var(--shadow-medium), 0 0 0 1px rgba(26, 124, 124, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    transition:
+        transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 a.premium-card:hover {
     transform: translateY(-6px);
+    border-color: rgba(26, 124, 124, 0.22);
+    box-shadow: var(--shadow-medium), 0 0 0 1px rgba(26, 124, 124, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
 .cta-strip {
@@ -74,7 +73,10 @@ a.premium-card:hover {
     font-weight: 600;
     font-size: 0.875rem;
     letter-spacing: 0.01em;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition:
+        transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.3s ease;
     border: 1px solid transparent;
     box-shadow: var(--shadow-brand);
 }
@@ -152,7 +154,6 @@ a[class*="rounded-full"]:active {
 }
 
 @media (hover: none) {
-    .premium-card:hover,
     a.premium-card:hover,
     .btn-mild:hover {
         transform: none;

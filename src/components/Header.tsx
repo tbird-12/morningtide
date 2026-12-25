@@ -71,7 +71,7 @@ function MobileNav({ currentPath, open, onClose }: { currentPath: string; open: 
 	return (
 		<>
 			<div
-				className="fixed inset-0 z-40 backdrop-blur-md md:hidden"
+				className="fixed inset-0 z-40 backdrop-blur-md lg:hidden"
 				style={{
 					background: 'linear-gradient(180deg, rgba(250, 246, 239, 0.72) 0%, rgba(244, 237, 225, 0.92) 100%)',
 					opacity: open ? 1 : 0,
@@ -88,7 +88,7 @@ function MobileNav({ currentPath, open, onClose }: { currentPath: string; open: 
 				role="dialog"
 				aria-label="Navigation menu"
 				aria-modal="true"
-				className="fixed z-50 max-h-[calc(100vh-var(--header-height-mobile)-env(safe-area-inset-top,0px)-1.5rem)] overflow-hidden rounded-3xl border border-line-soft bg-surface/95 ring-1 ring-inset ring-line-soft backdrop-blur-2xl md:hidden"
+				className="fixed z-50 max-h-[calc(100dvh-var(--header-height-mobile)-env(safe-area-inset-top,0px)-1.5rem)] overflow-y-auto rounded-3xl border border-line-soft bg-surface/95 ring-1 ring-inset ring-line-soft backdrop-blur-2xl lg:hidden"
 				style={{
 					top: 'calc(var(--header-height-mobile) + env(safe-area-inset-top, 0px) + 0.5rem)',
 					left: '0.75rem',
@@ -100,6 +100,7 @@ function MobileNav({ currentPath, open, onClose }: { currentPath: string; open: 
 					boxShadow: open ? '0 34px 82px rgba(30, 18, 8, 0.2)' : 'none',
 				}}
 				aria-hidden={!open}
+				inert={open ? undefined : true}
 			>
 				<div className="flex h-full flex-col">
 					<div className="border-b border-line-soft px-5 pt-5 pb-4">
@@ -160,7 +161,7 @@ export default function Header({ currentPath }: { currentPath: string }) {
 		<>
 			<header className="sticky top-0 left-0 right-0 z-60 border-b border-line-soft bg-(--color-header-bg) backdrop-blur-xl">
 				{/* ── Desktop ── */}
-				<div className="mx-auto hidden max-w-7xl items-center justify-between px-4 py-3 md:flex md:px-6 lg:px-8">
+				<div className="mx-auto hidden max-w-7xl items-center justify-between px-4 py-3 lg:flex lg:px-8">
 					{/* Logo + brand name */}
 					<a
 						href="/"
@@ -171,6 +172,8 @@ export default function Header({ currentPath }: { currentPath: string }) {
 							<img
 								src={logoLight.src}
 								alt="Morningtide Logo"
+								width={logoLight.width}
+								height={logoLight.height}
 								className="h-full w-full object-cover"
 								loading="eager"
 								fetchPriority="high"
@@ -207,7 +210,7 @@ export default function Header({ currentPath }: { currentPath: string }) {
 				</div>
 
 				{/* ── Mobile ── */}
-				<div className="md:hidden">
+				<div className="lg:hidden">
 					<div className="flex h-[calc(var(--header-height-mobile)+env(safe-area-inset-top,0px))] items-end px-3 pb-2">
 						<div className="flex h-[calc(var(--header-height-mobile)-0.5rem)] w-full items-center justify-between rounded-3xl border border-line-soft bg-surface/90 px-3 shadow-medium ring-1 ring-inset ring-line-soft backdrop-blur-2xl">
 							<a
@@ -219,6 +222,8 @@ export default function Header({ currentPath }: { currentPath: string }) {
 									<img
 										src={logoLight.src}
 										alt="Morningtide Logo"
+										width={logoLight.width}
+										height={logoLight.height}
 										className="h-full w-full object-cover"
 										loading="eager"
 										fetchPriority="high"

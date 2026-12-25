@@ -25,7 +25,7 @@ body {
         radial-gradient(at 100% 0%, var(--body-glow-muted), transparent 50%),
         var(--color-page);
     margin: 0;
-    padding-top: calc(var(--header-height-mobile) + env(safe-area-inset-top, 0px));
+    padding-top: 0;
 }
 
 /* Noise grain texture overlay — adds depth and premium feel */
@@ -40,14 +40,11 @@ body::before {
     mix-blend-mode: overlay;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
     :root {
         --header-offset: calc(var(--header-height-desktop) - 0.5rem);
     }
 
-    body {
-        padding-top: 0;
-    }
 }
 
 :where(main, section, article, div)[id] {
@@ -66,8 +63,27 @@ h1, h2, h3, h4 {
     -moz-osx-font-smoothing: grayscale;
 }
 
-h1 { font-size: clamp(2.75rem, 5.5vw, 4.5rem); }
-h2 { font-size: clamp(2rem, 4vw, 3.25rem); }
+.page-title {
+    max-width: 14ch;
+    font-size: clamp(2.75rem, 7vw, 4.5rem);
+    line-height: 1.02;
+}
+
+.section-title {
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    line-height: 1.08;
+}
+
+.content-title {
+    margin-top: 1rem;
+    font-size: clamp(1.6rem, 3vw, 2.15rem);
+    line-height: 1.18;
+}
+
+.card-title {
+    font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+    line-height: 1.25;
+}
 
 p {
     margin-bottom: 1.75rem;
