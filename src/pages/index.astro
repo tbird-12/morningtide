@@ -1,160 +1,160 @@
 ---
-import { Brain, Clock, Pill, Eye, Shield, DollarSign, Zap } from 'lucide-react';
+import { Brain, Users, GraduationCap, MapPin, Clock, ShieldCheck } from 'lucide-react';
 import Layout from '../layouts/Layout.astro';
 import FadeIn from '../components/FadeIn.tsx';
 import AnimatedText from '../components/AnimatedText.tsx';
 import AnimatedCard from '../components/AnimatedCard.tsx';
-import PatientContactForm from '../components/PatientContactForm.tsx';
+import InquiryForm from '../components/InquiryForm.tsx';
+import clinicianPortrait from '../assets/heather-cornett.png';
 
-const trustChips = [
-	'Self-Pay Only',
-	'$250 / Hour',
-	'No Insurance Barriers',
-	'Quick Turnaround',
-	'Medication-Aware',
-	'New Mexico Licensed',
-];
-
-const credentials = [
-	'Ph.D. in Counseling Psychology',
-	'Licensed Psychologist — New Mexico',
-	'PSYPACT Telehealth Authority (40+ States)',
-	'Former Assistant Professor of Psychology',
-	'Medication-Aware Evaluation Approach',
-	'LGBTQ+ & BIPOC Affirming',
-];
-
-const serviceCards = [
+const services = [
 	{
-		title: 'ADHD Evaluation',
-		description: 'For adults who have always wondered if ADHD explains the patterns in their life — from chronic disorganization and time blindness to hyperfocus and emotional dysregulation. Dr. Cornett goes beyond rating scales to build a complete clinical picture.',
 		icon: Brain,
+		title: 'Psychological Evaluations',
+		body: "You come with a question — about attention, about autism, about why things have always felt harder than they should. You leave with a thorough, honest answer and a report that actually explains you, not just a checklist of scores.",
+		href: '/albuquerque',
+		cta: 'Explore Albuquerque evaluations',
 	},
 	{
-		title: 'Autism Spectrum Evaluation',
-		description: 'Designed for adults who have adapted and compensated for years — masking is not evidence against autism. Using gold-standard measures including the ADOS-2, Dr. Cornett evaluates the full spectrum presentation.',
-		icon: Eye,
+		icon: Users,
+		title: 'Clinician Consultation',
+		body: "You're a clinician with a complex case sitting on your desk — a presentation that doesn't quite fit any single category. The Collective is a space to think through it together, drawing on deep clinical training across neurodivergence, developmental disabilities, and SPMI.",
+		href: '/clinician-consultation',
+		cta: 'Explore clinician consultation',
 	},
 	{
-		title: 'AuDHD Evaluation',
-		description: 'Autism and ADHD frequently co-occur, and their overlapping traits often make each harder to identify. Dr. Cornett specializes in untangling complex, co-occurring neurodivergent presentations.',
-		icon: Zap,
-	},
-	{
-		title: 'Diagnostic Clarification',
-		description: 'When prior diagnoses feel incomplete, inconsistent, or just not right, a comprehensive re-evaluation can reveal what has been missed — and what it means for you going forward.',
-		icon: Shield,
+		icon: GraduationCap,
+		title: 'Continuing Education',
+		body: "Clinical training that respects your time and your intelligence. Workshops and courses built around the cases that actually show up in practice, not the ones that make for a tidy textbook example.",
+		href: '/ceu',
+		cta: 'View continuing education offerings',
 	},
 ];
 
-const differentiators = [
+const whyMorningtide = [
 	{
-		icon: DollarSign,
-		title: 'Self-Pay, Transparent Pricing',
-		body: 'No insurance means no prior authorizations, no payer-shortened batteries, and no diagnostic codes shaped by what insurers will cover. You pay $250/hour for the full evaluation your situation actually requires.',
+		icon: ShieldCheck,
+		title: 'A self-directed scope',
+		body: 'Because Morningtide does not bill insurance, there are no payer authorizations or reimbursement requirements shaping the process. The referral question, clinical need, and agreed scope guide the evaluation.',
 	},
 	{
 		icon: Clock,
-		title: 'Quick Turnaround',
-		body: 'Most evaluation appointments are available within 2–4 weeks and reports are typically delivered within 2 weeks of the final session — a fraction of the wait at insurance-contracted practices.',
+		title: 'A clear, agreed process',
+		body: 'Before testing begins, you will know the expected format, payment structure, and next steps. Any change in scope is discussed before additional work proceeds.',
 	},
 	{
-		icon: Pill,
-		title: 'Medication-Aware',
-		body: 'Dr. Cornett understands how stimulants, antidepressants, anxiolytics, and other medications affect test performance. Evaluations account for current medication use and can flag medication-related questions for your prescriber.',
+		icon: MapPin,
+		title: 'Albuquerque-first virtual care',
+		body: 'Dr. Cornett primarily serves clients located in Albuquerque, with virtual evaluation options also available for clients in Santa Fe and Las Cruces. PSYPACT eligibility is reviewed separately for clients physically located outside New Mexico.',
 	},
-	{
-		icon: Eye,
-		title: 'High-Masking Expertise',
-		body: 'Adults who have spent years adapting rarely look like textbook descriptions of ADHD or autism. Dr. Cornett specializes in the subtle, often-missed presentations that standard clinicians overlook.',
-	},
-];
-
-const feeStats = [
-	{ label: 'ADHD Evaluation', value: '$1,000–$2,000', sub: '4–8 hours' },
-	{ label: 'Autism Evaluation', value: '$1,500–$3,000', sub: '6–12 hours' },
-	{ label: 'Comprehensive', value: '$2,000–$3,500+', sub: '8–14+ hours' },
 ];
 ---
 
 <Layout
-	title="Morningtide | Psychological Testing in New Mexico"
-	description="Dr. Heather Cornett, Ph.D. provides comprehensive psychological evaluations for high-masking adults in Albuquerque & Santa Fe, NM. ADHD, autism, AuDHD, and diagnostic clarification. Self-pay, $250/hour."
+	title="Psychological Evaluations in Albuquerque | Morningtide"
+	description="Medication-aware virtual psychological evaluations for adults in Albuquerque, with additional availability for clients in Santa Fe and Las Cruces. Dr. Heather Cornett, Ph.D."
 >
 	<main id="main-content" class="page-main">
 
 		<!-- ── HERO ── -->
-		<section class="hero-shell home-hero relative overflow-hidden">
-			<div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_90%_60%_at_50%_-15%,rgba(103,82,138,0.15),transparent),radial-gradient(ellipse_50%_35%_at_5%_0%,rgba(79,127,117,0.1),transparent),radial-gradient(ellipse_50%_35%_at_95%_5%,rgba(103,82,138,0.08),transparent)]"></div>
-			<div class="home-hero__grid mx-auto grid max-w-7xl items-center">
-				<div class="home-hero__heading">
-					<FadeIn delay={0} duration={800}>
-						<p class="eyebrow">Psychological Testing in New Mexico</p>
+		<section class="hero-shell home-hero relative overflow-hidden" aria-labelledby="hero-heading">
+			<div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_90%_60%_at_50%_-15%,rgba(26,124,124,0.12),transparent),radial-gradient(ellipse_50%_35%_at_5%_0%,rgba(192,89,42,0.08),transparent),radial-gradient(ellipse_50%_35%_at_95%_5%,rgba(26,124,124,0.07),transparent)]" aria-hidden="true"></div>
+			<div class="home-hero__grid mx-auto grid max-w-7xl items-center gap-8">
+				<div class="home-hero__copy space-y-5">
+					<FadeIn delay={0}>
+						<p class="eyebrow">Dr. Heather Cornett, Ph.D. — Morningtide</p>
 					</FadeIn>
 					<AnimatedText
-						text="Comprehensive Evaluations for High-Masking Adults"
+						text="Psychological Evaluations in Albuquerque"
 						as="h1"
+						id="hero-heading"
 						split="word"
 						stagger={35}
-						delay={150}
+						delay={120}
 						duration={600}
-						class="hero-title mt-5 max-w-3xl text-wrap-balance text-5xl leading-[1.04] text-ink lg:text-7xl"
+						class="hero-title max-w-4xl text-wrap-balance text-5xl leading-[1.04] text-ink lg:text-7xl"
 					/>
-				</div>
-
-				<div class="home-hero__details">
-					<FadeIn delay={400}>
-						<p class="hero-subtitle mt-4 text-xl font-semibold text-brand">Albuquerque · Santa Fe · PSYPACT Telehealth</p>
-					</FadeIn>
-					<FadeIn delay={600}>
-						<p class="hero-description max-w-2xl text-lg leading-8 text-muted mt-4">
-							Dr. Heather Cornett, Ph.D. provides thorough, neuro-affirming psychological evaluations for adults who have spent years adapting to fit in. Self-pay, transparent pricing, and faster turnaround than most practices.
+					<FadeIn delay={300}>
+						<p class="max-w-3xl text-xl font-medium leading-8 text-ink">
+							Helping you see what's actually going on.
 						</p>
 					</FadeIn>
-					<FadeIn delay={950}>
-						<div class="hero-actions mt-8 flex flex-wrap gap-3">
-							<a class="inline-flex min-h-11 items-center rounded-full bg-accent px-6 py-3 text-sm font-semibold text-button-ink shadow-brand transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand" href="#contact">
-								Request an Evaluation
-							</a>
-							<a class="inline-flex min-h-11 items-center rounded-full border border-line bg-surface px-6 py-3 text-sm font-semibold text-ink transition-all duration-300 hover:-translate-y-0.5 hover:shadow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand" href="/about">
-								Meet Dr. Cornett
-							</a>
-						</div>
+					<FadeIn delay={420}>
+						<p class="max-w-2xl text-lg leading-8 text-muted">
+							Dr. Heather Cornett provides virtual psychological evaluations for adults in Albuquerque, with additional availability in Santa Fe and Las Cruces. Her medication-aware approach considers overlapping ADHD, autism, AuDHD, mood, and other diagnostic concerns, informed by her ongoing M.S. in Clinical Psychopharmacology at NMSU.
+						</p>
 					</FadeIn>
-					<FadeIn delay={1150}>
-						<div class="hero-trust mt-9 grid grid-cols-2 gap-x-5 gap-y-3 border-t border-line-soft pt-6 lg:flex lg:flex-wrap lg:gap-x-6">
-							{trustChips.map((label) => (
-								<div class="flex items-center gap-2 text-xs font-semibold text-muted">
-									<span class="h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true"></span>
-									<span>{label}</span>
-								</div>
-							))}
+					<FadeIn delay={650}>
+						<div class="flex flex-wrap gap-3">
+							<a
+								class="inline-flex min-h-11 items-center rounded-full bg-accent px-6 py-3 text-sm font-semibold text-button-ink shadow-brand transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+								href="/#contact"
+							>
+								Request an evaluation
+							</a>
+							<a
+								class="inline-flex min-h-11 items-center rounded-full border border-line bg-surface px-6 py-3 text-sm font-semibold text-ink transition-all duration-300 hover:-translate-y-0.5 hover:shadow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+								href="/fees-and-process"
+							>
+								Review evaluation fees
+							</a>
 						</div>
 					</FadeIn>
 				</div>
+
+				<FadeIn delay={500} class="hero-portrait">
+					<figure>
+						<img
+							src={clinicianPortrait.src}
+							alt="Dr. Heather Cornett, licensed psychologist and founder of Morningtide"
+							width={clinicianPortrait.width}
+							height={clinicianPortrait.height}
+							loading="eager"
+							fetchpriority="high"
+							class="hero-portrait__image"
+						/>
+						<figcaption class="hero-portrait__caption">
+							<span>
+								<strong class="block text-lg text-ink">Dr. Heather Cornett, Ph.D.</strong>
+								<span class="text-sm text-muted">Licensed Psychologist · Albuquerque, New Mexico</span>
+								<span class="mt-1 block text-xs leading-5 text-muted">
+									Clinical Psychopharmacology M.S. in progress at NMSU · Expected 2027
+								</span>
+							</span>
+						</figcaption>
+					</figure>
+				</FadeIn>
 			</div>
 		</section>
 
 		<!-- ── SERVICES ── -->
-		<section id="services" class="home-section bg-section-tint" aria-labelledby="services-heading">
-			<div class="mx-auto w-full max-w-6xl space-y-10 px-4 sm:px-6 lg:px-10">
+		<section class="home-section bg-section-tint" aria-labelledby="services-heading">
+			<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-10">
 				<FadeIn>
-					<p class="eyebrow">Evaluation Services</p>
-					<h2 id="services-heading" class="text-4xl leading-none text-ink sm:text-5xl">What We Evaluate</h2>
+					<p class="eyebrow">What Morningtide offers</p>
+					<h2 id="services-heading" class="max-w-3xl text-4xl leading-none text-ink sm:text-5xl">
+						For the people seeking answers, and the clinicians helping them find it.
+					</h2>
 					<p class="mt-4 max-w-2xl text-base leading-8 text-muted">
-						Every evaluation begins with a thorough intake conversation to scope the right assessment battery for your situation.
+						Psychological evaluations are the heart of this practice. Clinician consultation and continuing education exist alongside them — for the mental health professionals who want a sharper clinical partner.
 					</p>
 				</FadeIn>
-				<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-					{serviceCards.map((card, i) => {
-						const Icon = card.icon;
+				<div class="mt-10 grid gap-6 lg:grid-cols-3">
+					{services.map((service, index) => {
+						const Icon = service.icon;
 						return (
-							<AnimatedCard index={i} className="service-card rounded-4xl p-8 hover:-translate-y-1">
-								<div class="brand-icon-wrap mb-4">
+							<AnimatedCard index={index} className="rounded-4xl p-8">
+								<div class="brand-icon-wrap">
 									<Icon className="h-5 w-5" aria-hidden="true" />
 								</div>
-								<h3 class="text-2xl leading-tight text-ink">{card.title}</h3>
-								<p class="mt-4 text-sm leading-7 text-muted">{card.description}</p>
+								<h3 class="mt-5 text-2xl leading-tight text-ink">{service.title}</h3>
+								<p class="mt-4 text-sm leading-7 text-muted">{service.body}</p>
+								<a
+									class="mt-6 inline-flex font-semibold text-accent-text underline underline-offset-4 transition-colors duration-200 hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+									href={service.href}
+								>
+									{service.cta} →
+								</a>
 							</AnimatedCard>
 						);
 					})}
@@ -163,26 +163,24 @@ const feeStats = [
 		</section>
 
 		<!-- ── WHY MORNINGTIDE ── -->
-		<section id="why" class="home-section" aria-labelledby="why-heading">
+		<section class="home-section" aria-labelledby="why-heading">
 			<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-10">
 				<FadeIn>
-					<p class="eyebrow">Why Morningtide</p>
-					<h2 id="why-heading" class="max-w-2xl text-4xl leading-none text-ink sm:text-5xl">Built Around You, Not Insurance Rules</h2>
+					<p class="eyebrow">Why it's structured this way</p>
+					<h2 id="why-heading" class="max-w-2xl text-4xl leading-none text-ink sm:text-5xl">
+						A self-pay process with a clearly defined scope.
+					</h2>
 				</FadeIn>
-				<div class="mt-10 grid gap-6 sm:grid-cols-2">
-					{differentiators.map((item, i) => {
+				<div class="mt-10 grid gap-6 sm:grid-cols-3">
+					{whyMorningtide.map((item, i) => {
 						const Icon = item.icon;
 						return (
 							<FadeIn delay={i * 100} class="premium-card rounded-4xl p-8">
-								<div class="flex items-start gap-4">
-									<div class="brand-icon-wrap mt-1 shrink-0">
-										<Icon className="h-5 w-5" aria-hidden="true" />
-									</div>
-									<div>
-										<h3 class="text-xl font-semibold text-ink">{item.title}</h3>
-										<p class="mt-3 text-sm leading-7 text-muted">{item.body}</p>
-									</div>
+								<div class="brand-icon-wrap">
+									<Icon className="h-5 w-5" aria-hidden="true" />
 								</div>
+								<h3 class="mt-5 text-xl font-semibold text-ink">{item.title}</h3>
+								<p class="mt-3 text-sm leading-7 text-muted">{item.body}</p>
 							</FadeIn>
 						);
 					})}
@@ -190,95 +188,29 @@ const feeStats = [
 			</div>
 		</section>
 
-		<!-- ── ABOUT DR. CORNETT ── -->
-		<section id="about" class="home-section bg-section-tint" aria-labelledby="about-heading">
-			<div class="mx-auto grid max-w-6xl gap-6 px-4 sm:px-6 lg:grid-cols-[1fr_1.1fr] lg:px-10">
-				<FadeIn class="premium-card rounded-4xl p-8">
-					<p class="eyebrow">Meet Dr. Cornett</p>
-					<h2 id="about-heading" class="mt-4 text-4xl leading-none text-ink">Experience You Can Trust</h2>
-					<ul class="mt-6 space-y-3 text-sm leading-7 text-muted">
-						{credentials.map((item) => (
-							<li class="flex gap-3">
-								<span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand"></span>
-								<span>{item}</span>
-							</li>
-						))}
-					</ul>
-					<a
-						class="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-accent-text underline underline-offset-4 transition-colors duration-200 hover:text-brand"
-						href="/about"
-					>
-						Read full biography →
-					</a>
-				</FadeIn>
-
-				<FadeIn delay={120} class="premium-card rounded-4xl p-8">
-					<p class="eyebrow">Her Background</p>
-					<h3 class="mt-4 text-2xl leading-tight text-ink">From University Faculty to Boutique Testing Practice</h3>
-					<p class="mt-4 text-base leading-8 text-muted">
-						Dr. Cornett earned her Ph.D. in Counseling Psychology from Texas Woman's University in 2019, completed an APA-accredited internship, and served as an Assistant Professor teaching graduate and postdoctoral students in assessment and psychopathology.
-					</p>
-					<p class="mt-4 text-base leading-8 text-muted">
-						She now leads a boutique psychological testing practice in New Mexico focused exclusively on adults — particularly those who have been overlooked, misdiagnosed, or told they "don't seem like" they have ADHD or autism. Dr. Cornett holds PSYPACT telehealth authority, extending her reach across 40+ states.
-					</p>
-					<p class="mt-4 text-base leading-8 text-muted">
-						Her practice is built on a simple premise: every person who comes for an evaluation deserves to leave with clarity — not a checklist, but a genuine understanding of who they are and what they need.
-					</p>
-				</FadeIn>
-			</div>
-		</section>
-
-		<!-- ── FEES SUMMARY ── -->
-		<section id="fees" class="home-section" aria-labelledby="fees-heading">
-			<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-10">
-				<FadeIn>
-					<p class="eyebrow">Transparent Pricing</p>
-					<h2 id="fees-heading" class="text-4xl leading-none text-ink sm:text-5xl">Self-Pay Only — No Insurance Accepted</h2>
-					<p class="mt-4 max-w-2xl text-base leading-8 text-muted">All evaluations billed at $250/hour. Total depends on scope.</p>
-				</FadeIn>
-				<div class="mt-10 grid gap-6 sm:grid-cols-3">
-					{feeStats.map((stat, i) => (
-						<AnimatedCard index={i} stagger={80} className="rounded-4xl p-8 text-center">
-							<p class="text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-brand">{stat.label}</p>
-							<p class="mt-3 text-3xl font-black text-ink">{stat.value}</p>
-							<p class="mt-1 text-sm text-muted">{stat.sub}</p>
-						</AnimatedCard>
-					))}
-				</div>
-				<FadeIn delay={200}>
-					<p class="mt-6 text-sm text-muted">
-						<a class="font-semibold text-accent-text underline underline-offset-4 transition-colors duration-200 hover:text-brand" href="/fees">
-							See full fee information and what's included →
-						</a>
-					</p>
-				</FadeIn>
-			</div>
-		</section>
-
-		<!-- ── CONTACT ── -->
-		<section id="contact" class="home-section bg-section-tint">
+		<!-- ── INQUIRY ── -->
+		<section id="contact" class="home-section bg-section-tint" aria-labelledby="inquiry-heading">
 			<div class="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-10">
-				<FadeIn class="premium-card rounded-4xl">
-					<div class="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
-						<div class="space-y-6">
-							<div class="space-y-4">
-								<p class="eyebrow">Ready to get started?</p>
-								<h2 class="text-4xl leading-none text-ink sm:text-5xl">Request an Evaluation</h2>
-								<p class="text-base leading-8 text-muted">
-									Complete the form and Dr. Cornett's team will follow up within 1–2 business days.
-								</p>
-								<p class="text-sm leading-7 text-muted">
-									Please do not include confidential clinical details or prior diagnostic records in this initial message.
-								</p>
-							</div>
+				<FadeIn class="premium-card rounded-4xl p-6 sm:p-8 lg:p-10">
+					<div class="grid gap-10 lg:grid-cols-[1fr_1.2fr]">
+						<div class="space-y-5">
+							<p class="eyebrow">Reach out</p>
+							<h2 id="inquiry-heading" class="text-4xl leading-none text-ink sm:text-5xl">Not sure where to start? That's fine.</h2>
+							<p class="text-base leading-8 text-muted">
+								You don't need to have everything figured out before reaching out. Share a bit about what you're looking for and Dr. Cornett will follow up within one to two business days to see if it's a good fit.
+							</p>
+							<p class="text-sm leading-7 text-muted">
+								Please keep this first message free of medical or clinical details — there'll be a proper time and place for all of that once we've confirmed a good fit.
+							</p>
 						</div>
-						<div class="rounded-3xl border border-line-soft bg-surface p-6 shadow-medium sm:p-8">
-							<PatientContactForm client:visible />
+						<div class="rounded-3xl border border-line-soft bg-surface p-5 shadow-medium sm:p-7">
+							<InquiryForm client:visible />
 						</div>
 					</div>
 				</FadeIn>
 			</div>
 		</section>
+
 	</main>
 </Layout>
 
@@ -290,42 +222,43 @@ const feeStats = [
 	}
 
 	.home-hero__grid {
-		width: 100%;
-		grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-		gap: clamp(3rem, 7vw, 8rem);
+		grid-template-columns: minmax(0, 1.08fr) minmax(20rem, 0.72fr);
+		gap: clamp(3rem, 7vw, 7rem);
 	}
 
-	.home-hero__heading,
-	.home-hero__details {
+	.home-hero__copy {
+		max-width: 48rem;
+	}
+
+	.hero-portrait {
 		position: relative;
-		z-index: 1;
+		overflow: hidden;
+		border: 1px solid var(--color-line-soft);
+		border-radius: 2rem;
+		background: var(--color-surface);
+		box-shadow: var(--shadow-medium);
+	}
+
+	.hero-portrait__image {
+		display: block;
+		width: 100%;
+		aspect-ratio: 4 / 4.6;
+		object-fit: cover;
+		object-position: center 34%;
+	}
+
+	.hero-portrait__caption {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		padding: 1.25rem 1.4rem;
+		border-top: 1px solid var(--color-line-soft);
+		background: rgba(255, 252, 247, 0.98);
 	}
 
 	.home-section {
 		padding-block: clamp(3.5rem, 8vw, 5.5rem);
-	}
-
-	.service-card {
-		position: relative;
-		overflow: hidden;
-	}
-
-	.service-card::before {
-		content: '';
-		position: absolute;
-		inset: 0 auto auto 0;
-		height: 2px;
-		width: 100%;
-		border-radius: 999px;
-		background: linear-gradient(90deg, transparent, var(--color-secondary), transparent);
-		background-size: 200% 100%;
-		animation: railShift 10s linear infinite;
-	}
-
-	@keyframes railShift {
-		to {
-			background-position: 220% 0;
-		}
 	}
 
 	@media (max-width: 1023px) {
@@ -339,31 +272,13 @@ const feeStats = [
 			max-width: 48rem;
 		}
 
+		.hero-portrait {
+			margin-top: 2.5rem;
+		}
+
 		.hero-title {
-			margin-top: 0.75rem;
-			font-size: clamp(2.45rem, 9vw, 4rem);
-			line-height: 1.02;
-		}
-
-		.hero-description {
-			margin-top: 1.5rem;
-			font-size: 1rem;
-			line-height: 1.6;
-		}
-
-		.hero-actions {
-			margin-top: 1.5rem;
-		}
-
-		.hero-trust {
-			margin-top: 1.5rem;
-			padding-top: 1.25rem;
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.service-card::before {
-			animation: none !important;
+			font-size: clamp(2.35rem, 8.5vw, 4rem);
+			line-height: 1.05;
 		}
 	}
 </style>

@@ -1,0 +1,130 @@
+---
+import Layout from '../layouts/Layout.astro';
+import FadeIn from '../components/FadeIn.tsx';
+import AnimatedText from '../components/AnimatedText.tsx';
+import AnimatedCard from '../components/AnimatedCard.tsx';
+import { rates } from '../data';
+
+const evaluationTypes = [
+	{
+		title: 'ADHD Evaluations',
+		body: "For people who've always known something was different about how they focus, organize, or move through the world — and want a thoughtful answer, not a rushed screening.",
+	},
+	{
+		title: 'Autism Evaluations',
+		body: 'For adults and older teens whose years of masking and adapting may have made an autistic presentation harder to recognize in brief encounters.',
+	},
+	{
+		title: 'AuDHD Evaluations',
+		body: 'For people whose overlapping ADHD and autism traits create a more layered presentation than either label explains on its own.',
+	},
+	{
+		title: 'Diagnostic Clarification',
+		body: "For prior diagnoses that never quite fit, incomplete explanations, or a clinical picture complicated by mood, attention, developmental, or medication-related factors.",
+	},
+];
+---
+
+<Layout
+	title="Virtual Psychological Evaluations in Albuquerque | Santa Fe & Las Cruces | Morningtide"
+	description="Medication-aware virtual psychological evaluations for adults in Albuquerque, with availability for clients in Santa Fe and Las Cruces. ADHD, autism, AuDHD, and diagnostic clarification."
+	canonical="/albuquerque"
+>
+	<main id="main-content" class="page-main">
+		<section class="hero-shell mx-auto max-w-6xl space-y-6 px-4 sm:px-6 lg:px-10">
+			<FadeIn>
+				<p class="eyebrow">Albuquerque · Santa Fe · Las Cruces</p>
+			</FadeIn>
+			<AnimatedText
+				text="Virtual Psychological Evaluations in Albuquerque"
+				as="h1"
+				split="word"
+				stagger={30}
+				delay={100}
+				duration={600}
+				class="max-w-4xl text-5xl leading-none text-ink sm:text-6xl"
+			/>
+			<FadeIn delay={280}>
+				<p class="max-w-3xl text-xl font-medium leading-8 text-ink">
+					Albuquerque-first virtual care, with additional options for Santa Fe and Las Cruces.
+				</p>
+			</FadeIn>
+			<FadeIn delay={450}>
+				<p class="max-w-3xl text-lg leading-8 text-muted">
+					Dr. Cornett works virtually with adults in Albuquerque and surrounding New Mexico communities, including Santa Fe and Las Cruces. Her established assessment experience is complemented by ongoing Clinical Psychopharmacology graduate training at New Mexico State University in Las Cruces.
+				</p>
+			</FadeIn>
+			<FadeIn delay={650}>
+				<a
+					class="inline-flex min-h-11 items-center rounded-full bg-accent px-6 py-3 text-sm font-semibold text-button-ink shadow-brand transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+					href="/#contact"
+				>
+					Request an Albuquerque-area evaluation
+				</a>
+			</FadeIn>
+		</section>
+
+		<section class="mx-auto mt-16 max-w-6xl px-4 sm:px-6 lg:px-10" aria-labelledby="eval-types-heading">
+			<FadeIn>
+				<p class="eyebrow">Common reasons people reach out</p>
+				<h2 id="eval-types-heading" class="text-4xl leading-none text-ink sm:text-5xl">What can I be evaluated for?</h2>
+			</FadeIn>
+			<div class="mt-8 grid gap-6 sm:grid-cols-2">
+				{evaluationTypes.map((item, index) => (
+					<AnimatedCard index={index} stagger={80} className="rounded-4xl p-8">
+						<h3 class="text-2xl leading-tight text-ink">{item.title}</h3>
+						<p class="mt-4 text-sm leading-7 text-muted">{item.body}</p>
+					</AnimatedCard>
+				))}
+			</div>
+		</section>
+
+		<section class="mx-auto mt-16 max-w-6xl px-4 sm:px-6 lg:px-10" aria-labelledby="process-heading">
+			<FadeIn class="premium-card rounded-4xl p-8 lg:p-10">
+				<p class="eyebrow">A clear process</p>
+				<h2 id="process-heading" class="mt-4 text-3xl leading-tight text-ink">From inquiry to feedback</h2>
+				<ol class="mt-7 space-y-6">
+					<li class="flex gap-5">
+						<span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand/10 text-xs font-bold text-brand" aria-hidden="true">1</span>
+						<div>
+							<p class="text-sm font-semibold text-ink">Confirm location and fit</p>
+							<p class="mt-1 text-sm leading-7 text-muted">Share where you will be physically located, the age of the person being evaluated, and your main question. Please do not include clinical details.</p>
+						</div>
+					</li>
+					<li class="flex gap-5">
+						<span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand/10 text-xs font-bold text-brand" aria-hidden="true">2</span>
+						<div>
+							<p class="text-sm font-semibold text-ink">Define the evaluation scope</p>
+							<p class="mt-1 text-sm leading-7 text-muted">Review the referral question, virtual format, timing, and fee structure before testing begins.</p>
+						</div>
+					</li>
+					<li class="flex gap-5">
+						<span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand/10 text-xs font-bold text-brand" aria-hidden="true">3</span>
+						<div>
+							<p class="text-sm font-semibold text-ink">Complete testing and review findings</p>
+							<p class="mt-1 text-sm leading-7 text-muted">The battery is selected for the referral question, followed by a written report and a feedback session.</p>
+						</div>
+					</li>
+				</ol>
+			</FadeIn>
+		</section>
+
+		<section class="mx-auto mt-10 max-w-6xl px-4 pb-16 sm:px-6 lg:px-10">
+			<FadeIn class="rounded-4xl border border-line-soft bg-section-tint p-8">
+				<p class="eyebrow">Virtual testing fit</p>
+				<p class="text-base leading-8 text-muted">
+					Virtual testing is generally best suited to late teens and adults. Referrals involving younger children are reviewed individually.
+				</p>
+				<p class="mt-4 text-sm leading-7 text-muted">
+					Standard evaluations are <strong class="text-ink">${rates.evaluation.standard.price.toLocaleString()} flat</strong>. More complex scope is billed at <strong class="text-ink">${rates.evaluation.complexHourlyRate.price}/hour</strong>. The expected scope is discussed before the evaluation begins.
+				</p>
+				<a
+					class="mt-6 inline-flex min-h-11 items-center rounded-full bg-accent px-6 py-3 text-sm font-semibold text-button-ink shadow-brand transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+					href="/#contact"
+				>
+					Ask about evaluation fit
+				</a>
+			</FadeIn>
+		</section>
+	</main>
+</Layout>

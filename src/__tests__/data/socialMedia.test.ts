@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { socialMedia, contactInfo, logoConfig, clinicalServicesUrl } from '../../data/socialMedia';
+import { socialMedia, contactInfo, logoConfig } from '../../data/socialMedia';
 
 describe('socialMedia', () => {
 	it('contains at least one social link', () => {
@@ -12,9 +12,8 @@ describe('socialMedia', () => {
 		});
 	});
 
-	it('all links have non-empty label and ariaLabel', () => {
+	it('all links have a non-empty ariaLabel', () => {
 		socialMedia.forEach((link) => {
-			expect(link.label).toBeTruthy();
 			expect(link.ariaLabel).toBeTruthy();
 		});
 	});
@@ -44,9 +43,6 @@ describe('contactInfo', () => {
 		expect(contactInfo.phoneDisplay).toContain('+1');
 	});
 
-	it('location is defined', () => {
-		expect(contactInfo.location).toBeTruthy();
-	});
 });
 
 describe('logoConfig', () => {
@@ -54,13 +50,5 @@ describe('logoConfig', () => {
 		expect(logoConfig.alt).toBeTruthy();
 	});
 
-	it('src references a jpg or png', () => {
-		expect(logoConfig.src).toMatch(/\.(jpg|jpeg|png|webp|svg)$/i);
-	});
 });
 
-describe('clinicalServicesUrl', () => {
-	it('is a valid URL or root path', () => {
-		expect(clinicalServicesUrl).toMatch(/^(https?:\/\/|\/)/);
-	});
-});

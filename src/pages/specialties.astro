@@ -1,0 +1,130 @@
+---
+import Layout from '../layouts/Layout.astro';
+import FadeIn from '../components/FadeIn.tsx';
+import AnimatedText from '../components/AnimatedText.tsx';
+import AnimatedCard from '../components/AnimatedCard.tsx';
+
+const specialtyGroups = [
+	{
+		title: 'Neurodivergent Concerns',
+		intro: 'For older teens and adults whose attention, social, sensory, or executive-function patterns may have been missed or misunderstood.',
+		concerns: [
+			'Possible ADHD, autism, or co-occurring ADHD and autism (AuDHD)',
+			'High masking, late identification, and years of compensating',
+			'Executive functioning, organization, time management, and hyperfocus',
+			'Sensory processing, social fatigue, burnout, and shutdown',
+			'Learning, anxiety, mood, or medication effects overlapping with neurodivergence',
+		],
+		note: 'A score, symptom, or masking questionnaire alone does not determine a diagnosis.',
+	},
+	{
+		title: 'Developmental Concerns in Children',
+		intro: 'For families seeking help understanding a child’s development when the available information does not yet explain the whole picture.',
+		concerns: [
+			'Developmental delays affecting communication, learning, independence, or play',
+			'Attention and executive-function concerns across home and school',
+			'Possible autism or neurodevelopmental features',
+			'Learning, language, or processing concerns that overlap',
+			'Behavior changes, regulation challenges, or inconsistent performance',
+			'Questions about next steps for school and family support',
+		],
+		note: 'Virtual testing is generally best suited to late teens and adults. Child referrals are reviewed individually for virtual fit; this is separate from child therapy or medication management.',
+	},
+	{
+		title: 'SPMI and Complex Diagnostic Concerns',
+		intro: 'For presentations in which serious mental illness, neurodevelopmental traits, trauma, mood, or medication effects overlap.',
+		concerns: [
+			'Bipolar-spectrum, psychotic-spectrum, or severe mood presentations',
+			'Borderline personality features and other complex personality concerns',
+			'Distinguishing neurodivergent traits from psychiatric symptoms',
+			'Clarifying prior diagnoses that do not fully fit',
+			'Considering medication effects on cognition, behavior, and test performance',
+			'Developing a useful diagnostic formulation and recommendations',
+		],
+		note: 'Psychological evaluation does not replace emergency care, treatment, therapy, or medication management.',
+	},
+];
+---
+
+<Layout
+	title="Psychological Evaluation Focus Areas | Morningtide"
+	description="Evaluation concerns involving neurodivergence, ADHD, autism, AuDHD, developmental disabilities in children, SPMI, and complex diagnostic questions. Virtual fit is reviewed by age and referral."
+>
+	<main id="main-content" class="page-main">
+
+		<!-- ── HERO ── -->
+		<section class="hero-shell mx-auto max-w-6xl space-y-6 px-4 sm:px-6 lg:px-10">
+			<FadeIn>
+				<p class="eyebrow">What we evaluate</p>
+			</FadeIn>
+			<AnimatedText
+				text="Psychological Evaluation Focus Areas"
+				as="h1"
+				split="word"
+				stagger={30}
+				delay={100}
+				duration={600}
+				class="max-w-4xl text-5xl leading-none text-ink sm:text-6xl"
+			/>
+			<FadeIn delay={280}>
+				<p class="max-w-3xl text-xl font-medium leading-8 text-ink">
+					Clinical context that considers how medications, symptoms, adaptation, and co-occurring concerns interact.
+				</p>
+			</FadeIn>
+			<FadeIn delay={450}>
+				<p class="max-w-3xl text-lg leading-8 text-muted">
+					Dr. Cornett's training spans graduate school, doctoral work, and post-doctoral practice. She is also completing an M.S. in Clinical Psychopharmacology at New Mexico State University in Las Cruces, expected in 2027. Evaluations therefore consider test findings alongside medication effects, co-occurring conditions, masking, and the life history surrounding the referral question.
+				</p>
+			</FadeIn>
+		</section>
+
+		<!-- ── SPECIALTY AREAS ── -->
+		<section class="mx-auto mt-14 max-w-6xl px-4 sm:px-6 lg:px-10" aria-labelledby="specialties-heading">
+			<FadeIn>
+				<p class="eyebrow">Areas of clinical depth</p>
+				<h2 id="specialties-heading" class="text-4xl leading-none text-ink sm:text-5xl">What this practice is built to see</h2>
+			</FadeIn>
+			<div class="mt-8 grid gap-6 lg:grid-cols-3">
+				{specialtyGroups.map((group, index) => (
+					<AnimatedCard index={index} className="rounded-4xl p-8">
+						<h3 class="text-2xl leading-tight text-ink">{group.title}</h3>
+						<p class="mt-4 text-sm leading-7 text-muted">{group.intro}</p>
+						<ul class="mt-6 space-y-3 text-sm leading-7 text-muted" role="list">
+							{group.concerns.map((concern) => (
+								<li class="flex gap-3">
+									<span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true"></span>
+									<span>{concern}</span>
+								</li>
+							))}
+						</ul>
+						<p class="mt-6 border-t border-line-soft pt-5 text-xs leading-6 text-muted">
+							{group.note}
+						</p>
+					</AnimatedCard>
+				))}
+			</div>
+		</section>
+
+		<!-- ── WHAT MAKES IT DIFFERENT ── -->
+		<section class="mx-auto mt-12 max-w-6xl px-4 pb-16 sm:px-6 lg:px-10">
+			<FadeIn>
+				<div class="premium-card rounded-4xl p-8 lg:p-10">
+					<p class="eyebrow">The self-pay process</p>
+					<p class="text-base leading-8 text-muted">
+						Morningtide does not bill insurance. The evaluation scope, payment arrangement, timing, and intended use are discussed directly before services begin, without payer authorization or reimbursement requirements in the process.
+					</p>
+					<p class="mt-4 text-base leading-8 text-muted">
+						Clinical questions still determine which measures, history, and records are appropriate. Self-pay describes the administrative model; it is not a promise that a diagnosis, accommodation, or clinical outcome will result.
+					</p>
+					<a
+						class="mt-6 inline-flex min-h-11 items-center rounded-full bg-accent px-6 py-3 text-sm font-semibold text-button-ink shadow-brand transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+						href="/#contact"
+					>
+						Ask about the right evaluation
+					</a>
+				</div>
+			</FadeIn>
+		</section>
+
+	</main>
+</Layout>

@@ -51,3 +51,22 @@ Global GA script loading is prepared and only activates when a measurement ID is
 1. Copy `.env.example` to `.env`.
 2. Set `PUBLIC_GA_MEASUREMENT_ID=G-XXXXXXXXXX` when ready.
 3. Optionally set `SITE_URL=https://your-domain.com` for absolute metadata URLs.
+
+## Contact delivery (Resend + Cloudflare)
+
+1. Install deps: `npm install`
+2. Set Wrangler secret:
+   - `npx wrangler secret put RESEND_API_KEY`
+3. Optional destination override:
+   - `npx wrangler secret put CONTACT_TO_EMAIL`
+4. Verify sending domain in Resend:
+   - Add and verify DNS records in Cloudflare DNS for your chosen sender domain.
+   - Wait for SPF/DKIM verification to show as complete in Resend before production sending.
+5. Deploy:
+   - `npm run deploy`
+
+`src/pages/api/contact.ts` is server-side only (`prerender = false`) and includes:
+- required field validation
+- email format validation
+- honeypot bot filter (`website` field)
+- non-PHI inquiry message framing

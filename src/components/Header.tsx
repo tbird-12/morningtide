@@ -9,9 +9,10 @@ interface NavItem {
 }
 
 const navigation: NavItem[] = [
-	{ label: 'About Dr. Cornett', href: '/about' },
-	{ label: 'Fees', href: '/fees' },
-	{ label: 'Consulting & CEU', href: '/consulting' },
+	{ label: 'Evaluations', href: '/albuquerque' },
+	{ label: 'Areas of Focus', href: '/specialties' },
+	{ label: 'Fees & Process', href: '/fees-and-process' },
+	{ label: 'Clinician Consultation', href: '/clinician-consultation' },
 ];
 
 const isActivePath = (currentPath: string, href: string) =>
@@ -72,7 +73,7 @@ function MobileNav({ currentPath, open, onClose }: { currentPath: string; open: 
 			<div
 				className="fixed inset-0 z-40 backdrop-blur-md md:hidden"
 				style={{
-					background: 'linear-gradient(180deg, rgba(248, 247, 243, 0.72) 0%, rgba(239, 237, 243, 0.9) 100%)',
+					background: 'linear-gradient(180deg, rgba(250, 246, 239, 0.72) 0%, rgba(244, 237, 225, 0.92) 100%)',
 					opacity: open ? 1 : 0,
 					pointerEvents: open ? 'auto' : 'none',
 					transition: 'opacity 320ms cubic-bezier(0.16,1,0.3,1)',
@@ -96,14 +97,14 @@ function MobileNav({ currentPath, open, onClose }: { currentPath: string; open: 
 					transform: open ? 'translateY(0) scale(1)' : 'translateY(-16px) scale(0.985)',
 					pointerEvents: open ? 'auto' : 'none',
 					transition: 'opacity 320ms cubic-bezier(0.16,1,0.3,1), transform 320ms cubic-bezier(0.16,1,0.3,1)',
-					boxShadow: open ? '0 34px 82px rgba(55, 47, 66, 0.22)' : 'none',
+					boxShadow: open ? '0 34px 82px rgba(30, 18, 8, 0.2)' : 'none',
 				}}
 				aria-hidden={!open}
 			>
 				<div className="flex h-full flex-col">
 					<div className="border-b border-line-soft px-5 pt-5 pb-4">
 						<p className="text-[0.64rem] font-semibold uppercase tracking-[0.2em] text-brand/80">Navigation</p>
-						<p className="mt-2 text-lg font-semibold text-ink">Explore Morningtide</p>
+						<p className="mt-2 text-lg font-semibold text-ink">Morningtide sections</p>
 					</div>
 
 					<div className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
@@ -133,7 +134,7 @@ function MobileNav({ currentPath, open, onClose }: { currentPath: string; open: 
 							href="/#contact"
 							onClick={onClose}
 						>
-							Request an Evaluation
+							Start an inquiry
 						</a>
 
 						<a
@@ -175,7 +176,7 @@ export default function Header({ currentPath }: { currentPath: string }) {
 								fetchPriority="high"
 							/>
 						</figure>
-						<span className="text-sm font-black uppercase tracking-[0.22em] text-ink">Morningtide</span>
+						<span className="text-sm font-black uppercase tracking-[0.18em] text-ink">Morningtide</span>
 					</a>
 
 					{/* Nav links + CTA */}
@@ -185,7 +186,7 @@ export default function Header({ currentPath }: { currentPath: string }) {
 								<a
 									key={item.href}
 									href={item.href}
-									className={`inline-flex min-h-9 items-center rounded-full px-4 py-2 text-[0.7rem] font-semibold uppercase tracking-[0.16em] transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+									className={`inline-flex min-h-11 items-center rounded-full px-4 py-2 text-[0.68rem] font-semibold uppercase tracking-[0.14em] transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
 										isActivePath(currentPath, item.href)
 											? 'bg-brand-soft text-ink'
 											: 'text-muted hover:bg-section-tint hover:text-ink'
@@ -197,10 +198,10 @@ export default function Header({ currentPath }: { currentPath: string }) {
 							))}
 						</nav>
 						<a
-							className="ml-3 inline-flex min-h-9 items-center rounded-full bg-[linear-gradient(135deg,var(--color-brand),var(--color-secondary))] px-5 py-2 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-button-ink shadow-brand transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+							className="ml-3 inline-flex min-h-11 items-center rounded-full bg-[linear-gradient(135deg,var(--color-brand),var(--color-secondary))] px-5 py-2 text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-button-ink shadow-brand transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
 							href="/#contact"
 						>
-							Request an Evaluation
+							Start an inquiry
 						</a>
 					</div>
 				</div>
@@ -223,7 +224,7 @@ export default function Header({ currentPath }: { currentPath: string }) {
 										fetchPriority="high"
 									/>
 								</figure>
-								<span className="text-sm font-black uppercase tracking-[0.22em] text-ink">Morningtide</span>
+								<span className="text-sm font-black uppercase tracking-[0.18em] text-ink">Morningtide</span>
 							</a>
 
 							<button

@@ -1,38 +1,38 @@
-/* Theme: Daybreak Iris - Light, calm, and modern */
+/* Theme: Mesa Morning — New Mexico desert warmth with turquoise and adobe */
 
 :root {
     /* Color System */
-    --color-page: #f8f7f3;
-    --color-surface: #fffefa;
-    --color-surface-strong: #e8e3ed;
-    --color-brand: #67528a;
-    --color-brand-soft: rgba(103, 82, 138, 0.1);
-    --color-secondary: #4f7f75;
-    --color-secondary-soft: rgba(79, 127, 117, 0.12);
-    --color-accent: #67528a;
-    --color-accent-soft: rgba(103, 82, 138, 0.06);
-    --color-accent-text: #584475;
-    --color-ink: #292735;
-    --color-muted: #686572;
-    --color-line: #c8c2cf;
-    --color-line-soft: rgba(55, 47, 66, 0.12);
-    --color-header-bg: rgba(248, 247, 243, 0.92);
+    --color-page: #FAF6EF;
+    --color-surface: #FFFCF7;
+    --color-surface-strong: #EDE5D8;
+    --color-brand: #1A7C7C;
+    --color-brand-soft: rgba(26, 124, 124, 0.1);
+    --color-secondary: #C0592A;
+    --color-secondary-soft: rgba(192, 89, 42, 0.1);
+    --color-accent: #1A7C7C;
+    --color-accent-soft: rgba(26, 124, 124, 0.06);
+    --color-accent-text: #145E5E;
+    --color-ink: #1E1208;
+    --color-muted: #5A4A3C;
+    --color-line: #CBBDB0;
+    --color-line-soft: rgba(30, 18, 8, 0.1);
+    --color-header-bg: rgba(250, 246, 239, 0.94);
     --color-button-ink: #ffffff;
-    --color-section-tint: #efedf3;
-    --color-overlay: rgba(41, 39, 53, 0.28);
+    --color-section-tint: #F4EDE1;
+    --color-overlay: rgba(30, 18, 8, 0.28);
 
-    /* Shadows */
-    --shadow-soft: 0 4px 20px rgba(55, 47, 66, 0.08);
-    --shadow-medium: 0 18px 56px rgba(55, 47, 66, 0.12);
-    --shadow-brand: 0 8px 28px rgba(103, 82, 138, 0.2);
+    /* Shadows — warm earth tones */
+    --shadow-soft: 0 4px 20px rgba(30, 18, 8, 0.07);
+    --shadow-medium: 0 18px 56px rgba(30, 18, 8, 0.11);
+    --shadow-brand: 0 8px 28px rgba(26, 124, 124, 0.22);
 
     /* Body ambient glows */
-    --body-glow-brand: rgba(103, 82, 138, 0.08);
-    --body-glow-muted: rgba(79, 127, 117, 0.07);
+    --body-glow-brand: rgba(26, 124, 124, 0.09);
+    --body-glow-muted: rgba(192, 89, 42, 0.07);
 
     /* Typography */
-    --font-body: 'Inter', 'Manrope', sans-serif;
-    --font-display: 'Cormorant Garamond', serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+    --font-display: 'Lora', Georgia, serif;
 }
 
 @theme {

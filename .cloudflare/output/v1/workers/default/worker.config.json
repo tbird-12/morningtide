@@ -1,1 +1,1 @@
-{"name":"morningtide","compatibilityDate":"2026-03-17","compatibilityFlags":["global_fetch_strictly_public"],"env":{"SESSION":{"type":"kv"},"IMAGES":{"type":"images"},"ASSETS":{"type":"assets"}}}
+{"name":"morningtide","compatibilityDate":"2026-03-17","compatibilityFlags":["global_fetch_strictly_public"],"env":{"SESSION":{"type":"kv"},"IMAGES":{"type":"images"},"ASSETS":{"type":"assets"}},"manifest":{"type":"partial","mainModule":"entry.mjs","modules":{}}}

@@ -1,278 +1,48 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import FadeIn from '../components/FadeIn.tsx';
-import AnimatedText from '../components/AnimatedText.tsx';
-import AnimatedCard from '../components/AnimatedCard.tsx';
 import { rates } from '../data';
-
-const { insuranceRecoupment } = rates;
-
-const sessionTiers = [
-	{
-		duration: '30 Min',
-		price: `$${rates.clinicianSessions.thirtyMin.price}`,
-		label: 'Focused Session',
-		description: 'A focused clinical, assessment, administrative, or business question with one clear decision point.',
-		uses: ['Case or diagnostic question', 'Assessment interpretation question', 'Credentialing, staffing, or revenue question'],
-	},
-	{
-		duration: '60 Min',
-		price: `$${rates.clinicianSessions.sixtyMin.price}`,
-		label: 'Standard Consultation',
-		description: 'A standard consultation for case formulation, assessment review, credentialing, or a defined operations workflow.',
-		uses: ['High-masking or differential diagnosis review', 'Multi-source assessment interpretation', 'Payer, hiring, or revenue workflow review'],
-		featured: true,
-	},
-	{
-		duration: '90 Min',
-		price: `$${rates.clinicianSessions.ninetyMin.price}`,
-		label: 'Extended Session',
-		description: 'Extended time for complex case consultation or a broad, multi-part review of clinical-assessment or practice systems.',
-		uses: ['Complex case and assessment integration', 'Comprehensive EHR or revenue audit', 'Practice structure and administrative review'],
-	},
-];
-
-const followUpRate = rates.clinicianSessions.followUp;
-
-const ceuDetails = [
-	{ label: 'Format', value: 'Virtual or on-site' },
-	{ label: 'Pricing', value: 'Quoted after reviewing your goals' },
-	{ label: 'Audience', value: 'Individual, group, or organization' },
-	{ label: 'Custom', value: 'Tailored programs available' },
-];
-
 ---
 
 <Layout
-	title="Consulting & CEU Pricing | Morningtide"
-	description="Pricing for clinician consultation sessions and CEU trainings offered through Morningtide's consulting arm."
+	title="Consulting & CEU Pricing | Morningtide Consulting and Collective"
+	description="Pricing for clinician consultation sessions and CEU offerings."
 >
 	<main id="main-content" class="page-main">
-		<section class="hero-shell mx-auto max-w-6xl space-y-8">
-			<FadeIn delay={0}>
-				<div class="rounded-3xl border border-brand/20 bg-brand/5 px-5 py-3 text-sm font-semibold text-brand">
-					For patient evaluation fees, see <a class="underline underline-offset-4 hover:text-ink transition-colors duration-200" href="/fees">/fees</a>
-				</div>
-				<p class="eyebrow">Consulting & CEU Pricing</p>
-			</FadeIn>
-			<AnimatedText
-				text="Transparent Rates for Clinician Sessions and CEU Trainings"
-				as="h1"
-				split="word"
-				stagger={40}
-				delay={100}
-				class="max-w-4xl text-5xl leading-none text-ink sm:text-6xl"
-			/>
-			<FadeIn delay={400}>
-				<p class="max-w-3xl text-lg leading-8 text-muted">
-					The same transparent session lengths support credential-informed clinical consultation and experience-based guidance for clinicians.
-				</p>
-			</FadeIn>
-		</section>
-
-		<!-- SESSION PRICING -->
-		<section class="mx-auto mt-12 max-w-6xl space-y-6 px-4 sm:px-6 lg:px-10" aria-labelledby="sessions-heading">
-			<FadeIn>
-				<p class="eyebrow">Clinician Sessions</p>
-				<h2 id="sessions-heading" class="text-4xl leading-none text-ink sm:text-5xl">Choose the Right Session Length</h2>
-				<p class="mt-4 max-w-2xl text-base leading-8 text-muted">
-					Clinical sessions cover cases, high-masking presentations, differential diagnosis, assessment administration, and interpretation. Practice-operations sessions cover credentialing, administration, staffing, payer rates, revenue, websites, SEO, hosting, AI, and agency escalation. Services may be mixed and matched within a session.
-				</p>
-			</FadeIn>
-
-			<div class="grid gap-6 lg:grid-cols-3">
-				{sessionTiers.map((tier, i) => (
-					<AnimatedCard
-						index={i}
-						stagger={100}
-						className={`relative rounded-4xl p-8 ${tier.featured ? 'ring-2 ring-brand/50' : ''}`}
-					>
-						{tier.featured && (
-							<span class="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-accent px-4 py-1 text-[0.65rem] font-bold uppercase tracking-widest text-button-ink shadow-brand">
-								Most Popular
-							</span>
-						)}
-						<p class="text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-(--color-brand)">{tier.duration}</p>
-						<div class="mt-3 flex items-baseline gap-2">
-							<span class="text-4xl font-black text-ink">{tier.price}</span>
-							<span class="text-sm text-muted">/ session</span>
-						</div>
-						<p class="mt-1 text-sm font-semibold text-ink">{tier.label}</p>
-						<p class="mt-3 text-sm leading-6 text-muted">{tier.description}</p>
-						<ul class="mt-5 space-y-2">
-							{tier.uses.map((use) => (
-								<li class="flex items-center gap-2 text-sm text-muted">
-									<span class="h-1.5 w-1.5 shrink-0 rounded-full bg-(--color-brand)"></span>
-									{use}
-								</li>
-							))}
-						</ul>
-						<a
-							class="mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-(--color-accent) px-5 py-3 text-sm font-semibold text-(--color-button-ink) shadow-(--shadow-brand) transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-brand)"
-							href="/#contact"
-						>
-							Book this session
-						</a>
-					</AnimatedCard>
-				))}
+		<section class="hero-shell mx-auto max-w-6xl space-y-6 px-4 sm:px-6 lg:px-10">
+			<div class="rounded-3xl border border-brand/20 bg-brand/5 px-5 py-3 text-sm text-muted">
+				Looking for psychological evaluation pricing? <a class="font-semibold underline underline-offset-4" href="/fees-and-process">Review evaluation fees and process</a>.
 			</div>
-
-			<FadeIn delay={150}>
-				<div class="premium-card flex flex-col gap-5 rounded-4xl p-7 sm:flex-row sm:items-center sm:justify-between">
-					<div>
-						<p class="eyebrow">Established Clients</p>
-						<h3 class="mt-3 text-2xl font-semibold text-ink">One-Hour Follow-Up Sessions</h3>
-						<p class="mt-2 max-w-2xl text-sm leading-6 text-muted">
-							Schedule one or multiple follow-ups to continue earlier work or combine related clinical and practice-operations topics as implementation progresses.
-						</p>
-					</div>
-					<div class="shrink-0 sm:text-right">
-						<p class="text-3xl font-black text-ink">${followUpRate.price}</p>
-						<p class="text-sm text-muted">per {followUpRate.duration} follow-up</p>
-					</div>
-				</div>
-			</FadeIn>
-
-			<FadeIn delay={200}>
-				<div class="space-y-3 rounded-3xl border border-line-soft bg-section-tint p-5 text-sm text-muted leading-6">
-					<p><strong class="text-ink">Scope policy:</strong> Clinical consultation supports the treating or evaluating clinician's work and does not replace supervision. Guidance on S-corps, sole proprietorships, 1099/W-2 classification, tax, accounting, technology, AI, regulatory, or legal matters is generalist practice experience—not legal, tax, accounting, cybersecurity, compliance, or technology advice. Agency and payer requirements must be confirmed directly with the relevant organization.</p>
-				</div>
-			</FadeIn>
+			<p class="eyebrow">Consulting Rates</p>
+			<h1 class="max-w-4xl text-5xl leading-none text-ink sm:text-6xl">Clinician Consultation Session Pricing</h1>
 		</section>
 
-		<!-- INSURANCE RECOUPMENT -->
-		<section class="mx-auto mt-14 max-w-6xl space-y-6 px-4 sm:px-6 lg:px-10" aria-labelledby="recoupment-heading">
-			<FadeIn>
-				<p class="eyebrow">Insurance Recoupment</p>
-				<h2 id="recoupment-heading" class="text-4xl leading-none text-ink sm:text-5xl">Recoupment Assistance — No Upfront Charge</h2>
-				<p class="mt-4 max-w-2xl text-base leading-8 text-muted">
-					When an insurer demands money back — through overpayment letters, retroactive adjustments, or audit findings — navigating the response requires both clinical and billing expertise. Morningtide assists in reviewing, disputing, and resolving recoupment demands.
+		<section class="mx-auto mt-10 max-w-6xl grid gap-6 px-4 sm:px-6 lg:grid-cols-3 lg:px-10">
+			<article class="premium-card rounded-4xl p-8">
+				<p class="eyebrow">30 minutes</p>
+				<p class="text-4xl font-black text-ink">${rates.clinicianSessions.thirtyMin.price}</p>
+				<p class="mt-3 text-sm leading-7 text-muted">Focused question consultation.</p>
+			</article>
+			<article class="premium-card rounded-4xl p-8">
+				<p class="eyebrow">60 minutes</p>
+				<p class="text-4xl font-black text-ink">${rates.clinicianSessions.sixtyMin.price}</p>
+				<p class="mt-3 text-sm leading-7 text-muted">Standard case discussion and planning.</p>
+			</article>
+			<article class="premium-card rounded-4xl p-8">
+				<p class="eyebrow">90 minutes</p>
+				<p class="text-4xl font-black text-ink">${rates.clinicianSessions.ninetyMin.price}</p>
+				<p class="mt-3 text-sm leading-7 text-muted">Complex or multi-part consultation.</p>
+			</article>
+		</section>
+
+		<section class="mx-auto mt-12 max-w-6xl px-4 sm:px-6 lg:px-10 pb-16">
+			<div class="rounded-4xl border border-line-soft bg-section-tint p-8">
+				<p class="eyebrow">CEU Pricing</p>
+				<p class="text-sm leading-7 text-muted">
+					CEU offerings are quoted by scope, audience size, and delivery format.
+					<br />
+					[PLACEHOLDER: CEU Pricing Policy]
 				</p>
-			</FadeIn>
-
-			<div class="grid gap-6 lg:grid-cols-[1fr_1fr]">
-				<FadeIn class="premium-card rounded-4xl p-8">
-					<p class="eyebrow">How It Works</p>
-					<ul class="mt-4 space-y-4 text-sm leading-7 text-muted">
-						<li class="flex gap-3">
-							<span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-(--color-brand)"></span>
-							<span><strong class="text-ink">No initial charge.</strong> You pay nothing upfront — the fee is based solely on results.</span>
-						</li>
-						<li class="flex gap-3">
-							<span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-(--color-brand)"></span>
-							<span><strong class="text-ink">{insuranceRecoupment.ratePercent}% of the amount recouped.</strong> If we recover $3,000 from a demand, the fee is ${3_000 * insuranceRecoupment.ratePercent / 100}.</span>
-						</li>
-						<li class="flex gap-3">
-							<span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-(--color-brand)"></span>
-							<span><strong class="text-ink">${insuranceRecoupment.minimumFee} minimum fee</strong> applies regardless of the amount recovered.</span>
-						</li>
-						<li class="flex gap-3">
-							<span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-(--color-brand)"></span>
-							<span>Scope and feasibility discussed before any work begins.</span>
-						</li>
-					</ul>
-				</FadeIn>
-
-				<FadeIn delay={100} class="premium-card rounded-4xl p-8">
-					<p class="eyebrow">What's Covered</p>
-					<ul class="mt-4 space-y-3 text-sm leading-7 text-muted">
-						<li class="flex gap-3">
-							<span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-(--color-brand)"></span>
-							<span>Overpayment letters and retroactive claim adjustments</span>
-						</li>
-						<li class="flex gap-3">
-							<span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-(--color-brand)"></span>
-							<span>Payer audit findings and documentation reviews</span>
-						</li>
-						<li class="flex gap-3">
-							<span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-(--color-brand)"></span>
-							<span>Appeal letters and supporting documentation</span>
-						</li>
-						<li class="flex gap-3">
-							<span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-(--color-brand)"></span>
-							<span>Coordination strategy and payer communication guidance</span>
-						</li>
-					</ul>
-					<div class="mt-6 rounded-3xl border border-line-soft bg-section-tint p-4 text-sm text-muted">
-						Not all recoupment demands are recoverable. Morningtide will assess feasibility before engaging — if the situation is unlikely to yield a recovery, that will be communicated clearly.
-					</div>
-				</FadeIn>
 			</div>
 		</section>
-
-		<!-- CEU PRICING -->
-		<section class="mx-auto mt-14 max-w-6xl space-y-6 px-4 sm:px-6 lg:px-10" aria-labelledby="ceu-pricing-heading">
-			<FadeIn>
-				<p class="eyebrow">CEU Trainings</p>
-				<h2 id="ceu-pricing-heading" class="text-4xl leading-none text-ink sm:text-5xl">Custom Training Quotes</h2>
-				<p class="mt-4 max-w-2xl text-base leading-8 text-muted">
-					CEU training pricing is based on audience size, delivery format (virtual or on-site), and the level of customization required. Reach out with your training goals and we'll provide a quote.
-				</p>
-			</FadeIn>
-
-			<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-				{ceuDetails.map((fact, i) => (
-					<AnimatedCard index={i} stagger={80} className="rounded-3xl p-6">
-						<p class="text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-(--color-brand)">{fact.label}</p>
-						<p class="mt-3 text-base font-semibold text-ink">{fact.value}</p>
-					</AnimatedCard>
-				))}
-			</div>
-
-			<FadeIn delay={200}>
-				<div class="premium-card rounded-4xl p-8">
-					<p class="eyebrow">What Determines the Quote</p>
-					<p class="mt-4 text-sm leading-7 text-muted">Quote inputs include audience size, preparation time, delivery length, virtual or on-site format, customization, and travel when applicable. Program scope and payment schedule are confirmed before booking.</p>
-					<p class="mt-5 text-sm text-muted"><a class="font-semibold text-accent-text underline underline-offset-4 transition-colors duration-200 hover:text-(--color-brand) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-brand)" href="/consulting#clinical-training">Review training topics →</a></p>
-				</div>
-			</FadeIn>
-		</section>
-
-		<!-- PAYMENT -->
-		<section class="mx-auto mt-14 max-w-6xl px-4 sm:px-6 lg:px-10">
-			<FadeIn>
-				<div class="premium-card rounded-4xl p-8 lg:p-10">
-					<p class="eyebrow">Payment</p>
-					<h2 class="mt-2 text-3xl leading-tight text-ink">Payment Options</h2>
-					<div class="mt-6 grid gap-6 sm:grid-cols-3">
-						<div>
-							<p class="text-sm font-semibold text-ink">Accepted Methods</p>
-							<p class="mt-2 text-sm leading-6 text-muted">Credit card, Zelle, and Venmo. All major credit cards accepted.</p>
-						</div>
-						<div>
-							<p class="text-sm font-semibold text-ink">When Payment Is Due</p>
-							<p class="mt-2 text-sm leading-6 text-muted">Session fees are due at the time of service. Recoupment fees are invoiced upon resolution. CEU training invoiced prior to or at time of delivery.</p>
-						</div>
-						<div>
-							<p class="text-sm font-semibold text-ink">Organization Billing</p>
-							<p class="mt-2 text-sm leading-6 text-muted">Invoices for agencies and group practices accommodated by arrangement. Payment plans available for larger engagements.</p>
-						</div>
-					</div>
-				</div>
-			</FadeIn>
-		</section>
-
-		<!-- CTA STRIP -->
-		<FadeIn>
-			<section class="cta-strip mx-auto mt-10 max-w-6xl px-4 sm:px-6 lg:px-10">
-				<div class="grid gap-8 lg:grid-cols-3">
-					<div>
-						<p class="eyebrow">Not Sure Which Scope?</p>
-						<p class="mt-4 text-base leading-8 text-muted">Describe whether your question is clinical (case, diagnosis, assessment) or operational (credentialing, staffing, structure, revenue), and Heather will help determine the right scope.</p>
-					</div>
-					<div>
-						<p class="eyebrow">Ready to Book?</p>
-						<p class="mt-4 text-base leading-8 text-muted">Select your session length in the inquiry form and suggest a preferred date. We'll confirm availability within 1–2 business days.</p>
-					</div>
-					<div>
-						<p class="eyebrow">Get in Touch</p>
-						<p></p>
-						<a class="mt-4 inline-flex min-h-11 items-center rounded-full 
-						bg-accent px-5 py-3 text-sm font-semibold text-button-ink shadow-brand transition-all duration-300 
-						hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand" href="/#contact">Start with an inquiry</a>
-					</div>
-				</div>
-			</section>
-		</FadeIn>
 	</main>
 </Layout>

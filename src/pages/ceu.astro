@@ -1,0 +1,102 @@
+---
+import Layout from '../layouts/Layout.astro';
+import FadeIn from '../components/FadeIn.tsx';
+import AnimatedText from '../components/AnimatedText.tsx';
+---
+
+<Layout
+	title="Continuing Education for Mental Health Clinicians | CEUs | Morningtide"
+	description="CEU workshops and training for psychologists, therapists, and counselors from Morningtide — focused on high-masking neurodivergence, complex differential diagnosis, and real case complexity."
+>
+	<main id="main-content" class="page-main">
+
+		<!-- ── HERO ── -->
+		<section class="hero-shell mx-auto max-w-6xl space-y-6 px-4 sm:px-6 lg:px-10">
+			<FadeIn>
+				<p class="eyebrow">Continuing education</p>
+			</FadeIn>
+			<AnimatedText
+				text="Continuing Education for Mental Health Clinicians"
+				as="h1"
+				split="word"
+				stagger={30}
+				delay={100}
+				duration={600}
+				class="max-w-4xl text-5xl leading-none text-ink sm:text-6xl"
+			/>
+			<FadeIn delay={280}>
+				<p class="max-w-3xl text-xl font-medium leading-8 text-ink">
+					Workshops built around the cases that actually challenge you.
+				</p>
+			</FadeIn>
+			<FadeIn delay={450}>
+				<p class="max-w-3xl text-lg leading-8 text-muted">
+					CEU offerings through Morningtide are built around the clinical situations that actually challenge practitioners — not the cases that fit neatly in a textbook. The focus is high-masking neurodivergence, complex differential diagnosis, and the overlap between neurodevelopmental and psychiatric presentations.
+				</p>
+			</FadeIn>
+		</section>
+
+		<!-- ── OFFERINGS ── -->
+		<section class="mx-auto mt-14 max-w-6xl px-4 sm:px-6 lg:px-10" aria-labelledby="ceu-heading">
+			<FadeIn>
+				<p class="eyebrow">What's available</p>
+				<h2 id="ceu-heading" class="text-4xl leading-none text-ink sm:text-5xl">Current and upcoming offerings</h2>
+			</FadeIn>
+			<div class="mt-8 grid gap-6 lg:grid-cols-3">
+				<FadeIn class="premium-card rounded-4xl p-8">
+					<p class="eyebrow">Format</p>
+					<p class="text-sm leading-7 text-muted">
+						[PLACEHOLDER: CEU Format — e.g., live virtual workshops, recorded modules, in-person trainings, or a combination]
+					</p>
+				</FadeIn>
+				<FadeIn delay={80} class="premium-card rounded-4xl p-8">
+					<p class="eyebrow">Topics</p>
+					<p class="text-sm leading-7 text-muted">
+						[PLACEHOLDER: CEU Topics — specific workshop or course titles, learning objectives, and clinical focus areas]
+					</p>
+				</FadeIn>
+				<FadeIn delay={160} class="premium-card rounded-4xl p-8">
+					<p class="eyebrow">Approval status</p>
+					<p class="text-sm leading-7 text-muted">
+						[PLACEHOLDER: CEU Accreditation/Approval Status — CE credit hours, approving bodies, eligible professions]
+					</p>
+				</FadeIn>
+			</div>
+		</section>
+
+		<!-- ── WHO THIS IS FOR ── -->
+		<section class="mx-auto mt-12 max-w-6xl px-4 sm:px-6 lg:px-10" aria-labelledby="ceu-audience-heading">
+			<FadeIn>
+				<div class="premium-card rounded-4xl p-8 lg:p-10">
+					<p class="eyebrow">Who attends</p>
+					<h2 id="ceu-audience-heading" class="mt-4 text-3xl leading-tight text-ink">For clinicians who work with the cases that resist easy answers</h2>
+					<p class="mt-5 text-base leading-8 text-muted">
+						These trainings are designed for psychologists, therapists, counselors, and other mental health professionals who want to do better work with neurodivergent clients — particularly those whose presentations have been missed, minimized, or misunderstood by standard frameworks.
+					</p>
+					<p class="mt-4 text-base leading-8 text-muted">
+						Group rates and custom workshop arrangements are available for practices, agencies, and training programs. If you're interested in bringing a training to your team, reach out with a brief description of your clinical setting and what you're hoping to learn.
+					</p>
+				</div>
+			</FadeIn>
+		</section>
+
+		<!-- ── CTA ── -->
+		<section class="mx-auto mt-10 max-w-6xl px-4 pb-16 sm:px-6 lg:px-10">
+			<FadeIn>
+				<div class="rounded-4xl border border-line-soft bg-section-tint p-8 space-y-4">
+					<p class="eyebrow">Interested?</p>
+					<p class="text-base leading-8 text-muted">
+						Reach out with your preferred format, clinical focus, and any specific topics you're hoping to cover. Dr. Cornett will follow up to discuss what's available and whether it's a good fit.
+					</p>
+					<a
+						class="inline-flex min-h-11 items-center rounded-full bg-accent px-6 py-3 text-sm font-semibold text-button-ink shadow-brand transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+						href="/#contact"
+					>
+						Discuss a CEU training
+					</a>
+				</div>
+			</FadeIn>
+		</section>
+
+	</main>
+</Layout>

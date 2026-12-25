@@ -1,1 +1,1 @@
-{"name":"prerender","compatibilityDate":"2026-03-17","compatibilityFlags":["global_fetch_strictly_public","nodejs_als"],"env":{"SESSION":{"type":"kv"},"IMAGES":{"type":"images"}},"manifest":{"type":"partial","mainModule":"prerender-entry.s4pE48ca.mjs","modules":{}}}
+{"name":"prerender","compatibilityDate":"2026-03-17","compatibilityFlags":["global_fetch_strictly_public","nodejs_als"],"env":{"SESSION":{"type":"kv"},"IMAGES":{"type":"images"}},"manifest":{"type":"partial","mainModule":"prerender-entry.ELHcD3-m.mjs","modules":{}}}

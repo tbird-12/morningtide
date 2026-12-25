@@ -1,0 +1,145 @@
+---
+import Layout from '../layouts/Layout.astro';
+import FadeIn from '../components/FadeIn.tsx';
+import AnimatedText from '../components/AnimatedText.tsx';
+import { rates } from '../data';
+---
+
+<Layout
+	title="Evaluation Fees and What to Expect | Morningtide"
+	description="Morningtide's standard psychological evaluation is $1,500 flat. Complex cases are $250/hour. No insurance billing, no prior authorizations. See exactly what's included and how the process works."
+>
+	<main id="main-content" class="page-main">
+
+		<!-- ── HERO ── -->
+		<section class="hero-shell mx-auto max-w-6xl space-y-6 px-4 sm:px-6 lg:px-10">
+			<FadeIn>
+				<p class="eyebrow">Fees and process</p>
+			</FadeIn>
+			<AnimatedText
+				text="Evaluation Fees and What to Expect"
+				as="h1"
+				split="word"
+				stagger={30}
+				delay={100}
+				duration={600}
+				class="max-w-4xl text-5xl leading-none text-ink sm:text-6xl"
+			/>
+			<FadeIn delay={280}>
+				<p class="max-w-3xl text-xl font-medium leading-8 text-ink">
+					Transparent pricing and a self-pay administrative process.
+				</p>
+			</FadeIn>
+			<FadeIn delay={450}>
+				<p class="max-w-3xl text-lg leading-8 text-muted">
+					Morningtide is a self-pay practice. There is no insurance billing, no prior authorizations, and no scope shaped by what a payer will reimburse. The fee conversation is straightforward: here's what most evaluations cost, here's what it includes, and here's what happens if your situation calls for something more extensive.
+				</p>
+			</FadeIn>
+		</section>
+
+		<!-- ── FEES ── -->
+		<section class="mx-auto mt-14 max-w-6xl px-4 sm:px-6 lg:px-10" aria-labelledby="fees-heading">
+			<FadeIn>
+				<p class="eyebrow">What it costs</p>
+				<h2 id="fees-heading" class="text-4xl leading-none text-ink sm:text-5xl">Two fee structures, clearly explained</h2>
+			</FadeIn>
+			<div class="mt-8 grid gap-6 lg:grid-cols-2">
+				<FadeIn class="premium-card rounded-4xl p-8">
+					<p class="text-xs font-semibold uppercase tracking-[0.28em] text-brand">Standard evaluations</p>
+					<p class="mt-4 text-5xl font-black text-ink">${rates.evaluation.standard.price.toLocaleString()}</p>
+					<p class="mt-2 text-sm font-semibold text-muted">flat fee</p>
+					<p class="mt-5 text-sm leading-7 text-muted">
+						Most evaluations — ADHD, autism, AuDHD, and focused diagnostic clarification — are covered at this rate. The flat fee means the scope doesn't get cut short because time is running out.
+					</p>
+					<p class="mt-4 text-sm leading-7 text-muted">
+						Includes the full evaluation battery, report writing, and a feedback session to review findings together.
+					</p>
+				</FadeIn>
+
+				<FadeIn delay={100} class="premium-card rounded-4xl p-8">
+					<p class="text-xs font-semibold uppercase tracking-[0.28em] text-brand">Complex cases</p>
+					<p class="mt-4 text-5xl font-black text-ink">${rates.evaluation.complexHourlyRate.price}<span class="text-2xl text-muted">/hour</span></p>
+					<p class="mt-2 text-sm font-semibold text-muted">billed hourly</p>
+					<p class="mt-5 text-sm leading-7 text-muted">
+						When a case requires more time — multiple overlapping diagnostic questions, extensive history, or integration of prior records — the hourly rate applies. You'll know before the evaluation begins whether your situation falls into this category.
+					</p>
+					<p class="mt-4 text-sm leading-7 text-muted">
+						There are no surprise charges. If the scope expands during the process, that conversation happens first.
+					</p>
+				</FadeIn>
+			</div>
+
+			<FadeIn delay={150}>
+				<div class="mt-5 rounded-3xl border border-line-soft bg-section-tint p-6">
+					<p class="text-sm leading-7 text-muted">
+						[PLACEHOLDER: Payment policy — accepted methods, timing of payment, any deposit or scheduling requirements.]
+					</p>
+				</div>
+			</FadeIn>
+		</section>
+
+		<!-- ── WHAT'S INCLUDED ── -->
+		<section class="mx-auto mt-14 max-w-6xl px-4 sm:px-6 lg:px-10" aria-labelledby="included-heading">
+			<FadeIn>
+				<div class="premium-card rounded-4xl p-8 lg:p-10">
+					<p class="eyebrow">What's included</p>
+					<h2 id="included-heading" class="mt-4 text-3xl leading-tight text-ink">Every evaluation covers the full picture</h2>
+					<div class="mt-7 grid gap-5 sm:grid-cols-2">
+						<div>
+							<p class="text-sm font-semibold text-ink">An initial intake conversation</p>
+							<p class="mt-2 text-sm leading-7 text-muted">Time to understand your history, your questions, and what this evaluation should actually accomplish. This shapes everything that follows.</p>
+						</div>
+						<div>
+							<p class="text-sm font-semibold text-ink">A tailored testing battery</p>
+							<p class="mt-2 text-sm leading-7 text-muted">The specific measures used depend on your referral question. This isn't a fixed package — it's chosen to answer the question you're actually asking.</p>
+						</div>
+						<div>
+							<p class="text-sm font-semibold text-ink">Records review</p>
+							<p class="mt-2 text-sm leading-7 text-muted">Prior evaluations, school or medical records, any relevant history you're able to share. The more context available, the richer the picture.</p>
+						</div>
+						<div>
+							<p class="text-sm font-semibold text-ink">A written report</p>
+							<p class="mt-2 text-sm leading-7 text-muted">Not a form letter. A document that explains your findings in plain language, provides diagnostic conclusions with supporting reasoning, and includes practical recommendations.</p>
+						</div>
+						<div class="sm:col-span-2">
+							<p class="text-sm font-semibold text-ink">A feedback session</p>
+							<p class="mt-2 text-sm leading-7 text-muted">A dedicated conversation to walk through the report together, answer your questions, and make sure you leave understanding what was found — and what it means for you going forward.</p>
+						</div>
+					</div>
+				</div>
+			</FadeIn>
+		</section>
+
+		<!-- ── WHY SELF-PAY ── -->
+		<section class="mx-auto mt-12 max-w-6xl px-4 sm:px-6 lg:px-10" aria-labelledby="why-self-pay-heading">
+			<FadeIn>
+				<div class="rounded-4xl border border-line-soft bg-section-tint p-8">
+					<p class="eyebrow">How self-pay differs</p>
+					<h2 id="why-self-pay-heading" class="mt-4 text-3xl leading-tight text-ink">A direct payment model changes the administrative process, not the clinical standard.</h2>
+					<p class="mt-5 text-base leading-8 text-muted">
+						Insurance-covered evaluations may involve benefit checks, prior authorization, documentation rules, reimbursement timelines, and limits tied to a plan's intended use. Coverage and approval depend on the individual plan and are never guaranteed.
+					</p>
+					<p class="mt-4 text-base leading-8 text-muted">
+						Morningtide does not bill insurance, so fees, scope, and scheduling are agreed directly. The clinical standards, measures, and conclusions are still determined by accepted assessment practice and the referral question — not by the payment model.
+					</p>
+					<p class="mt-4 text-sm leading-7 text-muted">
+						A superbill can be provided on request if you'd like to submit for potential out-of-network reimbursement through your insurance carrier. Reimbursement isn't guaranteed and depends entirely on your plan.
+					</p>
+				</div>
+			</FadeIn>
+		</section>
+
+		<!-- ── CTA ── -->
+		<section class="mx-auto mt-10 max-w-6xl px-4 pb-16 sm:px-6 lg:px-10">
+			<FadeIn>
+				<a
+					class="inline-flex min-h-11 items-center rounded-full bg-accent px-6 py-3 text-sm font-semibold text-button-ink shadow-brand transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+					href="/#contact"
+				>
+					Request an evaluation
+				</a>
+			</FadeIn>
+		</section>
+
+	</main>
+</Layout>
