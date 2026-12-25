@@ -56,9 +56,11 @@ Global GA script loading is prepared and only activates when a measurement ID is
 
 1. Install deps: `npm install`
 2. Set the required Worker secret:
-   - `npx cf workers secrets update RESEND_API_KEY --worker morningtide`
-3. Optional destination override:
-   - `npx cf workers secrets update CONTACT_TO_EMAIL --worker morningtide`
+   - `npx cf workers secrets update RESEND_API_KEY --worker morningtide --type secret_text`
+   - Run this against the Cloudflare account that owns the `morningtide` Worker.
+   Ordinary Workers Builds environment variables do not satisfy a
+   `bindings.secret()` requirement.
+3. The recipient defaults to `info@morningtidecc.com` in `cloudflare.config.ts`.
 4. Verify sending domain in Resend:
    - Add and verify DNS records in Cloudflare DNS for your chosen sender domain.
    - Wait for SPF/DKIM verification to show as complete in Resend before production sending.
