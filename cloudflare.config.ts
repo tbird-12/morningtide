@@ -7,6 +7,7 @@ export default defineConfig({
 		compatibilityFlags: ['global_fetch_strictly_public'],
 		entrypoint: '@astrojs/cloudflare/entrypoints/server',
 		env: {
+			SESSION: bindings.kv({ id: 'e4cd837d6feb44558ea3b5b15961c10a' }),
 			RESEND_API_KEY: bindings.secret(),
 			CONTACT_TO_EMAIL: bindings.secret(),
 		},
