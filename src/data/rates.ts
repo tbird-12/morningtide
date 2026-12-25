@@ -3,6 +3,20 @@
  */
 
 export const rates = {
+	evaluation: {
+		hourlyRate: {
+			name: 'Psychological Evaluation — Hourly Rate',
+			price: 250,
+			currency: 'USD',
+			description: 'All evaluations billed at $250 per hour. Total cost depends on the scope of evaluation requested.',
+			paymentNote: 'Self-pay only. No insurance accepted. Payment due at time of service.',
+		},
+		typical: {
+			adhd: { hours: '4–8', cost: '$1,000–$2,000' },
+			autism: { hours: '6–12', cost: '$1,500–$3,000' },
+			comprehensive: { hours: '8–14', cost: '$2,000–$3,500' },
+		},
+	},
 	clinicianSessions: {
 		thirtyMin: {
 			name: '30-Minute Session',

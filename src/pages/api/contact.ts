@@ -21,6 +21,7 @@ export const POST: APIRoute = async ({ request }) => {
 		const name = data.get('name')?.toString().trim() ?? '';
 		const email = data.get('email')?.toString().trim() ?? '';
 		const practice = data.get('practice')?.toString().trim() ?? '';
+		const phone = data.get('phone')?.toString().trim() ?? '';
 		const service = data.get('service')?.toString().trim() ?? '';
 		const consultationFocus = data.get('consultationFocus')?.toString().trim() ?? '';
 		const preferredDate = data.get('preferredDate')?.toString().trim() ?? '';
@@ -53,6 +54,18 @@ export const POST: APIRoute = async ({ request }) => {
 			other: 'Other',
 		};
 
+		const evaluationLabels: Record<string, string> = {
+			adhd: 'ADHD Evaluation',
+			autism: 'Autism Spectrum Evaluation',
+			audhd: 'AuDHD Evaluation',
+			diagnostic: 'Diagnostic Clarification',
+			learning: 'Learning Disability Evaluation',
+			psypact: 'Telehealth Evaluation (PSYPACT)',
+			other: 'Other / Not Sure',
+		};
+
+		const allServiceLabels = { ...serviceLabel, ...evaluationLabels };
+
 		const focusLabel: Record<string, string> = {
 			clinical: 'Clinical case or assessment consultation',
 			'practice-operations': 'Practice operations or business guidance',
@@ -68,8 +81,9 @@ export const POST: APIRoute = async ({ request }) => {
 		const safeName = escapeHtml(name);
 		const safeEmail = escapeHtml(email);
 		const safePractice = escapeHtml(practice);
+		const safePhone = escapeHtml(phone);
 		const safeMessage = escapeHtml(message);
-		const safeServiceLabel = escapeHtml(serviceLabel[service] ?? service);
+		const safeServiceLabel = escapeHtml(allServiceLabels[service] ?? service);
 		const safeConsultationFocus = escapeHtml(focusLabel[consultationFocus] ?? consultationFocus);
 		const safePreferredDate = escapeHtml(preferredDate);
 		const safePreferredTime = escapeHtml(timeLabel[preferredTime] ?? preferredTime);
@@ -78,11 +92,12 @@ export const POST: APIRoute = async ({ request }) => {
 
 		const html = `
 <div style="font-family:sans-serif;max-width:600px;color:#2d3230">
-  <h2 style="color:#67528a;margin-bottom:8px">New Inquiry — Morningtide MCC</h2>
+  <h2 style="color:#67528a;margin-bottom:8px">New Inquiry — Morningtide</h2>
   <hr style="border:none;border-top:1px solid #c8c2cf;margin-bottom:24px"/>
   <table style="border-collapse:collapse;width:100%">
     <tr><td style="padding:8px 0;color:#6b7571;font-size:13px;width:160px">Name</td><td style="padding:8px 0;font-weight:600">${safeName}</td></tr>
     <tr><td style="padding:8px 0;color:#6b7571;font-size:13px">Reply-to</td><td style="padding:8px 0"><a href="mailto:${safeEmail}">${safeEmail}</a></td></tr>
+    ${safePhone ? `<tr><td style="padding:8px 0;color:#6b7571;font-size:13px">Phone</td><td style="padding:8px 0">${safePhone}</td></tr>` : ''}
     ${safePractice ? `<tr><td style="padding:8px 0;color:#6b7571;font-size:13px">Practice</td><td style="padding:8px 0">${safePractice}</td></tr>` : ''}
     ${service ? `<tr><td style="padding:8px 0;color:#6b7571;font-size:13px">Service</td><td style="padding:8px 0;font-weight:600">${safeServiceLabel}</td></tr>` : ''}
     ${isTimedSession && safeConsultationFocus ? `<tr><td style="padding:8px 0;color:#6b7571;font-size:13px">Consultation Focus</td><td style="padding:8px 0">${safeConsultationFocus}</td></tr>` : ''}
@@ -103,7 +118,7 @@ export const POST: APIRoute = async ({ request }) => {
 				from: 'Morningtide Contact Form <noreply@morningtidecc.com>',
 				to: toEmail,
 				reply_to: email,
-				subject: `New inquiry from ${name}${service ? ` — ${serviceLabel[service] ?? service}` : ''}`,
+				subject: `New inquiry from ${name}${service ? ` — ${allServiceLabels[service] ?? service}` : ''}`,
 				html,
 			}),
 		});

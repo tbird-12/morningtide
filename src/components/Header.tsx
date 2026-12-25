@@ -9,9 +9,9 @@ interface NavItem {
 }
 
 const navigation: NavItem[] = [
-	{ label: 'Clinical & CEU', href: '/consulting' },
-	{ label: 'Practice Consulting', href: '/practice-consulting' },
-	{ label: 'Pricing', href: '/pricing' },
+	{ label: 'About Dr. Cornett', href: '/about' },
+	{ label: 'Fees', href: '/fees' },
+	{ label: 'Consulting & CEU', href: '/consulting' },
 ];
 
 const isActivePath = (currentPath: string, href: string) =>
@@ -133,7 +133,7 @@ function MobileNav({ currentPath, open, onClose }: { currentPath: string; open: 
 							href="/#contact"
 							onClick={onClose}
 						>
-							Book a Consultation
+							Request an Evaluation
 						</a>
 
 						<a
@@ -164,12 +164,12 @@ export default function Header({ currentPath }: { currentPath: string }) {
 					<a
 						href="/"
 						className="flex shrink-0 items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-						aria-label="Morningtide Consulting and Collective home"
+						aria-label="Morningtide home"
 					>
 						<figure className="h-10 w-10 overflow-hidden rounded-xl border border-line-soft shadow-soft">
 							<img
 								src={logoLight.src}
-								alt="Morningtide Consulting and Collective Logo"
+								alt="Morningtide Logo"
 								className="h-full w-full object-cover"
 								loading="eager"
 								fetchPriority="high"
@@ -197,10 +197,10 @@ export default function Header({ currentPath }: { currentPath: string }) {
 							))}
 						</nav>
 						<a
-							href="/#contact"
 							className="ml-3 inline-flex min-h-9 items-center rounded-full bg-[linear-gradient(135deg,var(--color-brand),var(--color-secondary))] px-5 py-2 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-button-ink shadow-brand transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+							href="/#contact"
 						>
-							Book a Consultation
+							Request an Evaluation
 						</a>
 					</div>
 				</div>
@@ -212,12 +212,12 @@ export default function Header({ currentPath }: { currentPath: string }) {
 							<a
 								className="group flex min-w-0 items-center gap-3"
 								href="/"
-								aria-label="Morningtide Consulting and Collective home"
+								aria-label="Morningtide home"
 							>
 								<figure className="h-9 w-9 overflow-hidden rounded-xl border border-line-soft shadow-soft">
 									<img
 										src={logoLight.src}
-										alt="Morningtide Consulting and Collective Logo"
+										alt="Morningtide Logo"
 										className="h-full w-full object-cover"
 										loading="eager"
 										fetchPriority="high"

@@ -41,8 +41,8 @@ export const contactInfo: ContactInfo = {
 	email: 'info@morningtidecc.com',
 	phone: '+16067662809',
 	phoneDisplay: '+1 (606) 766-2809',
-	location: 'Remote',
-	locationDisplay: 'Remote / Virtual Sessions',
+	location: 'Albuquerque, New Mexico',
+	locationDisplay: 'Albuquerque & Santa Fe, NM',
 };
 
 export const logoConfig: LogoConfig = {
@@ -50,7 +50,7 @@ export const logoConfig: LogoConfig = {
 	src: 'logo-light.jpg',
 };
 
-export const clinicalServicesUrl = 'https://twilightpsychology.com';
+export const clinicalServicesUrl = '/';
 
 export type SocialMediaConfig = {
 	socialLinks: SocialLink[];

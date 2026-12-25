@@ -1,0 +1,139 @@
+---
+import Layout from '../layouts/Layout.astro';
+import FadeIn from '../components/FadeIn.tsx';
+import AnimatedText from '../components/AnimatedText.tsx';
+---
+
+<Layout
+	title="About Dr. Heather Cornett, Ph.D. | Psychologist in Albuquerque, NM | Morningtide"
+	description="Dr. Heather Cornett, Ph.D. is a Licensed Psychologist in New Mexico specializing in comprehensive psychological evaluations for high-masking adults in Albuquerque, Santa Fe, and throughout New Mexico."
+>
+	<main id="main-content" class="page-main">
+
+		<!-- ── HERO ── -->
+		<section class="hero-shell mx-auto max-w-6xl space-y-6 px-4 sm:px-6 lg:px-10">
+			<FadeIn delay={0}>
+				<p class="eyebrow">Licensed Psychologist in New Mexico</p>
+			</FadeIn>
+			<AnimatedText
+				text="Dr. Heather Cornett, Ph.D."
+				as="h1"
+				split="word"
+				stagger={40}
+				delay={100}
+				class="max-w-4xl text-5xl leading-none text-ink sm:text-6xl"
+			/>
+			<FadeIn delay={400}>
+				<p class="max-w-3xl text-xl leading-8 text-muted">
+					Psychological Evaluations for High-Masking Adults in Albuquerque &amp; Santa Fe
+				</p>
+			</FadeIn>
+		</section>
+
+		<!-- ── BIO SECTION ── -->
+		<section class="mx-auto mt-12 max-w-6xl px-4 sm:px-6 lg:px-10" aria-labelledby="bio-heading">
+			<div class="grid gap-6 lg:grid-cols-2">
+				<FadeIn class="premium-card rounded-4xl p-8">
+					<p class="eyebrow">A Neuro-Affirming Approach to Clarity</p>
+					<h2 id="bio-heading" class="mt-4 text-3xl leading-tight text-ink sr-only">Biography</h2>
+					<p class="mt-4 text-base leading-8 text-muted">
+						Dr. Cornett specializes in comprehensive psychological evaluations for adults who have often been overlooked or misdiagnosed — particularly those who have learned to adapt, compensate, and mask to navigate a neurotypical world.
+					</p>
+					<p class="mt-4 text-base leading-8 text-muted">
+						Whether seeking answers about ADHD or autism for the first time, navigating a complex diagnostic picture, or finally putting language to a lifetime of feeling different, Dr. Cornett provides thorough, evidence-based, and compassionate evaluations.
+					</p>
+					<p class="mt-4 text-base leading-8 text-muted">
+						She has extensive experience recognizing high-masking presentations across the autism and ADHD spectrum, and understands how other conditions — anxiety, trauma, mood disorders — can complicate the diagnostic picture.
+					</p>
+				</FadeIn>
+
+				<FadeIn delay={120} class="premium-card rounded-4xl p-8 flex flex-col justify-center">
+					<blockquote class="mt-0">
+						<p class="text-lg leading-9 text-ink italic">
+							"We do not just test using a checklist of concerns — we evaluate with an intention to understand the full person. My goal is that you leave feeling heard, with clarity about who you are and what you need."
+						</p>
+						<footer class="mt-6 text-sm font-semibold text-brand">— Dr. Heather Cornett, Ph.D.</footer>
+					</blockquote>
+				</FadeIn>
+			</div>
+		</section>
+
+		<!-- ── BACKGROUND ── -->
+		<section class="mx-auto mt-12 max-w-6xl px-4 sm:px-6 lg:px-10" aria-labelledby="background-heading">
+			<div class="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+				<FadeIn class="premium-card rounded-4xl p-8">
+					<p class="eyebrow">Background &amp; Training</p>
+					<h2 id="background-heading" class="mt-4 text-3xl leading-tight text-ink">From University Faculty to Boutique Testing Practice</h2>
+					<p class="mt-4 text-base leading-8 text-muted">
+						Dr. Cornett served as an Assistant Professor of Psychology for three years, teaching graduate and postdoctoral students in assessment and psychopathology — while maintaining an active clinical practice throughout.
+					</p>
+					<p class="mt-4 text-base leading-8 text-muted">
+						She earned her Ph.D. in Counseling Psychology from Texas Woman's University in 2019, and her M.S. in Counseling Psychology in 2014. Her APA-accredited internship was completed at the Wichita Collaborative (WCPIP).
+					</p>
+					<p class="mt-4 text-base leading-8 text-muted">
+						Dr. Cornett holds PSYPACT telehealth authority, allowing her to provide psychological evaluations via telehealth in 40+ states. She is licensed as a Psychologist in New Mexico.
+					</p>
+				</FadeIn>
+
+				<!-- Credentials sidebar -->
+				<FadeIn delay={120} class="premium-card rounded-4xl p-8">
+					<p class="eyebrow">Education &amp; Credentials</p>
+					<ul class="mt-6 space-y-4 text-sm leading-7 text-muted">
+						<li class="flex gap-3">
+							<span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand"></span>
+							<span><strong class="text-ink">Ph.D. in Counseling Psychology</strong><br/>Texas Woman's University (2019)</span>
+						</li>
+						<li class="flex gap-3">
+							<span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand"></span>
+							<span><strong class="text-ink">M.S. in Counseling Psychology</strong><br/>(2014)</span>
+						</li>
+						<li class="flex gap-3">
+							<span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand"></span>
+							<span><strong class="text-ink">APA-Accredited Internship</strong><br/>Wichita Collaborative (WCPIP)</span>
+						</li>
+					</ul>
+					<div class="mt-6 border-t border-line-soft pt-6 space-y-3 text-sm leading-7 text-muted">
+						<div>
+							<p class="text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-brand">Licensure</p>
+							<p class="mt-2">Licensed Psychologist — New Mexico</p>
+							<p>PSYPACT Telehealth Authority</p>
+						</div>
+						<div class="pt-3">
+							<p class="text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-brand">Specialties</p>
+							<ul class="mt-2 space-y-1">
+								<li>High-Masking Autism &amp; ADHD</li>
+								<li>AuDHD Presentations</li>
+								<li>Differential Diagnosis</li>
+								<li>Medication-Aware Evaluations</li>
+								<li>LGBTQ+ &amp; BIPOC Affirming</li>
+							</ul>
+						</div>
+					</div>
+				</FadeIn>
+			</div>
+		</section>
+
+		<!-- ── PERSONAL NOTE ── -->
+		<section class="mx-auto mt-12 max-w-6xl px-4 sm:px-6 lg:px-10">
+			<FadeIn class="premium-card rounded-4xl p-8 max-w-3xl">
+				<p class="eyebrow">Outside the Office</p>
+				<p class="mt-4 text-base leading-8 text-muted">
+					Outside the office, you'll likely find me watching a true crime documentary, playing video games, or spending time with my large orange tabby cat. I am a dedicated LGBTQ+ and BIPOC ally.
+				</p>
+			</FadeIn>
+		</section>
+
+		<!-- ── CTA ── -->
+		<section class="mx-auto mt-12 max-w-6xl px-4 pb-16 sm:px-6 lg:px-10">
+			<FadeIn>
+				<a
+					class="inline-flex min-h-11 items-center rounded-full bg-accent px-8 py-3 text-sm font-semibold text-button-ink shadow-brand transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+					href="/#contact"
+				>
+					Request an Evaluation
+				</a>
+			</FadeIn>
+		</section>
+
+	</main>
+</Layout>

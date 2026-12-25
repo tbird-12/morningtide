@@ -3,10 +3,10 @@ import { socialMedia, contactInfo, logoConfig, clinicalServicesUrl } from '../da
 import logoLight from '../assets/logo-dark.jpg';
 
 const explore = [
-	{ label: 'Clinical & CEU Training', href: '/consulting' },
-	{ label: 'Private Practice Consulting', href: '/practice-consulting' },
-	{ label: 'Pricing & Payment', href: '/pricing' },
-	{ label: 'About Dr. Cornett', href: '/#about' },
+	{ label: 'Evaluations', href: '/' },
+	{ label: 'About Dr. Cornett', href: '/about' },
+	{ label: 'Fees', href: '/fees' },
+	{ label: 'Consulting & CEU', href: '/consulting' },
 ];
 
 const year = new Date().getFullYear();
@@ -36,9 +36,9 @@ const socialIcons: Record<string, string> = {
 				/>
 			</figure>
 			<div class="space-y-4 pt-1">
-				<h2 class="text-3xl font-bold leading-none text-ink">Morningtide Consulting and Collective</h2>
+				<h2 class="text-3xl font-bold leading-none text-ink">Morningtide</h2>
 				<p class="max-w-md text-base leading-7 text-muted">
-					Clinical consultation, assessment training, and practice-operations guidance for mental health clinicians.
+					Boutique psychological testing practice in Albuquerque and Santa Fe, New Mexico, led by Dr. Heather Cornett, Ph.D.
 				</p>
 			</div>
 		</div>
@@ -56,28 +56,6 @@ const socialIcons: Record<string, string> = {
 						{link.label}
 					</a>
 				))}
-				<a
-					href={clinicalServicesUrl}
-					target="_blank"
-					rel="noopener noreferrer"
-					class="inline-flex items-center gap-1 py-2 text-sm font-semibold text-accent-text underline underline-offset-4 transition-colors duration-200 hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-				>
-					Clinical Services
-					<svg
-						class="h-3 w-3"
-						viewBox="0 0 24 24"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="2"
-						stroke-linecap="round"
-						stroke-linejoin="round"
-						aria-hidden="true"
-					>
-						<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-						<polyline points="15 3 21 3 21 9"/>
-						<line x1="10" y1="14" x2="21" y2="3"/>
-					</svg>
-				</a>
 			</nav>
 
 			<!-- Contact -->
@@ -132,7 +110,7 @@ const socialIcons: Record<string, string> = {
 	<!-- Copyright bar -->
 	<div class="border-t border-line-soft">
 		<p class="mx-auto max-w-6xl px-6 py-5 text-xs text-muted lg:px-10">
-			&copy; {year} Morningtide Consulting and Collective. All rights reserved.
+			&copy; {year} Morningtide. All rights reserved.
 		</p>
 	</div>
 </footer>

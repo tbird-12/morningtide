@@ -60,7 +60,7 @@ describe('logoConfig', () => {
 });
 
 describe('clinicalServicesUrl', () => {
-	it('is an https URL', () => {
-		expect(clinicalServicesUrl).toMatch(/^https:\/\//);
+	it('is a valid URL or root path', () => {
+		expect(clinicalServicesUrl).toMatch(/^(https?:\/\/|\/)/);
 	});
 });

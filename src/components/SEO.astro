@@ -28,43 +28,28 @@ const robots = noindex ? 'noindex, nofollow' : 'index, follow';
 
 const orgSchema = {
   '@context': 'https://schema.org',
-  '@type': ['ProfessionalService', 'EducationalOrganization'],
-  name: 'Morningtide Consulting and Collective',
-  alternateName: 'MCC',
-  description: 'Consulting and continuing education for mental health professionals.',
+  '@type': ['MedicalBusiness', 'PsychologicalTreatment'],
+  name: 'Morningtide',
+  alternateName: 'Morningtide Psychological Testing',
+  description: 'Boutique psychological testing practice in New Mexico providing comprehensive evaluations for high-masking adults. Self-pay, $250/hour, no insurance required.',
   url: siteUrl,
   email: 'info@morningtidecc.com',
-  sameAs: [
-    'https://www.linkedin.com/company/morningtide-consulting-collective',
-    'https://facebook.com/people/Morningtide-Consulting-and-Collective/61588504391741/',
+  telephone: '+16067662809',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Albuquerque',
+    addressRegion: 'NM',
+    addressCountry: 'US',
+  },
+  areaServed: [
+    { '@type': 'City', name: 'Albuquerque' },
+    { '@type': 'City', name: 'Santa Fe' },
+    { '@type': 'State', name: 'New Mexico' },
   ],
-  contactPoint: [
-    {
-      '@type': 'ContactPoint',
-      contactType: 'customer service',
-      email: 'info@morningtidecc.com',
-      availableLanguage: 'English',
-    },
-  ],
-  knowsAbout: [
-    'Clinician Consulting',
-    'Continuing Education',
-    'CEU Trainings',
-    'ADHD Assessment',
-    'Autism Evaluation',
-    'Clinical Case Consultation',
-    'High-Masking Adult Presentations',
-    'Psychological Assessment Interpretation',
-    'Private Practice Operations',
-    'Credentialing',
-    'PSYPACT Supervision',
-  ],
-  serviceType: [
-    'Clinical Consultation',
-    'Private Practice Operations',
-    'Continuing Education',
-    'CEU Trainings',
-  ],
+  medicalSpecialty: 'Psychologist',
+  priceRange: '$$$',
+  currenciesAccepted: 'USD',
+  paymentAccepted: 'Cash, Credit Card, HSA/FSA',
   founder: {
     '@type': 'Person',
     name: 'Heather Cornett',
@@ -72,7 +57,18 @@ const orgSchema = {
     honorificSuffix: 'Ph.D., LP',
     jobTitle: 'Licensed Psychologist',
   },
-  priceRange: '$$',
+  knowsAbout: [
+    'Psychological Evaluation',
+    'ADHD Assessment for Adults',
+    'Autism Spectrum Evaluation',
+    'AuDHD Evaluation',
+    'High-Masking Adult Assessment',
+    'Differential Diagnosis',
+    'Medication-Aware Evaluation',
+    'Neuropsychological Testing',
+    'Learning Disability Evaluation',
+    'PSYPACT Telehealth Psychology',
+  ],
 };
 
 ---
@@ -89,7 +85,7 @@ const orgSchema = {
 {imageUrl && <meta property="og:image:width" content="1200" />}
 {imageUrl && <meta property="og:image:height" content="630" />}
 {imageUrl && <meta property="og:image:alt" content={title} />}
-<meta property="og:site_name" content="Morningtide Consulting and Collective" />
+<meta property="og:site_name" content="Morningtide Psychological Testing" />
 
 <meta name="twitter:card" content={imageUrl ? 'summary_large_image' : 'summary'} />
 <meta name="twitter:title" content={title} />
