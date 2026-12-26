@@ -9,6 +9,7 @@ import {
   Pill,
   Award,
   Eye,
+  Compass,
 } from "lucide-react";
 import Layout from "../layouts/Layout.astro";
 import FadeIn from "../components/FadeIn.astro";
@@ -62,17 +63,22 @@ const whyMorningtide = [
   {
     icon: Pill,
     title: "Medication-aware evaluations",
-    body: "An M.S. in Clinical Psychopharmacology (in progress, NMSU) means medication effects on cognition, attention, mood, and test performance are built into the clinical interpretation — not treated as an afterthought.",
+    body: "An M.S. in Clinical Psychopharmacology (in progress, NMSU) brings careful consideration of how prescribed medications — including controlled substances — and their pharmacological effects may influence cognition, attention, mood, behavior, test performance, and differential diagnosis.",
   },
   {
     icon: Award,
-    title: "1,000+ evaluations — clinical authority that can't be matched",
-    body: "Dr. Cornett has conducted or supervised over 1,000 evaluations across 8+ years, including cases involving multiple overlapping diagnoses, prior misdiagnoses, and presentations that had already confounded other clinicians. This is the depth that other practices charge expedite fees to approximate.",
+    title: "1,000+ evaluations: clinical authority that cannot be matched",
+    body: "Dr. Cornett has conducted over 1,000 evaluations across 8+ years, including cases involving multiple overlapping diagnoses, prior misdiagnoses, and presentations that were referred out. This is the depth that other practices charge expedite fees.",
   },
   {
     icon: Eye,
     title: "Expert in high-masking adults and late teens",
     body: "The core specialty: adults and older teens who've developed sophisticated ways to cope and compensate, whose neurodivergence has been missed, minimized, or dismissed in prior evaluations.",
+  },
+  {
+    icon: Compass,
+    title: "PDA-informed evaluations",
+    body: "A rare, highly specialized strength for demand avoidance, extreme need for autonomy, masking, shutdown, and burnout. PDA is considered through a supportive, low-pressure profile lens — not treated as a standalone DSM-5 diagnosis.",
   },
 ];
 
@@ -103,7 +109,11 @@ const faqs = [
   },
   {
     q: "What does 'medication-aware' mean in a psychological evaluation?",
-    a: "Medication-aware means that medication effects — on cognition, attention, mood, behavior, and test performance — are factored into the clinical interpretation, not ignored. Dr. Cornett is completing an M.S. in Clinical Psychopharmacology at NMSU, deepening her understanding of how current medications interact with the symptoms being assessed.",
+    a: "Medication-aware means considering the pharmacological effects of prescribed medications and other substances — including controlled substances — that may interfere with psychological or physiological functioning during testing. Dr. Cornett considers these possible effects when interpreting test performance and clarifying differential diagnoses. This perspective is strengthened through her M.S. training in Clinical Psychopharmacology at NMSU.",
+  },
+  {
+    q: "Do you offer PDA-informed evaluations?",
+    a: "Yes. PDA-informed evaluation is a rare, highly specialized strength at Morningtide. Dr. Cornett considers Pathological Demand Avoidance/Pervasive Drive for Autonomy as an autism-related or neurodevelopmental profile, including demand sensitivity, masking, autonomy needs, shutdown or burnout, and the cumulative effect of testing pressures. PDA is not a standalone diagnosis in the DSM-5, so assessment focuses on a careful differential formulation rather than labeling.",
   },
   {
     q: "What's included in the evaluation fee?",
@@ -148,7 +158,7 @@ const faqs = [
           </FadeIn>
           <FadeIn delay={420} animate>
             <p class="max-w-2xl text-lg leading-8 text-muted">
-              Dr. Heather Cornett brings {credentials.assessmentExperience} and {credentials.twilightEvaluations} evaluations to the complex end of the clinical spectrum — ADHD, autism, AuDHD, and differential diagnosis for adults and older teens who've been missed, dismissed, or told they're "too high-functioning." Virtual evaluations for clients physically located in New Mexico. Payment plans available; paid-in-full clients receive their report in 7 business days.
+              Dr. Heather Cornett brings {credentials.assessmentExperience} and {credentials.twilightEvaluations} evaluations' expertise to the clinical spectrum, ADHD, autism, AuDHD, personality, and differential diagnosis for adults and older teens who've been missed, dismissed, or told they're "too high-functioning". Payment plans available; paid-in-full clients often receive their report in 7 business days.
             </p>
           </FadeIn>
           <FadeIn delay={500} animate>
@@ -255,10 +265,10 @@ const faqs = [
         <FadeIn>
           <p class="eyebrow">What makes this different</p>
           <h2 id="why-heading" class="section-title max-w-2xl text-ink">
-            The evaluation experience most practices can't offer.
+            The evaluation experience most practices cannot offer.
           </h2>
           <p class="mt-4 max-w-2xl text-base leading-8 text-muted">
-            High-masking neurodivergence. Rapid turnaround. No insurance gatekeeping. These aren't incidental features — they're the reason Morningtide exists.
+            High-masking neurodivergence. Rapid turnaround. No insurance gatekeeping. These aren't incidental features, they're the reason Morningtide exists.
           </p>
         </FadeIn>
         <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -334,7 +344,7 @@ const faqs = [
               <ul class="space-y-2 text-sm leading-7 text-muted" aria-label="Quick facts">
                 <li class="flex items-start gap-2">
                   <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true"></span>
-                  <span>1,000+ evaluations · 8+ years · clinical authority that can't be matched</span>
+                  <span>1,000+ evaluations · 8+ years · clinical authority that cannot be matched</span>
                 </li>
                 <li class="flex items-start gap-2">
                   <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true"></span>
@@ -353,9 +363,6 @@ const faqs = [
                   <span>Clients must be physically located in New Mexico at the time of service</span>
                 </li>
               </ul>
-              <p class="text-sm text-muted">
-                Please keep this first message free of medical or clinical details — there'll be a proper time and place for all of that once we've confirmed a good fit.
-              </p>
             </div>
             <div class="rounded-3xl border border-line-soft bg-surface p-5 shadow-medium sm:p-7">
               <InquiryForm client:visible />

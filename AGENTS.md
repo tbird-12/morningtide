@@ -24,9 +24,10 @@ These are the strongest selling points and must be prominently emphasized, not b
 2. **7 business days report turnaround** — from last testing session to written report (most practices take weeks)
 3. **No waitlist** — most clients seen within days of inquiry, not months
 4. **No insurance billing, no prior authorizations, no payer time constraints** — self-pay; scope is shaped by the clinical question
-5. **Medication-aware evaluations** — M.S. in Clinical Psychopharmacology (in progress, NMSU); medication effects on cognition/mood/behavior/test performance factored into every evaluation
+5. **Medication-aware evaluations** — M.S. in Clinical Psychopharmacology (in progress, NMSU); consider the pharmacological effects of controlled substances and other medications that may interfere with psychological or physiological functioning during testing and in interpreting differential diagnosis
 6. **High-masking adults and older teens** — the core specialty; adults who've been missed, dismissed, or told they're "too high-functioning"
 7. **Differential diagnosis expertise** — ADHD, autism, AuDHD, complex overlapping presentations, SPMI
+8. **PDA-informed evaluations** — a rare, highly specialized strength; consider demand avoidance, Pervasive Drive for Autonomy, masking, shutdown, burnout, and low-pressure testing; PDA is not a standalone DSM-5 diagnosis
 
 ---
 
