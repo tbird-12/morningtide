@@ -3,9 +3,12 @@ import {
   Brain,
   Users,
   GraduationCap,
-  MapPin,
-  Clock,
   ShieldCheck,
+  Zap,
+  CalendarCheck,
+  Pill,
+  Award,
+  Eye,
 } from "lucide-react";
 import Layout from "../layouts/Layout.astro";
 import FadeIn from "../components/FadeIn.astro";
@@ -14,14 +17,15 @@ import AnimatedCard from "../components/AnimatedCard.astro";
 import TrustSignals from "../components/TrustSignals.astro";
 import InquiryForm from "../components/InquiryForm.tsx";
 import clinicianPortrait from "../assets/heather-cornett.png";
+import { credentials } from "../data";
 
 const services = [
   {
     icon: Brain,
     title: "Psychological Evaluations",
-    body: "You come with a question — about attention, about autism, about why things have always felt harder than they should. You leave with a thorough, honest answer and a report that actually explains you, not just a checklist of scores.",
+    body: "You come with a question — about attention, about autism, about why things have always felt harder than they should. You leave with a thorough, honest answer and a report that actually explains you, not just a checklist of scores. Report in 7 business days.",
     href: "/albuquerque",
-    cta: "Explore Albuquerque evaluations",
+    cta: "Explore evaluations",
   },
   {
     icon: Users,
@@ -35,32 +39,82 @@ const services = [
     title: "Continuing Education",
     body: "Clinical training that respects your time and your intelligence. Workshops and courses built around the cases that actually show up in practice, not the ones that make for a tidy textbook example.",
     href: "/ceu",
-    cta: "View continuing education offerings",
+    cta: "View continuing education",
   },
 ];
 
 const whyMorningtide = [
   {
+    icon: Zap,
+    title: "Report in 7 business days",
+    body: "From your final testing session to a written report in your hands — typically within seven business days. Not weeks of waiting and silence after testing ends.",
+  },
+  {
+    icon: CalendarCheck,
+    title: "No months-long waitlist",
+    body: "Most clients are seen within days of inquiring. Availability is intentionally limited to a small number of Monday and Tuesday slots — which means the practice stays responsive, not backlogged.",
+  },
+  {
     icon: ShieldCheck,
-    title: "A self-directed scope",
-    body: "Because Morningtide does not bill insurance, there are no payer authorizations or reimbursement requirements shaping the process. The referral question, clinical need, and agreed scope guide the evaluation.",
+    title: "No insurance constraints or prior authorizations",
+    body: "Self-pay means no payer authorization requirements, no scope dictated by reimbursement rules, and no insurance-mandated timelines. The referral question shapes the evaluation.",
   },
   {
-    icon: Clock,
-    title: "A clear, agreed process",
-    body: "Before testing begins, you will know the expected format, payment structure, and next steps. Any change in scope is discussed before additional work proceeds.",
+    icon: Pill,
+    title: "Medication-aware evaluations",
+    body: "An M.S. in Clinical Psychopharmacology (in progress, NMSU) means medication effects on cognition, attention, mood, and test performance are built into the clinical interpretation — not treated as an afterthought.",
   },
   {
-    icon: MapPin,
-    title: "Albuquerque-first virtual care",
-    body: "Dr. Cornett primarily serves clients located in Albuquerque, with virtual evaluation options also available for clients in Santa Fe and Las Cruces. PSYPACT eligibility is reviewed separately for clients physically located outside New Mexico.",
+    icon: Award,
+    title: "1,000+ evaluations — including the complex ones",
+    body: "Dr. Cornett has conducted or supervised over 1,000 evaluations across 8+ years, including cases involving multiple overlapping diagnoses, prior misdiagnoses, and presentations that had already confounded other clinicians.",
+  },
+  {
+    icon: Eye,
+    title: "Expert in high-masking adults and late teens",
+    body: "The core specialty: adults and older teens who've developed sophisticated ways to cope and compensate, whose neurodivergence has been missed, minimized, or dismissed in prior evaluations.",
+  },
+];
+
+const faqs = [
+  {
+    q: "How long until I receive my evaluation report?",
+    a: "Written reports are typically delivered within 7 business days of your final testing session. This includes a full narrative report with diagnostic impressions, supporting findings, and practical recommendations — not a brief form letter. A feedback session to walk through results together is also included.",
+  },
+  {
+    q: "How long is the waitlist?",
+    a: "There is no months-long waitlist. Availability is intentionally limited to a small number of Monday and Tuesday slots, which means most clients who inquire are seen within a week or two — not in three to six months.",
+  },
+  {
+    q: "Do you accept insurance?",
+    a: "No. Morningtide is a self-pay practice. There is no insurance billing, no prior authorization requirements, and no payer-imposed scope limits. Fees and what's included are discussed and confirmed before the evaluation begins. A superbill can be provided on request for potential out-of-network reimbursement — but reimbursement depends entirely on your plan.",
+  },
+  {
+    q: "I've been told I seem 'too high-functioning' for ADHD or autism. Can you still evaluate me?",
+    a: "Yes — and this is exactly the population Dr. Cornett's practice is built for. High-masking adults and older teens have often developed sophisticated ways to compensate, which means their neurodivergence has been missed or minimized in standard clinical settings. Evaluating this population requires a different clinical lens, and that's the core specialty here.",
+  },
+  {
+    q: "What is AuDHD, and do you evaluate for it?",
+    a: "AuDHD refers to co-occurring ADHD and autism — a combination that creates a more layered presentation than either diagnosis explains on its own. Each condition can mask or amplify features of the other, making the overlap particularly easy to miss. Yes, Dr. Cornett evaluates for AuDHD specifically.",
+  },
+  {
+    q: "Can I be evaluated if I live outside New Mexico?",
+    a: "Dr. Cornett is licensed in both New Mexico and Kentucky, and holds PSYPACT credentials for telepsychology in participating states nationwide. Clients in PSYPACT-eligible states are eligible for virtual evaluation. Location and eligibility are confirmed during the inquiry.",
+  },
+  {
+    q: "What does 'medication-aware' mean in a psychological evaluation?",
+    a: "Medication-aware means that medication effects — on cognition, attention, mood, behavior, and test performance — are factored into the clinical interpretation, not ignored. Dr. Cornett is completing an M.S. in Clinical Psychopharmacology at NMSU, deepening her understanding of how current medications interact with the symptoms being assessed.",
+  },
+  {
+    q: "What's included in the evaluation fee?",
+    a: "Every evaluation includes an intake session, a tailored testing battery chosen for your referral question, records review, a written report, and a feedback session. The standard flat fee covers ADHD, autism, AuDHD, and focused diagnostic clarification. More complex cases involving multiple overlapping questions are billed hourly, with the structure confirmed before testing begins.",
   },
 ];
 ---
 
 <Layout
-  title="Psychological Evaluations in Albuquerque, NM | Morningtide"
-  description="Medication-aware virtual psychological evaluations for adults in Albuquerque, with additional availability for clients in Santa Fe and Las Cruces. Dr. Heather Cornett, Ph.D."
+  title="Psychological Evaluations | ADHD Autism AuDHD | Morningtide"
+  description="Virtual psychological evaluations for adults and older teens — ADHD, autism, AuDHD, and diagnostic clarification. No waitlist. Report in 7 business days. No insurance PA. Dr. Heather Cornett, Ph.D., licensed in NM & KY with PSYPACT."
 >
   <main id="main-content" class="page-main">
     <!-- ── HERO ── -->
@@ -78,7 +132,7 @@ const whyMorningtide = [
             <p class="eyebrow">Dr. Heather Cornett, Ph.D. — Morningtide</p>
           </FadeIn>
           <AnimatedText
-            text="Psychological Evaluations in Albuquerque"
+            text="Psychological Evaluations for Adults & Teens"
             as="h1"
             id="hero-heading"
             split="word"
@@ -89,17 +143,12 @@ const whyMorningtide = [
           />
           <FadeIn delay={300} animate>
             <p class="max-w-3xl text-xl font-medium leading-8 text-ink">
-              Helping you see what's actually going on.
+              Answers in 7 business days. No waitlist. No insurance constraints.
             </p>
           </FadeIn>
           <FadeIn delay={420} animate>
             <p class="max-w-2xl text-lg leading-8 text-muted">
-              Dr. Heather Cornett provides virtual psychological evaluations for
-              adults in Albuquerque, with additional availability in Santa Fe
-              and Las Cruces. Her medication-aware approach considers
-              overlapping ADHD, autism, AuDHD, mood, and other diagnostic
-              concerns, informed by her ongoing M.S. in Clinical
-              Psychopharmacology at NMSU.
+              Dr. Heather Cornett specializes in high-masking adults and older teens — the ones who've been missed, dismissed, or told they seem "too high-functioning." With {credentials.twilightEvaluations} evaluations and {credentials.assessmentExperience} of experience, she delivers thorough ADHD, autism, AuDHD, and diagnostic clarification evaluations with a medication-aware clinical lens. Licensed in New Mexico and Kentucky · PSYPACT eligible nationwide.
             </p>
           </FadeIn>
           <FadeIn delay={500} animate>
@@ -114,7 +163,7 @@ const whyMorningtide = [
                 class="inline-flex min-h-11 items-center rounded-full border border-line bg-surface px-6 py-3 text-sm font-semibold text-ink transition-all duration-300 hover:-translate-y-0.5 hover:shadow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                 href="/fees-and-process"
               >
-                Review evaluation fees
+                Review fees &amp; process
               </a>
             </div>
           </FadeIn>
@@ -122,29 +171,31 @@ const whyMorningtide = [
 
         <FadeIn delay={350} class="hero-portrait" animate>
           <figure>
-            <img
-              src={clinicianPortrait.src}
-              alt="Dr. Heather Cornett, licensed psychologist and founder of Morningtide"
-              width={clinicianPortrait.width}
-              height={clinicianPortrait.height}
-              loading="eager"
-              fetchpriority="high"
-              class="hero-portrait__image"
-            />
+            <a
+              href="/about"
+              class="hero-portrait__link"
+              aria-label="Learn more about Dr. Heather Cornett"
+            >
+              <img
+                src={clinicianPortrait.src}
+                alt="Dr. Heather Cornett, licensed psychologist and founder of Morningtide"
+                width={clinicianPortrait.width}
+                height={clinicianPortrait.height}
+                loading="eager"
+                fetchpriority="high"
+                class="hero-portrait__image"
+              />
+            </a>
             <figcaption class="hero-portrait__caption">
               <div>
-                <a
-                  href="/about"
-                  class="mt-3 inline-flex min-h-11 items-center font-semibold text-accent-text underline underline-offset-4 transition-colors duration-200 hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-                >
-                 Dr. Heather Cornett, Ph.D.
-                </a>
-
+                <span class="block font-semibold text-ink">
+                  Dr. Heather Cornett, Ph.D.
+                </span>
                 <span class="text-sm text-muted">
-                ,  Licensed Psychologist · Albuquerque, New Mexico
+                  Licensed Psychologist · NM &amp; KY · PSYPACT
                 </span>
                 <span class="mt-1 block text-xs leading-5 text-muted">
-                  M.S in Clinical Psychopharmacology M.S., NMSU ·
+                  M.S in Clinical Psychopharmacology, NMSU ·
                   Expected 2027
                 </span>
               </div>
@@ -169,13 +220,10 @@ const whyMorningtide = [
         <FadeIn>
           <p class="eyebrow">What Morningtide offers</p>
           <h2 id="services-heading" class="section-title max-w-3xl text-ink">
-            For the people seeking answers, and the clinicians helping them find
-            it.
+            For the people seeking answers, and the clinicians helping them find it.
           </h2>
           <p class="mt-4 max-w-2xl text-base leading-8 text-muted">
-            Psychological evaluations are the heart of this practice. Clinician
-            consultation and continuing education exist alongside them — for the
-            mental health professionals who want a sharper clinical partner.
+            Psychological evaluations are the heart of this practice. Clinician consultation and continuing education exist alongside them — for the mental health professionals who want a sharper clinical partner.
           </p>
         </FadeIn>
         <div class="mt-10 grid gap-6 lg:grid-cols-3">
@@ -202,19 +250,22 @@ const whyMorningtide = [
     </section>
 
     <!-- ── WHY MORNINGTIDE ── -->
-    <section class="home-section" aria-labelledby="why-heading">
+    <section class="home-section bg-section-tint" aria-labelledby="why-heading">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-10">
         <FadeIn>
-          <p class="eyebrow">Why it's structured this way</p>
+          <p class="eyebrow">What makes this different</p>
           <h2 id="why-heading" class="section-title max-w-2xl text-ink">
-            A self-pay process with a clearly defined scope.
+            The evaluation experience most practices can't offer.
           </h2>
+          <p class="mt-4 max-w-2xl text-base leading-8 text-muted">
+            High-masking neurodivergence. Rapid turnaround. No insurance gatekeeping. These aren't incidental features — they're the reason Morningtide exists.
+          </p>
         </FadeIn>
-        <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {whyMorningtide.map((item) => {
             const Icon = item.icon;
             return (
-              <FadeIn class="premium-card rounded-4xl p-8">
+              <FadeIn class="premium-card rounded-4xl p-7">
                 <div class="brand-icon-wrap">
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </div>
@@ -226,6 +277,40 @@ const whyMorningtide = [
             );
           })}
         </div>
+      </div>
+    </section>
+
+    <!-- ── FAQ ── -->
+    <section class="home-section" aria-labelledby="faq-heading">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-10">
+        <FadeIn>
+          <p class="eyebrow">Common questions</p>
+          <h2 id="faq-heading" class="section-title max-w-2xl text-ink">
+            What to know before reaching out
+          </h2>
+        </FadeIn>
+        <div class="mt-10 divide-y divide-line-soft" role="list">
+          {faqs.map((faq, i) => (
+            <details class="group py-5" role="listitem">
+              <summary class="flex cursor-pointer list-none items-start justify-between gap-4 text-base font-semibold text-ink hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">
+                <span>{faq.q}</span>
+                <span
+                  class="mt-0.5 shrink-0 text-2xl font-light text-brand transition-transform duration-200 group-open:rotate-45"
+                  aria-hidden="true"
+                >+</span>
+              </summary>
+              <p class="mt-4 pr-8 text-sm leading-7 text-muted">{faq.a}</p>
+            </details>
+          ))}
+        </div>
+        <FadeIn class="mt-8">
+          <a
+            href="/#contact"
+            class="inline-flex min-h-11 items-center rounded-full border border-line bg-surface px-6 py-3 text-sm font-semibold text-ink transition-all duration-300 hover:-translate-y-0.5 hover:shadow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+          >
+            Still have questions? Reach out →
+          </a>
+        </FadeIn>
       </div>
     </section>
 
@@ -244,20 +329,28 @@ const whyMorningtide = [
                 Not sure where to start? That's fine.
               </h2>
               <p class="text-base leading-8 text-muted">
-                You don't need to have everything figured out before reaching
-                out. Share a bit about what you're looking for and Dr. Cornett
-                will follow up within one to two business days to see if it's a
-                good fit.
+                You don't need to have everything figured out before reaching out. Share a bit about what you're looking for and Dr. Cornett will follow up within one to two business days to see if it's a good fit.
               </p>
-              <p class="text-sm leading-7 text-muted">
-                Please keep this first message free of medical or clinical
-                details — there'll be a proper time and place for all of that
-                once we've confirmed a good fit.
-              </p>
-              <p class="text-sm font-medium leading-7 text-ink">
-                Evaluation availability is limited to select Monday and Tuesday
-                slots. All Morningtide evaluations are self-pay and outside
-                insurance panels.
+              <ul class="space-y-2 text-sm leading-7 text-muted" aria-label="Quick facts">
+                <li class="flex items-start gap-2">
+                  <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true"></span>
+                  <span>Report delivered in 7 business days</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true"></span>
+                  <span>No waitlist — most clients seen within the week</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true"></span>
+                  <span>Self-pay · no insurance billing · no prior authorizations</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true"></span>
+                  <span>Licensed in NM &amp; KY · PSYPACT for eligible states</span>
+                </li>
+              </ul>
+              <p class="text-sm text-muted">
+                Please keep this first message free of medical or clinical details — there'll be a proper time and place for all of that once we've confirmed a good fit.
               </p>
             </div>
             <div class="rounded-3xl border border-line-soft bg-surface p-5 shadow-medium sm:p-7">
@@ -296,12 +389,29 @@ const whyMorningtide = [
     box-shadow: var(--shadow-medium);
   }
 
+  .hero-portrait__link {
+    display: block;
+    overflow: hidden;
+    border-radius: 2rem 2rem 0 0;
+    background: var(--color-surface);
+  }
+
+  .hero-portrait__link:focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: -3px;
+  }
+
   .hero-portrait__image {
     display: block;
     width: 100%;
     aspect-ratio: 4 / 4.6;
     object-fit: cover;
     object-position: center 34%;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .hero-portrait__link:hover .hero-portrait__image {
+    transform: scale(1.015);
   }
 
   .hero-portrait__caption {
@@ -316,6 +426,10 @@ const whyMorningtide = [
 
   .home-section {
     padding-block: clamp(3.5rem, 8vw, 5.5rem);
+  }
+
+  details summary::-webkit-details-marker {
+    display: none;
   }
 
   @media (min-width: 1024px) {

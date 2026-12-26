@@ -7,15 +7,15 @@ import { credentials } from '../data';
 ---
 
 <Layout
-	title="Dr. Heather Cornett, Ph.D. | Albuquerque Psychologist | Morningtide"
-	description="Meet Dr. Heather Cornett, a licensed psychologist serving Albuquerque, Santa Fe, and Las Cruces virtually. She is completing an M.S. in Clinical Psychopharmacology at NMSU, expected in 2027."
+	title="Dr. Heather Cornett, Ph.D. | Licensed Psychologist NM & KY | Morningtide"
+	description="Dr. Heather Cornett — 8+ years, 1,000+ evaluations, licensed in NM and KY with PSYPACT credentials. Specialist in high-masking ADHD, autism, and AuDHD for adults and older teens. Reports in 7 business days."
 >
 	<main id="main-content" class="page-main">
 
 		<!-- ── HERO ── -->
 		<section class="hero-shell mx-auto max-w-6xl space-y-6 px-4 sm:px-6 lg:px-10">
 			<FadeIn animate>
-				<p class="eyebrow">Licensed Psychologist · Albuquerque</p>
+				<p class="eyebrow">Licensed Psychologist · NM &amp; KY · PSYPACT</p>
 			</FadeIn>
 			<AnimatedText
 				text="Dr. Heather Cornett, Ph.D."
@@ -28,12 +28,12 @@ import { credentials } from '../data';
 			/>
 			<FadeIn delay={180} animate>
 				<p class="max-w-3xl text-xl font-medium leading-8 text-ink">
-					Founder of Morningtide. Psychological assessment with medication awareness and thoughtful diagnostic clarification.
+					Founder of Morningtide. 8+ years · 1,000+ evaluations · 7-business-day report turnaround.
 				</p>
 			</FadeIn>
 			<FadeIn delay={300} animate>
 				<p class="max-w-3xl text-lg leading-8 text-muted">
-					Dr. Cornett provides virtual psychological evaluations primarily for adults in Albuquerque, with additional availability for clients in Santa Fe and Las Cruces. She is licensed in New Mexico and Kentucky and holds PSYPACT credentials. She is currently completing an M.S. in Clinical Psychopharmacology at New Mexico State University in Las Cruces, with expected graduation in 2027.
+					Dr. Cornett specializes in psychological evaluations for high-masking adults and older teens — the presentations that have been missed, minimized, or misunderstood elsewhere. She is licensed in New Mexico and Kentucky, holds PSYPACT credentials for interstate telepsychology, and is completing an M.S. in Clinical Psychopharmacology at NMSU (expected 2027).
 				</p>
 			</FadeIn>
 		</section>
@@ -43,10 +43,10 @@ import { credentials } from '../data';
 				eyebrow="Clinical snapshot"
 				title="Who you will work with and what guides the evaluation"
 				items={[
-					{ label: 'Care model', value: 'Small, solo-led practice with direct contact from inquiry through feedback.' },
+					{ label: 'Report turnaround', value: `${credentials.reportTurnaround} from last testing session to written report.` },
+					{ label: 'No waitlist', value: 'Most clients are seen within days of inquiring — not months.' },
 					{ label: 'Assessment depth', value: `${credentials.assessmentExperience} in evaluations, with ${credentials.twilightEvaluations} conducted or supervised through Twilight Psychology.` },
-					{ label: 'Clinical focus', value: 'High-masking neurodivergence, overlapping comorbidities, and neurodivergent pharmacotherapy.' },
-					{ label: 'Licensure', value: 'Licensed in New Mexico and Kentucky; PSYPACT credentials.' },
+					{ label: 'Licensure', value: 'Licensed in New Mexico and Kentucky; PSYPACT credentials for interstate telepsychology.' },
 				]}
 			/>
 		</section>
@@ -59,7 +59,7 @@ import { credentials } from '../data';
 					<p class="eyebrow">Clinical approach</p>
 					<h2 id="bio-heading" class="content-title text-ink">Training built for the complex end of the clinical spectrum</h2>
 					<p class="mt-5 text-base leading-8 text-muted">
-						Dr. Cornett has more than nine years of experience in psychological evaluation, with a particular strength in high-masking neurodivergent presentations. Her work is shaped by graduate, doctoral, and post-doctoral training, along with ongoing M.S. studies in clinical psychopharmacology. That program deepens her understanding of neurodivergent pharmacotherapy and how medications can affect cognition, mood, behavior, symptom presentation, and test performance.
+						Dr. Cornett has {credentials.assessmentExperience} of experience in psychological evaluation, with a particular strength in high-masking neurodivergent presentations. Her work is shaped by graduate, doctoral, and post-doctoral training, along with ongoing M.S. studies in clinical psychopharmacology. That program deepens her understanding of neurodivergent pharmacotherapy and how medications can affect cognition, mood, behavior, symptom presentation, and test performance.
 					</p>
 					<p class="mt-4 text-base leading-8 text-muted">
 						She maintains a Kentucky group practice,
@@ -70,8 +70,8 @@ import { credentials } from '../data';
 							class="font-semibold text-accent-text underline decoration-1 underline-offset-4 hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
 						>
 							{credentials.twilightPsychology.name}
-						</a>, where the team has conducted or supervised more than 2,500 evaluations
-						over nine years. Dr. Cornett has also supervised at least eight clinicians in
+						</a>, where the team has conducted or supervised more than 1,000 evaluations
+						over {credentials.assessmentExperience}. Dr. Cornett has also supervised at least eight clinicians in
 						assessment work.
 					</p>
 					<p class="mt-4 text-base leading-8 text-muted">
