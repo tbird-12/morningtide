@@ -132,7 +132,6 @@ src/
 
 ### No Secrets in Source
 - Never commit `.env.local`, API keys, tokens, or passwords
-- Use `.env.example` as a template (with placeholder values only)
 - Sensitive config goes in deployment environment variables
 
 ### User Input Sanitization
@@ -219,7 +218,6 @@ Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
 - Build artifacts in `dist/`
 
 ### Environment
-- `.env.example` must include all required variables
 - Sensitive values are injected at deploy time (via Cloudflare, GitHub Actions, etc.)
 - `SITE_URL` is set in production for absolute URLs in metadata
 

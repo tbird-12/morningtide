@@ -44,13 +44,11 @@ You can override per page by passing props to the layout:
 </Layout>
 ```
 
-## Analytics (GA-ready)
+## Analytics (Google Tag Manager)
 
-Global GA script loading is prepared and only activates when a measurement ID is present.
+Google Tag Manager container `GTM-M8B9KT4L` loads globally through the shared layout.
 
-1. Copy `.env.example` to `.env`.
-2. Set `PUBLIC_GA_MEASUREMENT_ID=G-XXXXXXXXXX` when ready.
-3. Optionally set `SITE_URL=https://your-domain.com` for absolute metadata URLs.
+Optionally set `SITE_URL=https://your-domain.com` for absolute metadata URLs.
 
 ## Contact delivery (Resend + Cloudflare)
 

@@ -22,6 +22,7 @@ const {
 	noindex = false,
 	type = 'website',
 } = Astro.props;
+const containerId = import.meta.env.PUBLIC_GTM_CONTAINER_ID || 'GTM-M8B9KT4L';
 ---
 
 <!doctype html>
@@ -59,10 +60,19 @@ const {
 			noindex={noindex}
 			type={type}
 		/>
-		<Analytics />
+		<Analytics containerId={containerId} />
 		<title>{title}</title>
 	</head>
 	<body>
+		<noscript>
+			<iframe
+				src={`https://www.googletagmanager.com/ns.html?id=${containerId}`}
+				height="0"
+				width="0"
+				style="display:none;visibility:hidden"
+				title="Google Tag Manager"
+			></iframe>
+		</noscript>
 		<a
 			href="#main-content"
 			class="skip-to-main sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[9999] focus:rounded-full focus:bg-(--color-accent) focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-(--color-button-ink) focus:shadow-lg focus:outline-none focus:ring-4 focus:ring-brand/40"

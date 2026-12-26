@@ -88,7 +88,7 @@ Whenever you write or change a URL, email, or domain, grep the result and confir
 
 ### Project Organization
 - **For this repo (Astro + React):** All source code in `src/`
-- No configuration or source files in project root (except essential: `package.json`, `tsconfig.json`, `.env.example`, etc.)
+- No configuration or source files in project root (except essential: `package.json`, `tsconfig.json`, etc.)
 
 ---
 
