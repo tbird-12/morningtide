@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import AtAGlance from '../components/AtAGlance.astro';
 import { rates } from '../data';
 ---
 
@@ -13,7 +14,19 @@ import { rates } from '../data';
 				Looking for psychological evaluation pricing? <a class="font-semibold underline underline-offset-4" href="/fees-and-process">Review evaluation fees and process</a>.
 			</div>
 			<p class="eyebrow">Consulting Rates</p>
-			<h1 class="max-w-4xl text-5xl leading-none text-ink sm:text-6xl">Clinician Consultation Session Pricing</h1>
+			<h1 class="page-title text-ink">Clinician Consultation Session Pricing</h1>
+		</section>
+
+		<section class="mx-auto mt-8 max-w-6xl px-4 sm:px-6 lg:px-10">
+			<AtAGlance
+				title="Choose the session length that matches the question"
+				items={[
+					{ label: '30 minutes', value: 'One focused clinical or assessment question.' },
+					{ label: '60 minutes', value: 'Standard case review, planning, or interpretation support.' },
+					{ label: '90 minutes', value: 'Complex, multi-part, or multi-measure consultation.' },
+					{ label: 'Payment', value: 'Due at the time of service; credit card accepted.' },
+				]}
+			/>
 		</section>
 
 		<section class="mx-auto mt-10 max-w-6xl grid gap-6 px-4 sm:px-6 lg:grid-cols-3 lg:px-10">
@@ -38,10 +51,15 @@ import { rates } from '../data';
 			<div class="rounded-4xl border border-line-soft bg-section-tint p-8">
 				<p class="eyebrow">CEU Pricing</p>
 				<p class="text-sm leading-7 text-muted">
-					CEU offerings are quoted by scope, audience size, and delivery format.
-					<br />
-					[PLACEHOLDER: CEU Pricing Policy]
+					Custom CEU training is quoted by course scope, audience size, delivery format, and
+					preparation time. A written proposal is provided before scheduling.
 				</p>
+				<a
+					class="mt-6 inline-flex min-h-11 items-center rounded-full bg-accent px-6 py-3 text-sm font-semibold text-button-ink shadow-brand transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+					href="/#contact"
+				>
+					Request a consultation or training proposal
+				</a>
 			</div>
 		</section>
 	</main>

@@ -1,6 +1,7 @@
 ---
 import { Mail, Phone, MapPin } from 'lucide-react';
 import { socialMedia, contactInfo, logoConfig } from '../data/socialMedia';
+import { credentials } from '../data';
 import logoLight from '../assets/logo-dark.jpg';
 
 const evaluationLinks = [
@@ -53,7 +54,12 @@ const socialIcons: Record<string, string> = {
 				</a>
 
 				<p class="mt-5 max-w-sm text-sm leading-6 text-muted">
-					Self-pay virtual psychological evaluations for Albuquerque, Santa Fe, and Las Cruces.
+					Self-pay virtual psychological evaluations for Albuquerque, Santa Fe, and Las
+					Cruces, led by a clinician with {credentials.assessmentExperience} of assessment
+					experience.
+				</p>
+				<p class="mt-3 max-w-sm text-xs font-semibold leading-5 text-brand">
+					{credentials.availability} · Outside insurance panels
 				</p>
 
 				<div class="mt-5 flex items-center gap-2">
@@ -145,7 +151,7 @@ const socialIcons: Record<string, string> = {
 
 		<div class="flex flex-col gap-3 pt-5 text-xs leading-5 text-muted sm:flex-row sm:items-center sm:justify-between">
 			<p>&copy; {year} Morningtide Consulting and Collective.</p>
-			<p>Self-pay practice · No insurance billing</p>
+			<p>Self-pay practice · {credentials.availability}</p>
 		</div>
 	</div>
 </footer>

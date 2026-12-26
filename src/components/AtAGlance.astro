@@ -1,0 +1,31 @@
+---
+interface SummaryItem {
+	label: string;
+	value: string;
+}
+
+interface Props {
+	eyebrow?: string;
+	title?: string;
+	items: SummaryItem[];
+}
+
+const {
+	eyebrow = 'At a glance',
+	title = 'The essentials before you continue',
+	items,
+} = Astro.props;
+---
+
+<aside class="rounded-4xl border border-line-soft bg-section-tint p-6 sm:p-8" aria-label={title}>
+	<p class="eyebrow">{eyebrow}</p>
+	<h2 class="content-title">{title}</h2>
+	<dl class="mt-6 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
+		{items.map((item) => (
+			<div class="border-t border-line pt-4">
+				<dt class="text-xs font-semibold uppercase tracking-[0.16em] text-brand">{item.label}</dt>
+				<dd class="mt-2 text-sm leading-6 text-ink">{item.value}</dd>
+			</div>
+		))}
+	</dl>
+</aside>

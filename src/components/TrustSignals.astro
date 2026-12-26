@@ -1,0 +1,38 @@
+---
+import { credentials } from '../data';
+---
+
+<div class="rounded-4xl border border-line-soft bg-surface p-6 shadow-soft sm:p-8">
+	<p class="eyebrow">Clinical depth you can trace</p>
+	<h2 class="content-title max-w-3xl text-ink">Experience with presentations that rarely fit one label</h2>
+	<div class="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+		<div>
+			<p class="font-display text-3xl font-semibold text-ink">{credentials.assessmentExperience}</p>
+			<p class="mt-2 text-sm leading-6 text-muted">working in psychological evaluations</p>
+		</div>
+		<div>
+			<p class="font-display text-3xl font-semibold text-ink">{credentials.twilightEvaluations}</p>
+			<p class="mt-2 text-sm leading-6 text-muted">
+				evaluations conducted or supervised through
+				<a
+					href={credentials.twilightPsychology.url}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="font-semibold text-accent-text underline decoration-1 underline-offset-4 hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+				>
+					{credentials.twilightPsychology.name}
+				</a>
+			</p>
+		</div>
+		<div>
+			<p class="font-display text-3xl font-semibold text-ink">{credentials.cliniciansSupervised}</p>
+			<p class="mt-2 text-sm leading-6 text-muted">clinicians supervised in assessment practice</p>
+		</div>
+		<div>
+			<p class="font-display text-xl font-semibold leading-tight text-ink">Complex differential diagnosis</p>
+			<p class="mt-2 text-sm leading-6 text-muted">
+				A particular focus on high-masking neurodivergence and overlapping comorbidities
+			</p>
+		</div>
+	</div>
+</div>

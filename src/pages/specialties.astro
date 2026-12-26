@@ -1,8 +1,10 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import FadeIn from '../components/FadeIn.tsx';
-import AnimatedText from '../components/AnimatedText.tsx';
-import AnimatedCard from '../components/AnimatedCard.tsx';
+import FadeIn from '../components/FadeIn.astro';
+import AnimatedText from '../components/AnimatedText.astro';
+import AnimatedCard from '../components/AnimatedCard.astro';
+import AtAGlance from '../components/AtAGlance.astro';
+import { credentials } from '../data';
 
 const specialtyGroups = [
 	{
@@ -54,7 +56,7 @@ const specialtyGroups = [
 
 		<!-- ── HERO ── -->
 		<section class="hero-shell mx-auto max-w-6xl space-y-6 px-4 sm:px-6 lg:px-10">
-			<FadeIn>
+			<FadeIn animate>
 				<p class="eyebrow">What we evaluate</p>
 			</FadeIn>
 			<AnimatedText
@@ -64,30 +66,45 @@ const specialtyGroups = [
 				stagger={30}
 				delay={100}
 				duration={600}
-				class="max-w-4xl text-5xl leading-none text-ink sm:text-6xl"
+				class="page-title text-ink"
 			/>
-			<FadeIn delay={280}>
+			<FadeIn delay={180} animate>
 				<p class="max-w-3xl text-xl font-medium leading-8 text-ink">
 					Clinical context that considers how medications, symptoms, adaptation, and co-occurring concerns interact.
 				</p>
 			</FadeIn>
-			<FadeIn delay={450}>
+			<FadeIn delay={300} animate>
 				<p class="max-w-3xl text-lg leading-8 text-muted">
-					Dr. Cornett's training spans graduate school, doctoral work, and post-doctoral practice. She is also completing an M.S. in Clinical Psychopharmacology at New Mexico State University in Las Cruces, expected in 2027. Evaluations therefore consider test findings alongside medication effects, co-occurring conditions, masking, and the life history surrounding the referral question.
+					Dr. Cornett brings {credentials.assessmentExperience} in psychological evaluation and
+					a particular strength in high-masking neurodivergent presentations. Ongoing M.S.
+					training in Clinical Psychopharmacology at NMSU adds a medication-aware lens to
+					differential diagnosis across neurodevelopmental, mood, trauma, and other overlapping concerns.
 				</p>
 			</FadeIn>
+		</section>
+
+		<section class="mx-auto mt-8 max-w-6xl px-4 sm:px-6 lg:px-10">
+			<AtAGlance
+				title="How to use this page"
+				items={[
+					{ label: 'Assessment depth', value: `${credentials.twilightEvaluations} evaluations conducted or supervised through Twilight Psychology.` },
+					{ label: 'Children', value: 'Child referrals are reviewed individually for virtual testing fit.' },
+					{ label: 'Not sure what fits', value: 'Describe your main question without including clinical details.' },
+					{ label: 'Important boundary', value: 'Evaluation does not replace emergency care, treatment, therapy, or medication management.' },
+				]}
+			/>
 		</section>
 
 		<!-- ── SPECIALTY AREAS ── -->
 		<section class="mx-auto mt-14 max-w-6xl px-4 sm:px-6 lg:px-10" aria-labelledby="specialties-heading">
 			<FadeIn>
 				<p class="eyebrow">Areas of clinical depth</p>
-				<h2 id="specialties-heading" class="text-4xl leading-none text-ink sm:text-5xl">What this practice is built to see</h2>
+				<h2 id="specialties-heading" class="section-title text-ink">What this practice is built to see</h2>
 			</FadeIn>
 			<div class="mt-8 grid gap-6 lg:grid-cols-3">
-				{specialtyGroups.map((group, index) => (
-					<AnimatedCard index={index} className="rounded-4xl p-8">
-						<h3 class="text-2xl leading-tight text-ink">{group.title}</h3>
+				{specialtyGroups.map((group) => (
+					<AnimatedCard className="rounded-4xl p-8">
+						<h3 class="card-title text-ink">{group.title}</h3>
 						<p class="mt-4 text-sm leading-7 text-muted">{group.intro}</p>
 						<ul class="mt-6 space-y-3 text-sm leading-7 text-muted" role="list">
 							{group.concerns.map((concern) => (

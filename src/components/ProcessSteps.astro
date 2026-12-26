@@ -1,0 +1,37 @@
+---
+interface ProcessStep {
+	title: string;
+	body: string;
+}
+
+interface Props {
+	eyebrow?: string;
+	title: string;
+	steps: ProcessStep[];
+}
+
+const {
+	eyebrow = 'What happens next',
+	title,
+	steps,
+} = Astro.props;
+---
+
+<div class="premium-card rounded-4xl p-8 lg:p-10">
+	<p class="eyebrow">{eyebrow}</p>
+	<h2 class="content-title">{title}</h2>
+	<ol class="mt-7 grid gap-6 md:grid-cols-2 lg:grid-cols-4" role="list">
+		{steps.map((step, index) => (
+			<li class="relative border-t border-line pt-5">
+				<span
+					class="mb-4 flex h-8 w-8 items-center justify-center rounded-full bg-brand/10 text-xs font-bold text-brand"
+					aria-hidden="true"
+				>
+					{index + 1}
+				</span>
+				<p class="text-sm font-semibold text-ink">{step.title}</p>
+				<p class="mt-2 text-sm leading-7 text-muted">{step.body}</p>
+			</li>
+		))}
+	</ol>
+</div>

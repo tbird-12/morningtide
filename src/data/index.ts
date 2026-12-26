@@ -4,6 +4,7 @@
  */
 
 export { rates, type Rates } from './rates';
+export { credentials } from './credentials';
 export {
 	socialMedia,
 	contactInfo,

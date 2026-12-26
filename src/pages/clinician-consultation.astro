@@ -1,8 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import FadeIn from '../components/FadeIn.tsx';
-import AnimatedText from '../components/AnimatedText.tsx';
-import { rates } from '../data';
+import FadeIn from '../components/FadeIn.astro';
+import AnimatedText from '../components/AnimatedText.astro';
+import AtAGlance from '../components/AtAGlance.astro';
+import { rates, credentials } from '../data';
 ---
 
 <Layout
@@ -13,7 +14,7 @@ import { rates } from '../data';
 
 		<!-- ── HERO ── -->
 		<section class="hero-shell mx-auto max-w-6xl space-y-6 px-4 sm:px-6 lg:px-10">
-			<FadeIn>
+			<FadeIn animate>
 				<p class="eyebrow">The Collective</p>
 			</FadeIn>
 			<AnimatedText
@@ -23,18 +24,34 @@ import { rates } from '../data';
 				stagger={30}
 				delay={100}
 				duration={600}
-				class="max-w-4xl text-5xl leading-none text-ink sm:text-6xl"
+				class="page-title text-ink"
 			/>
-			<FadeIn delay={280}>
+			<FadeIn delay={180} animate>
 				<p class="max-w-3xl text-xl font-medium leading-8 text-ink">
 					Expert support for the cases that resist easy formulation.
 				</p>
 			</FadeIn>
-			<FadeIn delay={450}>
+			<FadeIn delay={300} animate>
 				<p class="max-w-3xl text-lg leading-8 text-muted">
-					You're a clinician. You have a case sitting on your desk that doesn't quite fit — the history is layered, the presentation is subtle, the standard frameworks aren't giving you enough traction. The Collective is a space to think through that together, with someone whose training was specifically built for the complex end of the clinical spectrum.
+					You're a clinician. You have a case sitting on your desk that doesn't quite fit —
+					the history is layered, the presentation is subtle, the standard frameworks aren't
+					giving you enough traction. Dr. Cornett brings {credentials.assessmentExperience} of
+					assessment experience and a clinical focus on high-masking neurodivergence and
+					overlapping comorbidities.
 				</p>
 			</FadeIn>
+		</section>
+
+		<section class="mx-auto mt-8 max-w-6xl px-4 sm:px-6 lg:px-10">
+			<AtAGlance
+				title="Is consultation the right next step?"
+				items={[
+					{ label: 'Clinical depth', value: `${credentials.twilightEvaluations} evaluations conducted or supervised; ${credentials.cliniciansSupervised} clinicians supervised.` },
+					{ label: 'Use it for', value: 'A focused question, case formulation, test interpretation, or workflow design.' },
+					{ label: 'Session range', value: `$${rates.clinicianSessions.thirtyMin.price} for 30 minutes to $${rates.clinicianSessions.ninetyMin.price} for 90 minutes.` },
+					{ label: 'Boundary', value: 'Peer consultation, not supervision, treatment, or transfer of clinical responsibility.' },
+				]}
+			/>
 		</section>
 
 		<!-- ── WHAT THIS IS ── -->
@@ -42,13 +59,32 @@ import { rates } from '../data';
 			<div class="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
 				<FadeIn class="premium-card rounded-4xl p-8">
 					<p class="eyebrow">What The Collective offers</p>
-					<h2 id="collective-heading" class="mt-4 text-3xl leading-tight text-ink">Clinical consultation, not supervision — and not a group practice.</h2>
+					<h2 id="collective-heading" class="content-title text-ink">Clinical consultation, not supervision — and not a group practice.</h2>
 					<p class="mt-5 text-base leading-8 text-muted">
 						This is peer consultation. Dr. Cornett brings a second set of eyes to your clinical reasoning — not to take over the case, but to sharpen the thinking. You remain responsible for your work. What you get is a genuinely expert perspective from someone who has worked deeply across the same populations you're likely struggling with.
 					</p>
 					<p class="mt-4 text-base leading-8 text-muted">
 						That includes high-masking presentations of ADHD and autism, developmental disability profiles that overlap with mood and attention, and cases where severe and persistent mental illness is complicating the picture. These are the situations where off-the-shelf clinical frameworks run out of road.
 					</p>
+					<p class="mt-4 text-sm leading-7 text-muted">
+						That perspective comes from sustained assessment practice and clinical supervision,
+						including Dr. Cornett's Kentucky group practice, Twilight Psychology, and her ongoing
+						NMSU graduate study in neurodivergent pharmacotherapy and clinical psychopharmacology.
+					</p>
+					<div class="mt-7 grid gap-4 md:grid-cols-3">
+						<div class="rounded-2xl border border-line-soft bg-surface p-4">
+							<p class="text-xs font-semibold uppercase tracking-[0.16em] text-brand">Bring</p>
+							<p class="mt-2 text-sm leading-6 text-muted">A de-identified question, relevant context, and the decision you need to make.</p>
+						</div>
+						<div class="rounded-2xl border border-line-soft bg-surface p-4">
+							<p class="text-xs font-semibold uppercase tracking-[0.16em] text-brand">Receive</p>
+							<p class="mt-2 text-sm leading-6 text-muted">A second clinical perspective, options to consider, and next-step reasoning.</p>
+						</div>
+						<div class="rounded-2xl border border-line-soft bg-surface p-4">
+							<p class="text-xs font-semibold uppercase tracking-[0.16em] text-brand">Retain</p>
+							<p class="mt-2 text-sm leading-6 text-muted">Responsibility for the case, documentation, decisions, and client care.</p>
+						</div>
+					</div>
 					<ul class="mt-7 space-y-3 text-sm leading-7 text-muted">
 						<li class="flex gap-3"><span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand"></span><span>Differential diagnosis for high-masking or diagnostically complex presentations</span></li>
 						<li class="flex gap-3"><span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand"></span><span>Assessment selection, administration questions, and interpretation support</span></li>
@@ -58,7 +94,7 @@ import { rates } from '../data';
 				</FadeIn>
 
 				<div class="space-y-5">
-					<FadeIn delay={120} class="premium-card rounded-4xl p-8">
+					<FadeIn class="premium-card rounded-4xl p-8">
 						<p class="eyebrow">Session rates</p>
 						<div class="mt-3 space-y-3 text-sm leading-7 text-muted">
 							<div class="flex items-baseline justify-between gap-4">
@@ -81,7 +117,7 @@ import { rates } from '../data';
 							View consultation rates →
 						</a>
 					</FadeIn>
-					<FadeIn delay={240} class="rounded-3xl border border-line-soft bg-section-tint p-6">
+					<FadeIn class="rounded-3xl border border-line-soft bg-section-tint p-6">
 						<p class="text-xs font-semibold uppercase tracking-[0.2em] text-brand">A note on scope</p>
 						<p class="mt-3 text-sm leading-7 text-muted">Consultation is not supervision and does not create a treating relationship. Dr. Cornett supports your clinical reasoning — clinical responsibility remains with you.</p>
 					</FadeIn>
@@ -94,8 +130,8 @@ import { rates } from '../data';
 			<FadeIn>
 				<div class="rounded-4xl border border-line-soft bg-section-tint p-8">
 					<p class="eyebrow">Who reaches out</p>
-					<h2 id="who-heading" class="mt-4 text-3xl leading-tight text-ink">Clinicians at all career stages</h2>
-					<div class="mt-5 grid gap-6 sm:grid-cols-3">
+					<h2 id="who-heading" class="content-title text-ink">Clinicians at all career stages</h2>
+					<div class="mt-5 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
 						<div>
 							<p class="text-sm font-semibold text-ink">Practitioners developing assessment skills</p>
 							<p class="mt-2 text-sm leading-7 text-muted">Building confidence with complex batteries, interpretation, and report writing for neurodivergent populations.</p>

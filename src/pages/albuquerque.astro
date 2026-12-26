@@ -1,9 +1,11 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import FadeIn from '../components/FadeIn.tsx';
-import AnimatedText from '../components/AnimatedText.tsx';
-import AnimatedCard from '../components/AnimatedCard.tsx';
-import { rates } from '../data';
+import FadeIn from '../components/FadeIn.astro';
+import AnimatedText from '../components/AnimatedText.astro';
+import AnimatedCard from '../components/AnimatedCard.astro';
+import AtAGlance from '../components/AtAGlance.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import { rates, credentials } from '../data';
 
 const evaluationTypes = [
 	{
@@ -32,7 +34,7 @@ const evaluationTypes = [
 >
 	<main id="main-content" class="page-main">
 		<section class="hero-shell mx-auto max-w-6xl space-y-6 px-4 sm:px-6 lg:px-10">
-			<FadeIn>
+			<FadeIn animate>
 				<p class="eyebrow">Albuquerque · Santa Fe · Las Cruces</p>
 			</FadeIn>
 			<AnimatedText
@@ -42,19 +44,22 @@ const evaluationTypes = [
 				stagger={30}
 				delay={100}
 				duration={600}
-				class="max-w-4xl text-5xl leading-none text-ink sm:text-6xl"
+				class="page-title text-ink"
 			/>
-			<FadeIn delay={280}>
+			<FadeIn delay={180} animate>
 				<p class="max-w-3xl text-xl font-medium leading-8 text-ink">
 					Albuquerque-first virtual care, with additional options for Santa Fe and Las Cruces.
 				</p>
 			</FadeIn>
-			<FadeIn delay={450}>
+			<FadeIn delay={300} animate>
 				<p class="max-w-3xl text-lg leading-8 text-muted">
-					Dr. Cornett works virtually with adults in Albuquerque and surrounding New Mexico communities, including Santa Fe and Las Cruces. Her established assessment experience is complemented by ongoing Clinical Psychopharmacology graduate training at New Mexico State University in Las Cruces.
+					Dr. Cornett works virtually with adults in Albuquerque and surrounding New Mexico
+					communities, including Santa Fe and Las Cruces. She brings {credentials.assessmentExperience}
+					of psychological evaluation experience, with a focus on high-masking neurodivergence
+					and differential diagnosis across overlapping conditions.
 				</p>
 			</FadeIn>
-			<FadeIn delay={650}>
+			<FadeIn delay={420} animate>
 				<a
 					class="inline-flex min-h-11 items-center rounded-full bg-accent px-6 py-3 text-sm font-semibold text-button-ink shadow-brand transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
 					href="/#contact"
@@ -64,56 +69,53 @@ const evaluationTypes = [
 			</FadeIn>
 		</section>
 
+		<section class="mx-auto mt-8 max-w-6xl px-4 sm:px-6 lg:px-10">
+			<AtAGlance
+				title="Evaluation fit and next steps"
+				items={[
+					{ label: 'Best fit', value: 'Late teens and adults; younger-child fit is reviewed individually.' },
+					{ label: 'Availability', value: 'Limited self-pay slots on Mondays and Tuesdays, outside insurance panels.' },
+					{ label: 'Standard fee', value: `$${rates.evaluation.standard.price.toLocaleString()} flat for a standard scope.` },
+					{ label: 'Experience', value: `${credentials.twilightEvaluations} evaluations conducted or supervised through Twilight Psychology.` },
+				]}
+			/>
+		</section>
+
 		<section class="mx-auto mt-16 max-w-6xl px-4 sm:px-6 lg:px-10" aria-labelledby="eval-types-heading">
 			<FadeIn>
 				<p class="eyebrow">Common reasons people reach out</p>
-				<h2 id="eval-types-heading" class="text-4xl leading-none text-ink sm:text-5xl">What can I be evaluated for?</h2>
+				<h2 id="eval-types-heading" class="section-title text-ink">What can I be evaluated for?</h2>
 			</FadeIn>
 			<div class="mt-8 grid gap-6 sm:grid-cols-2">
-				{evaluationTypes.map((item, index) => (
-					<AnimatedCard index={index} stagger={80} className="rounded-4xl p-8">
-						<h3 class="text-2xl leading-tight text-ink">{item.title}</h3>
+				{evaluationTypes.map((item) => (
+					<AnimatedCard className="rounded-4xl p-8">
+						<h3 class="card-title text-ink">{item.title}</h3>
 						<p class="mt-4 text-sm leading-7 text-muted">{item.body}</p>
 					</AnimatedCard>
 				))}
 			</div>
 		</section>
 
-		<section class="mx-auto mt-16 max-w-6xl px-4 sm:px-6 lg:px-10" aria-labelledby="process-heading">
-			<FadeIn class="premium-card rounded-4xl p-8 lg:p-10">
-				<p class="eyebrow">A clear process</p>
-				<h2 id="process-heading" class="mt-4 text-3xl leading-tight text-ink">From inquiry to feedback</h2>
-				<ol class="mt-7 space-y-6">
-					<li class="flex gap-5">
-						<span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand/10 text-xs font-bold text-brand" aria-hidden="true">1</span>
-						<div>
-							<p class="text-sm font-semibold text-ink">Confirm location and fit</p>
-							<p class="mt-1 text-sm leading-7 text-muted">Share where you will be physically located, the age of the person being evaluated, and your main question. Please do not include clinical details.</p>
-						</div>
-					</li>
-					<li class="flex gap-5">
-						<span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand/10 text-xs font-bold text-brand" aria-hidden="true">2</span>
-						<div>
-							<p class="text-sm font-semibold text-ink">Define the evaluation scope</p>
-							<p class="mt-1 text-sm leading-7 text-muted">Review the referral question, virtual format, timing, and fee structure before testing begins.</p>
-						</div>
-					</li>
-					<li class="flex gap-5">
-						<span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand/10 text-xs font-bold text-brand" aria-hidden="true">3</span>
-						<div>
-							<p class="text-sm font-semibold text-ink">Complete testing and review findings</p>
-							<p class="mt-1 text-sm leading-7 text-muted">The battery is selected for the referral question, followed by a written report and a feedback session.</p>
-						</div>
-					</li>
-				</ol>
-			</FadeIn>
+		<section class="mx-auto mt-16 max-w-6xl px-4 sm:px-6 lg:px-10" aria-label="Evaluation process">
+			<ProcessSteps
+				eyebrow="A clear process"
+				title="From inquiry to feedback"
+				steps={[
+					{ title: 'Confirm location and fit', body: 'Share where you will be physically located, the age of the person being evaluated, and your main question. Please do not include clinical details.' },
+					{ title: 'Define the scope', body: 'Review the referral question, virtual format, timing, and fee structure before testing begins.' },
+					{ title: 'Complete the evaluation', body: 'The testing battery is selected for the referral question and the history available.' },
+					{ title: 'Review the findings', body: 'Receive a written report and a dedicated feedback conversation about the results and recommendations.' },
+				]}
+			/>
 		</section>
 
 		<section class="mx-auto mt-10 max-w-6xl px-4 pb-16 sm:px-6 lg:px-10">
 			<FadeIn class="rounded-4xl border border-line-soft bg-section-tint p-8">
 				<p class="eyebrow">Virtual testing fit</p>
 				<p class="text-base leading-8 text-muted">
-					Virtual testing is generally best suited to late teens and adults. Referrals involving younger children are reviewed individually.
+					Virtual testing is generally best suited to late teens and adults. Referrals involving
+					younger children are reviewed individually. Evaluation slots are intentionally limited
+					to Mondays and Tuesdays so each case receives focused, clinician-led attention.
 				</p>
 				<p class="mt-4 text-sm leading-7 text-muted">
 					Standard evaluations are <strong class="text-ink">${rates.evaluation.standard.price.toLocaleString()} flat</strong>. More complex scope is billed at <strong class="text-ink">${rates.evaluation.complexHourlyRate.price}/hour</strong>. The expected scope is discussed before the evaluation begins.

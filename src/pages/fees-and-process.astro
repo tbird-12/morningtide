@@ -1,7 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import FadeIn from '../components/FadeIn.tsx';
-import AnimatedText from '../components/AnimatedText.tsx';
+import FadeIn from '../components/FadeIn.astro';
+import AnimatedText from '../components/AnimatedText.astro';
+import AtAGlance from '../components/AtAGlance.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
 import { rates } from '../data';
 ---
 
@@ -13,7 +15,7 @@ import { rates } from '../data';
 
 		<!-- ── HERO ── -->
 		<section class="hero-shell mx-auto max-w-6xl space-y-6 px-4 sm:px-6 lg:px-10">
-			<FadeIn>
+			<FadeIn animate>
 				<p class="eyebrow">Fees and process</p>
 			</FadeIn>
 			<AnimatedText
@@ -23,25 +25,50 @@ import { rates } from '../data';
 				stagger={30}
 				delay={100}
 				duration={600}
-				class="max-w-4xl text-5xl leading-none text-ink sm:text-6xl"
+				class="page-title text-ink"
 			/>
-			<FadeIn delay={280}>
+			<FadeIn delay={180} animate>
 				<p class="max-w-3xl text-xl font-medium leading-8 text-ink">
 					Transparent pricing and a self-pay administrative process.
 				</p>
 			</FadeIn>
-			<FadeIn delay={450}>
+			<FadeIn delay={300} animate>
 				<p class="max-w-3xl text-lg leading-8 text-muted">
 					Morningtide is a self-pay practice. There is no insurance billing, no prior authorizations, and no scope shaped by what a payer will reimburse. The fee conversation is straightforward: here's what most evaluations cost, here's what it includes, and here's what happens if your situation calls for something more extensive.
 				</p>
 			</FadeIn>
 		</section>
 
+		<section class="mx-auto mt-8 max-w-6xl px-4 sm:px-6 lg:px-10">
+			<AtAGlance
+				title="Cost and scope before you continue"
+				items={[
+					{ label: 'Standard scope', value: `$${rates.evaluation.standard.price.toLocaleString()} flat fee.` },
+					{ label: 'Complex scope', value: `$${rates.evaluation.complexHourlyRate.price} per hour, discussed in advance.` },
+					{ label: 'Included', value: 'Intake, tailored testing, records review, report, and feedback session.' },
+					{ label: 'Access', value: 'Limited Monday and Tuesday self-pay slots; outside insurance panels.' },
+				]}
+			/>
+		</section>
+
+		<section class="mx-auto mt-10 max-w-6xl px-4 sm:px-6 lg:px-10" aria-label="Evaluation journey">
+			<ProcessSteps
+				eyebrow="The full journey"
+				title="Know what happens before, during, and after testing"
+				steps={[
+					{ title: 'Send a brief inquiry', body: 'Share logistics, location, age range, and the question you want the evaluation to answer.' },
+					{ title: 'Confirm scope and fee', body: 'Agree on fit, timing, testing format, records needed, and the applicable fee structure.' },
+					{ title: 'Complete the evaluation', body: 'Participate in intake, tailored testing, and any relevant records review.' },
+					{ title: 'Receive and discuss results', body: 'Receive a written report and review findings and recommendations together.' },
+				]}
+			/>
+		</section>
+
 		<!-- ── FEES ── -->
 		<section class="mx-auto mt-14 max-w-6xl px-4 sm:px-6 lg:px-10" aria-labelledby="fees-heading">
 			<FadeIn>
 				<p class="eyebrow">What it costs</p>
-				<h2 id="fees-heading" class="text-4xl leading-none text-ink sm:text-5xl">Two fee structures, clearly explained</h2>
+				<h2 id="fees-heading" class="section-title text-ink">Two fee structures, clearly explained</h2>
 			</FadeIn>
 			<div class="mt-8 grid gap-6 lg:grid-cols-2">
 				<FadeIn class="premium-card rounded-4xl p-8">
@@ -56,7 +83,7 @@ import { rates } from '../data';
 					</p>
 				</FadeIn>
 
-				<FadeIn delay={100} class="premium-card rounded-4xl p-8">
+				<FadeIn class="premium-card rounded-4xl p-8">
 					<p class="text-xs font-semibold uppercase tracking-[0.28em] text-brand">Complex cases</p>
 					<p class="mt-4 text-5xl font-black text-ink">${rates.evaluation.complexHourlyRate.price}<span class="text-2xl text-muted">/hour</span></p>
 					<p class="mt-2 text-sm font-semibold text-muted">billed hourly</p>
@@ -69,10 +96,12 @@ import { rates } from '../data';
 				</FadeIn>
 			</div>
 
-			<FadeIn delay={150}>
+			<FadeIn>
 				<div class="mt-5 rounded-3xl border border-line-soft bg-section-tint p-6">
 					<p class="text-sm leading-7 text-muted">
-						[PLACEHOLDER: Payment policy — accepted methods, timing of payment, any deposit or scheduling requirements.]
+						<strong class="font-semibold text-ink">Payment timing:</strong> Accepted payment
+						methods, any deposit, and the balance due date are confirmed in writing before
+						an evaluation is scheduled.
 					</p>
 				</div>
 			</FadeIn>
@@ -83,7 +112,7 @@ import { rates } from '../data';
 			<FadeIn>
 				<div class="premium-card rounded-4xl p-8 lg:p-10">
 					<p class="eyebrow">What's included</p>
-					<h2 id="included-heading" class="mt-4 text-3xl leading-tight text-ink">Every evaluation covers the full picture</h2>
+					<h2 id="included-heading" class="content-title text-ink">Every evaluation covers the full picture</h2>
 					<div class="mt-7 grid gap-5 sm:grid-cols-2">
 						<div>
 							<p class="text-sm font-semibold text-ink">An initial intake conversation</p>
@@ -115,12 +144,15 @@ import { rates } from '../data';
 			<FadeIn>
 				<div class="rounded-4xl border border-line-soft bg-section-tint p-8">
 					<p class="eyebrow">How self-pay differs</p>
-					<h2 id="why-self-pay-heading" class="mt-4 text-3xl leading-tight text-ink">A direct payment model changes the administrative process, not the clinical standard.</h2>
+					<h2 id="why-self-pay-heading" class="content-title text-ink">A direct payment model changes the administrative process, not the clinical standard.</h2>
 					<p class="mt-5 text-base leading-8 text-muted">
 						Insurance-covered evaluations may involve benefit checks, prior authorization, documentation rules, reimbursement timelines, and limits tied to a plan's intended use. Coverage and approval depend on the individual plan and are never guaranteed.
 					</p>
 					<p class="mt-4 text-base leading-8 text-muted">
-						Morningtide does not bill insurance, so fees, scope, and scheduling are agreed directly. The clinical standards, measures, and conclusions are still determined by accepted assessment practice and the referral question — not by the payment model.
+						Morningtide does not participate in insurance panels or bill insurance, so fees,
+						scope, and scheduling are agreed directly. A limited number of evaluation slots are
+						offered on Mondays and Tuesdays. Clinical standards, measures, and conclusions remain
+						determined by accepted assessment practice and the referral question — not by the payment model.
 					</p>
 					<p class="mt-4 text-sm leading-7 text-muted">
 						A superbill can be provided on request if you'd like to submit for potential out-of-network reimbursement through your insurance carrier. Reimbursement isn't guaranteed and depends entirely on your plan.

@@ -1,0 +1,21 @@
+---
+interface Props {
+	href?: string;
+	className?: string;
+}
+
+const { href, className = '' } = Astro.props;
+const classes = `premium-card rounded-[1.75rem] p-6 ${className}`.trim();
+---
+
+{
+	href ? (
+		<a href={href} class={classes}>
+			<slot />
+		</a>
+	) : (
+		<div class={classes}>
+			<slot />
+		</div>
+	)
+}

@@ -1,0 +1,33 @@
+---
+interface Props {
+	text: string;
+	as?: 'h1' | 'h2' | 'h3' | 'p' | 'span';
+	id?: string;
+	split?: 'word' | 'none';
+	stagger?: number;
+	delay?: number;
+	duration?: number;
+	class?: string;
+}
+
+const {
+	text,
+	as: Tag = 'h1',
+	delay = 0,
+	duration = 600,
+	class: className = '',
+	id = '',
+} = Astro.props;
+---
+
+<Tag
+	id={id}
+	class={`enter-fade enter-fade--up ${className}`.trim()}
+	style={{
+		'--enter-delay': `${delay}ms`,
+		'--enter-duration': `${duration}ms`,
+		'--enter-distance': '18px',
+	}}
+>
+	{text}
+</Tag>
