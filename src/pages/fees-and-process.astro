@@ -4,12 +4,12 @@ import FadeIn from '../components/FadeIn.astro';
 import AnimatedText from '../components/AnimatedText.astro';
 import AtAGlance from '../components/AtAGlance.astro';
 import ProcessSteps from '../components/ProcessSteps.astro';
-import { rates } from '../data';
+import { rates, paymentOptions, credentials } from '../data';
 ---
 
 <Layout
-	title="Evaluation Fees and What to Expect | Morningtide"
-	description="Morningtide's standard psychological evaluation is $1,500 flat. Complex cases are $250/hour. No insurance billing, no prior authorizations. See exactly what's included and how the process works."
+	title="Evaluation Fees, Payment Plans & Turnaround | Morningtide"
+	description="Paid-in-full: report in 7 business days. Payment plans available (2–3 installments). Private pay, no insurance. Superbills for NM out-of-network PPO clients. No waitlist — start within days."
 >
 	<main id="main-content" class="page-main">
 
@@ -41,12 +41,12 @@ import { rates } from '../data';
 
 		<section class="mx-auto mt-8 max-w-6xl px-4 sm:px-6 lg:px-10">
 			<AtAGlance
-				title="Cost and scope before you continue"
+				title="Transparent availability, payment, and turnaround"
 				items={[
-					{ label: 'Standard scope', value: `$${rates.evaluation.standard.price.toLocaleString()} flat fee.` },
-					{ label: 'Complex scope', value: `$${rates.evaluation.complexHourlyRate.price} per hour, discussed in advance.` },
-					{ label: 'Included', value: 'Intake, tailored testing, records review, report, and feedback session.' },
-					{ label: 'Access', value: 'Limited Monday and Tuesday self-pay slots; outside insurance panels.' },
+					{ label: 'Availability', value: 'No waitlist — most clients start within days. Limited Monday and Tuesday slots.' },
+					{ label: 'Paid in full', value: `${paymentOptions.paidInFull.turnaroundDays} business days from final session to written report. No expedite fees.` },
+					{ label: 'Payment plan', value: `${paymentOptions.paymentPlan.installments}, typically every ${paymentOptions.paymentPlan.intervalWeeks} weeks. ${paymentOptions.paymentPlan.turnaroundNote}` },
+					{ label: 'Insurance', value: 'Private pay only. Out-of-network PPO clients in New Mexico may submit a superbill for potential reimbursement.' },
 				]}
 			/>
 		</section>
@@ -107,6 +107,46 @@ import { rates } from '../data';
 			</FadeIn>
 		</section>
 
+		<!-- ── TWO PAYMENT PATHS ── -->
+		<section class="mx-auto mt-14 max-w-6xl px-4 sm:px-6 lg:px-10" aria-labelledby="payment-paths-heading">
+			<FadeIn>
+				<p class="eyebrow">How payment works</p>
+				<h2 id="payment-paths-heading" class="section-title text-ink">Two clear payment paths</h2>
+				<p class="mt-4 max-w-2xl text-base leading-8 text-muted">
+					Choose the path that works for your situation. Both include the full evaluation, written report, and feedback session — the difference is timing.
+				</p>
+			</FadeIn>
+			<div class="mt-8 grid gap-6 lg:grid-cols-2">
+				<FadeIn class="premium-card rounded-4xl p-8">
+					<p class="text-xs font-semibold uppercase tracking-[0.28em] text-brand">Paid in full</p>
+					<p class="mt-4 text-3xl font-black text-ink">7 business days</p>
+					<p class="mt-2 text-sm font-semibold text-muted">from final testing session to written report</p>
+					<p class="mt-5 text-sm leading-7 text-muted">
+						Pay the full fee before testing begins and your report is delivered within 7 business days of your final session. No expedite fees, this is simply the standard timeline for paid-in-full clients.
+					</p>
+					<ul class="mt-5 space-y-2 text-sm leading-7 text-muted">
+						<li class="flex items-start gap-2"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true"></span><span>Fastest turnaround available</span></li>
+						<li class="flex items-start gap-2"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true"></span><span>Payment charged 24 hours before testing date</span></li>
+						<li class="flex items-start gap-2"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true"></span><span>Feedback session and report delivered after testing is complete</span></li>
+					</ul>
+				</FadeIn>
+
+				<FadeIn class="premium-card rounded-4xl p-8">
+					<p class="text-xs font-semibold uppercase tracking-[0.28em] text-brand">Payment plan</p>
+					<p class="mt-4 text-3xl font-black text-ink">2–3 payments</p>
+					<p class="mt-2 text-sm font-semibold text-muted">typically every two weeks</p>
+					<p class="mt-5 text-sm leading-7 text-muted">
+						Split the fee into two or three installments, each roughly two weeks apart. The report and feedback session are delivered together at the final session — when the last payment is complete.
+					</p>
+					<ul class="mt-5 space-y-2 text-sm leading-7 text-muted">
+						<li class="flex items-start gap-2"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true"></span><span>Flexible for clients who prefer to spread cost</span></li>
+						<li class="flex items-start gap-2"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true"></span><span>Timeline aligns with the final payment date</span></li>
+						<li class="flex items-start gap-2"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true"></span><span>Report and feedback session delivered together at the last session</span></li>
+					</ul>
+				</FadeIn>
+			</div>
+		</section>
+
 		<!-- ── WHAT'S INCLUDED ── -->
 		<section class="mx-auto mt-14 max-w-6xl px-4 sm:px-6 lg:px-10" aria-labelledby="included-heading">
 			<FadeIn>
@@ -152,11 +192,39 @@ import { rates } from '../data';
 						Morningtide does not participate in insurance panels or bill insurance, so fees,
 						scope, and scheduling are agreed directly. A limited number of evaluation slots are
 						offered on Mondays and Tuesdays. Clinical standards, measures, and conclusions remain
-						determined by accepted assessment practice and the referral question — not by the payment model.
+						determined by accepted assessment practice and the referral question, not by the payment model.
 					</p>
-					<p class="mt-4 text-sm leading-7 text-muted">
-						A superbill can be provided on request if you'd like to submit for potential out-of-network reimbursement through your insurance carrier. Reimbursement isn't guaranteed and depends entirely on your plan.
+					<p class="mt-4 text-base leading-8 text-muted">
+						<strong class="font-semibold text-ink">New Mexico clients with out-of-network PPO benefits</strong> may be able to recover a portion of the cost through their insurance carrier. A superbill — a detailed itemized receipt with procedure and diagnosis codes — can be provided on request to submit for out-of-network reimbursement. Reimbursement is not guaranteed and depends entirely on your specific plan's out-of-network benefits. This option is only available to clients in New Mexico under Dr. Cornett's New Mexico psychologist license.
 					</p>
+				</div>
+			</FadeIn>
+		</section>
+
+		<!-- ── TRANSPARENT INVESTMENT ── -->
+		<section class="mx-auto mt-12 max-w-6xl px-4 sm:px-6 lg:px-10" aria-labelledby="investment-heading">
+			<FadeIn>
+				<div class="premium-card rounded-4xl p-8 lg:p-10">
+					<p class="eyebrow">Your investment, clearly stated</p>
+					<h2 id="investment-heading" class="content-title text-ink">What you're getting — and what it costs</h2>
+					<div class="mt-7 grid gap-5 sm:grid-cols-2">
+						<div>
+							<p class="text-sm font-semibold text-ink">Availability</p>
+							<p class="mt-2 text-sm leading-7 text-muted">No waitlist — most clients are seen within days of inquiring. Limited Monday and Tuesday slots to ensure focused, clinician-led attention on every case.</p>
+						</div>
+						<div>
+							<p class="text-sm font-semibold text-ink">Payment options</p>
+							<p class="mt-2 text-sm leading-7 text-muted">Pay in full for the fastest 7-business-day turnaround, or choose a 2–3 payment installment plan (typically every two weeks). No deposit required upfront on a plan.</p>
+						</div>
+						<div>
+							<p class="text-sm font-semibold text-ink">Insurance and superbills</p>
+							<p class="mt-2 text-sm leading-7 text-muted">Private pay only. New Mexico clients with out-of-network PPO benefits may request a superbill for potential partial reimbursement. Reimbursement is never guaranteed.</p>
+						</div>
+						<div>
+							<p class="text-sm font-semibold text-ink">Clinical depth</p>
+							<p class="mt-2 text-sm leading-7 text-muted">{credentials.twilightEvaluations} evaluations and {credentials.assessmentExperience} of experience — including complex, multi-diagnosis cases across the country. The kind of experience other practices charge expedite fees to approximate.</p>
+						</div>
+					</div>
 				</div>
 			</FadeIn>
 		</section>

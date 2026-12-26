@@ -3,7 +3,7 @@
  * Use these imports instead of importing individual files
  */
 
-export { rates, type Rates } from './rates';
+export { rates, paymentOptions, type Rates, type PaymentOptions } from './rates';
 export { credentials } from './credentials';
 export {
 	socialMedia,

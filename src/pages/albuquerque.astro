@@ -28,8 +28,8 @@ const evaluationTypes = [
 ---
 
 <Layout
-	title="Virtual Psychological Evaluations in Albuquerque, NM | Morningtide"
-	description="ADHD, autism, AuDHD, and diagnostic clarification evaluations for adults in Albuquerque — no waitlist, report in 7 business days, no insurance PA. Dr. Heather Cornett, Ph.D., 8+ years and 1,000+ evaluations."
+	title="Virtual ADHD & Autism Assessments Albuquerque NM | No Waitlist | Morningtide"
+	description="High-masking ADHD, autism & AuDHD evaluations in New Mexico — no waitlist, 7-day turnaround (paid in full), payment plans, superbills for OON PPO. Dr. Heather Cornett, Ph.D., 1,000+ evaluations, NM licensed."
 	canonical="/albuquerque"
 >
 	<main id="main-content" class="page-main">
@@ -53,10 +53,7 @@ const evaluationTypes = [
 			</FadeIn>
 			<FadeIn delay={300} animate>
 				<p class="max-w-3xl text-lg leading-8 text-muted">
-					Dr. Cornett works virtually with adults in Albuquerque and surrounding New Mexico
-					communities, including Santa Fe and Las Cruces. She brings {credentials.assessmentExperience}
-					of psychological evaluation experience, with a focus on high-masking neurodivergence
-					and differential diagnosis across overlapping conditions.
+					Dr. Cornett works virtually with adults physically located in New Mexico — including Albuquerque, Santa Fe, and Las Cruces — under her New Mexico psychologist license. She brings {credentials.assessmentExperience} and {credentials.twilightEvaluations} evaluations to this work, with a focus on high-masking neurodivergence and differential diagnosis. Payment plans available; paid-in-full clients receive their report in 7 business days.
 				</p>
 			</FadeIn>
 			<FadeIn delay={420} animate>
@@ -73,10 +70,10 @@ const evaluationTypes = [
 			<AtAGlance
 				title="Evaluation fit and next steps"
 				items={[
-					{ label: 'Report turnaround', value: `${credentials.reportTurnaround} from last testing session to written report.` },
+					{ label: 'Paid in full', value: 'Report in 7 business days from last testing session. No expedite fees.' },
 					{ label: 'No waitlist', value: 'Most clients are seen within days of inquiring — not months.' },
-					{ label: 'Self-pay only', value: `No insurance billing. No prior authorizations. Standard flat fee: $${rates.evaluation.standard.price.toLocaleString()}.` },
-					{ label: 'Experience', value: `${credentials.twilightEvaluations} evaluations conducted or supervised through Twilight Psychology.` },
+					{ label: 'Private pay only', value: `No insurance billing. No prior authorizations. Standard flat fee: $${rates.evaluation.standard.price.toLocaleString()}. Payment plans available.` },
+					{ label: 'NM clients only', value: `Clients must be physically located in New Mexico at the time of service (NM psychologist license). ${credentials.twilightEvaluations} evaluations, ${credentials.assessmentExperience}.` },
 				]}
 			/>
 		</section>

@@ -46,13 +46,13 @@ const services = [
 const whyMorningtide = [
   {
     icon: Zap,
-    title: "Report in 7 business days",
-    body: "From your final testing session to a written report in your hands — typically within seven business days. Not weeks of waiting and silence after testing ends.",
+    title: "Paid-in-full: report in 7 business days",
+    body: "Pay in full before testing begins and your written report arrives within 7 business days of your final session — no expedite fees, no waiting weeks. Payment plans are available with the report delivered at your final feedback session.",
   },
   {
     icon: CalendarCheck,
-    title: "No months-long waitlist",
-    body: "Most clients are seen within days of inquiring. Availability is intentionally limited to a small number of Monday and Tuesday slots — which means the practice stays responsive, not backlogged.",
+    title: "No waitlist — start within days",
+    body: "Most clients are seen within days of inquiring. No months-long waitlist. Availability is intentionally limited to a small number of Monday and Tuesday slots — serving clients physically located in New Mexico.",
   },
   {
     icon: ShieldCheck,
@@ -66,8 +66,8 @@ const whyMorningtide = [
   },
   {
     icon: Award,
-    title: "1,000+ evaluations — including the complex ones",
-    body: "Dr. Cornett has conducted or supervised over 1,000 evaluations across 8+ years, including cases involving multiple overlapping diagnoses, prior misdiagnoses, and presentations that had already confounded other clinicians.",
+    title: "1,000+ evaluations — clinical authority that can't be matched",
+    body: "Dr. Cornett has conducted or supervised over 1,000 evaluations across 8+ years, including cases involving multiple overlapping diagnoses, prior misdiagnoses, and presentations that had already confounded other clinicians. This is the depth that other practices charge expedite fees to approximate.",
   },
   {
     icon: Eye,
@@ -79,7 +79,7 @@ const whyMorningtide = [
 const faqs = [
   {
     q: "How long until I receive my evaluation report?",
-    a: "Written reports are typically delivered within 7 business days of your final testing session. This includes a full narrative report with diagnostic impressions, supporting findings, and practical recommendations — not a brief form letter. A feedback session to walk through results together is also included.",
+    a: "It depends on your payment path. Clients who pay in full receive their written report within 7 business days of their final testing session — no expedite fees, no additional charges. This is the fastest turnaround available. Clients on a payment plan (2 or 3 payments, typically every two weeks) receive their report and feedback session when the final payment is complete. Both paths include a full narrative report with diagnostic impressions, supporting findings, and practical recommendations.",
   },
   {
     q: "How long is the waitlist?",
@@ -87,7 +87,7 @@ const faqs = [
   },
   {
     q: "Do you accept insurance?",
-    a: "No. Morningtide is a self-pay practice. There is no insurance billing, no prior authorization requirements, and no payer-imposed scope limits. Fees and what's included are discussed and confirmed before the evaluation begins. A superbill can be provided on request for potential out-of-network reimbursement — but reimbursement depends entirely on your plan.",
+    a: "No. Morningtide is a private-pay practice — no insurance billing, no prior authorization requirements, and no payer-imposed scope limits. Two payment paths are available: pay in full for the fastest 7-business-day turnaround, or choose a payment plan with 2 or 3 installments (typically every two weeks) with the report and feedback session delivered when the final payment is complete. For New Mexico clients with out-of-network PPO benefits, a superbill can be provided on request to submit for potential reimbursement — but reimbursement is never guaranteed and depends entirely on your plan.",
   },
   {
     q: "I've been told I seem 'too high-functioning' for ADHD or autism. Can you still evaluate me?",
@@ -99,7 +99,7 @@ const faqs = [
   },
   {
     q: "Can I be evaluated if I live outside New Mexico?",
-    a: "Dr. Cornett is licensed in both New Mexico and Kentucky, and holds PSYPACT credentials for telepsychology in participating states nationwide. Clients in PSYPACT-eligible states are eligible for virtual evaluation. Location and eligibility are confirmed during the inquiry.",
+    a: "Morningtide serves clients who are physically located in New Mexico at the time of service, under Dr. Cornett's New Mexico psychologist license. If you are based in New Mexico — including Albuquerque, Santa Fe, Las Cruces, and surrounding communities — virtual evaluations are available. Location is confirmed during the initial inquiry.",
   },
   {
     q: "What does 'medication-aware' mean in a psychological evaluation?",
@@ -113,8 +113,8 @@ const faqs = [
 ---
 
 <Layout
-  title="Psychological Evaluations | ADHD Autism AuDHD | Morningtide"
-  description="Virtual psychological evaluations for adults and older teens — ADHD, autism, AuDHD, and diagnostic clarification. No waitlist. Report in 7 business days. No insurance PA. Dr. Heather Cornett, Ph.D., licensed in NM & KY with PSYPACT."
+  title="High-Masking ADHD & Autism Assessments in New Mexico | Morningtide"
+  description="Virtual ADHD, autism & AuDHD assessments in New Mexico — no waitlist, 7-day turnaround for paid-in-full, payment plans available, superbills for OON PPO. 1,000+ evaluations, 8+ years. Dr. Heather Cornett, Ph.D."
 >
   <main id="main-content" class="page-main">
     <!-- ── HERO ── -->
@@ -132,7 +132,7 @@ const faqs = [
             <p class="eyebrow">Dr. Heather Cornett, Ph.D. — Morningtide</p>
           </FadeIn>
           <AnimatedText
-            text="Psychological Evaluations for Adults & Teens"
+            text="Virtual High-Masking Assessments in New Mexico"
             as="h1"
             id="hero-heading"
             split="word"
@@ -143,12 +143,12 @@ const faqs = [
           />
           <FadeIn delay={300} animate>
             <p class="max-w-3xl text-xl font-medium leading-8 text-ink">
-              Answers in 7 business days. No waitlist. No insurance constraints.
+              {credentials.twilightEvaluations} evaluations. No waitlist. Start within days.
             </p>
           </FadeIn>
           <FadeIn delay={420} animate>
             <p class="max-w-2xl text-lg leading-8 text-muted">
-              Dr. Heather Cornett specializes in high-masking adults and older teens — the ones who've been missed, dismissed, or told they seem "too high-functioning." With {credentials.twilightEvaluations} evaluations and {credentials.assessmentExperience} of experience, she delivers thorough ADHD, autism, AuDHD, and diagnostic clarification evaluations with a medication-aware clinical lens. Licensed in New Mexico and Kentucky · PSYPACT eligible nationwide.
+              Dr. Heather Cornett brings {credentials.assessmentExperience} and {credentials.twilightEvaluations} evaluations to the complex end of the clinical spectrum — ADHD, autism, AuDHD, and differential diagnosis for adults and older teens who've been missed, dismissed, or told they're "too high-functioning." Virtual evaluations for clients physically located in New Mexico. Payment plans available; paid-in-full clients receive their report in 7 business days.
             </p>
           </FadeIn>
           <FadeIn delay={500} animate>
@@ -192,7 +192,7 @@ const faqs = [
                   Dr. Heather Cornett, Ph.D.
                 </span>
                 <span class="text-sm text-muted">
-                  Licensed Psychologist · NM &amp; KY · PSYPACT
+                  Licensed Psychologist · New Mexico · PSYPACT
                 </span>
                 <span class="mt-1 block text-xs leading-5 text-muted">
                   M.S in Clinical Psychopharmacology, NMSU ·
@@ -334,19 +334,23 @@ const faqs = [
               <ul class="space-y-2 text-sm leading-7 text-muted" aria-label="Quick facts">
                 <li class="flex items-start gap-2">
                   <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true"></span>
-                  <span>Report delivered in 7 business days</span>
+                  <span>1,000+ evaluations · 8+ years · clinical authority that can't be matched</span>
                 </li>
                 <li class="flex items-start gap-2">
                   <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true"></span>
-                  <span>No waitlist — most clients seen within the week</span>
+                  <span>Paid in full: report in 7 business days · payment plans available</span>
                 </li>
                 <li class="flex items-start gap-2">
                   <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true"></span>
-                  <span>Self-pay · no insurance billing · no prior authorizations</span>
+                  <span>No waitlist — most clients seen within days of inquiring</span>
                 </li>
                 <li class="flex items-start gap-2">
                   <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true"></span>
-                  <span>Licensed in NM &amp; KY · PSYPACT for eligible states</span>
+                  <span>Private pay · no insurance billing · superbills available for NM out-of-network PPO</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true"></span>
+                  <span>Clients must be physically located in New Mexico at the time of service</span>
                 </li>
               </ul>
               <p class="text-sm text-muted">

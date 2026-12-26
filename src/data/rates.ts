@@ -47,4 +47,20 @@ export const rates = {
 	},
 };
 
+export const paymentOptions = {
+	paidInFull: {
+		label: 'Paid in Full',
+		turnaroundDays: 7,
+		description: 'Fastest turnaround — 7 business days from final testing session. No expedite fees. This is the standard timeline for clients who pay in full.',
+	},
+	paymentPlan: {
+		label: 'Payment Plan',
+		installments: '2–3 payments',
+		intervalWeeks: 2,
+		description: 'Two or three installments, typically every two weeks. Report and feedback session are delivered when the final payment is complete.',
+		turnaroundNote: 'Timeline aligns with final payment date.',
+	},
+} as const;
+
 export type Rates = typeof rates;
+export type PaymentOptions = typeof paymentOptions;
