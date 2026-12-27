@@ -1,53 +1,47 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import AtAGlance from '../components/AtAGlance.astro';
 import { rates } from '../data';
 ---
 
 <Layout
-	title="Consulting & CEU Pricing | Morningtide Consulting and Collective"
-	description="Pricing for clinician consultation sessions and CEU offerings."
+	title="Clinician Consultation Rates | Morningtide"
+	description="Clear pricing for 30-, 60-, and 90-minute clinician consultation sessions, plus custom CEU training proposals."
 >
 	<main id="main-content" class="page-main">
-		<section class="hero-shell mx-auto max-w-6xl space-y-6 px-4 sm:px-6 lg:px-10">
+		<section class="hero-shell mx-auto max-w-6xl space-y-6 px-4 sm:px-6 lg:px-10" aria-labelledby="pricing-hero-heading">
 			<div class="rounded-3xl border border-brand/20 bg-brand/5 px-5 py-3 text-sm text-muted">
-				Looking for psychological evaluation pricing? <a class="font-semibold underline underline-offset-4" href="/fees-and-process">Review evaluation fees and process</a>.
+				Seeking New Mexico psychological evaluation pricing? <a class="font-semibold underline underline-offset-4" href="/fees-and-process">Review boutique evaluation fees and process</a>.
 			</div>
-			<p class="eyebrow">Consulting Rates</p>
-			<h1 class="page-title text-ink">Clinician Consultation Session Pricing</h1>
+			<p class="eyebrow">The Collective · Consultation investment</p>
+			<h1 id="pricing-hero-heading" class="page-title text-ink">Focused Clinical Consultation, Clearly Priced</h1>
 		</section>
 
-		<section class="mx-auto mt-8 max-w-6xl px-4 sm:px-6 lg:px-10">
-			<AtAGlance
-				title="Choose the session length that matches the question"
-				items={[
-					{ label: '30 minutes', value: 'One focused clinical or assessment question.' },
-					{ label: '60 minutes', value: 'Standard case review, planning, or interpretation support.' },
-					{ label: '90 minutes', value: 'Complex, multi-part, or multi-measure consultation.' },
-					{ label: 'Payment', value: 'Due at the time of service; credit card accepted.' },
-				]}
-			/>
+		<section class="mx-auto mt-8 max-w-6xl px-4 sm:px-6 lg:px-10" aria-label="Choosing a consultation session">
+			<div class="rounded-4xl border border-line-soft bg-section-tint p-6 sm:p-8">
+				<p class="eyebrow">Choose the right amount of time</p>
+				<p class="max-w-3xl text-base leading-7 text-muted">Choose a session that matches the depth of the clinical question: focused review, integrated case discussion, or a complex multi-part consultation. Payment is due at the time of service.</p>
+			</div>
 		</section>
 
-		<section class="mx-auto mt-10 max-w-6xl grid gap-6 px-4 sm:px-6 lg:grid-cols-3 lg:px-10">
+		<section class="mx-auto mt-10 max-w-6xl grid gap-6 px-4 sm:px-6 lg:grid-cols-3 lg:px-10" aria-label="Consultation session prices">
 			<article class="premium-card rounded-4xl p-8">
 				<p class="eyebrow">30 minutes</p>
 				<p class="text-4xl font-black text-ink">${rates.clinicianSessions.thirtyMin.price}</p>
-				<p class="mt-3 text-sm leading-7 text-muted">Focused question consultation.</p>
+				<p class="mt-3 text-sm leading-7 text-muted">A concise consultation on one focused question.</p>
 			</article>
 			<article class="premium-card rounded-4xl p-8">
 				<p class="eyebrow">60 minutes</p>
 				<p class="text-4xl font-black text-ink">${rates.clinicianSessions.sixtyMin.price}</p>
-				<p class="mt-3 text-sm leading-7 text-muted">Standard case discussion and planning.</p>
+				<p class="mt-3 text-sm leading-7 text-muted">Integrated case discussion, formulation, or interpretation.</p>
 			</article>
 			<article class="premium-card rounded-4xl p-8">
 				<p class="eyebrow">90 minutes</p>
 				<p class="text-4xl font-black text-ink">${rates.clinicianSessions.ninetyMin.price}</p>
-				<p class="mt-3 text-sm leading-7 text-muted">Complex or multi-part consultation.</p>
+				<p class="mt-3 text-sm leading-7 text-muted">Extended analysis for a layered or multi-measure case.</p>
 			</article>
 		</section>
 
-		<section class="mx-auto mt-12 max-w-6xl px-4 sm:px-6 lg:px-10 pb-16">
+		<section class="mx-auto mt-12 max-w-6xl px-4 sm:px-6 lg:px-10 pb-16" aria-label="Request custom pricing">
 			<div class="rounded-4xl border border-line-soft bg-section-tint p-8">
 				<p class="eyebrow">CEU Pricing</p>
 				<p class="text-sm leading-7 text-muted">

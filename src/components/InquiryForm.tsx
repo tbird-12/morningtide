@@ -69,11 +69,13 @@ export default function InquiryForm() {
 	const stateGuidance = useMemo(() => {
 		switch (form.evaluationState) {
 			case 'new-mexico':
-				return 'The primary service area is Albuquerque, with additional virtual availability for Santa Fe and Las Cruces.';
+				return 'Virtual evaluation is available for clients physically located in New Mexico, including Albuquerque, Santa Fe, and Las Cruces.';
+			case 'kentucky':
+				return 'Virtual evaluation is available to clients physically located in Kentucky under Dr. Cornett’s Kentucky psychologist license.';
 			case 'psypact':
-				return 'For clients outside New Mexico, the practice will review PSYPACT eligibility based on your physical location during sessions. This may include nearby states such as Arizona or Colorado.';
+				return 'PSYPACT eligibility is reviewed based on the client’s physical location during each session. Current location and applicable credentials are confirmed before scheduling.';
 			case 'other':
-				return 'Send your location and the practice will confirm whether a telepsychology option is available.';
+				return 'Share your location so the practice can confirm whether licensure or PSYPACT eligibility permits evaluation.';
 			default:
 				return '';
 		}
@@ -271,7 +273,7 @@ export default function InquiryForm() {
 						aria-describedby={errors.inquiryType ? id('inquiryType-err') : undefined}
 					>
 						<option value="">Select...</option>
-						<option value="evaluation">Self-Pay Virtual Evaluation</option>
+						<option value="evaluation">Boutique Psychological Evaluation</option>
 						<option value="consultation">Clinician Case Consultation</option>
 						<option value="ceu">CEU Training or Course Inquiry</option>
 					</select>
@@ -300,8 +302,9 @@ export default function InquiryForm() {
 								onChange={handleChange}
 								className={`${inputBase} border-line hover:border-brand appearance-none`}
 							>
-								<option value="new-mexico">New Mexico — Albuquerque, Santa Fe, or Las Cruces</option>
-								<option value="psypact">Another PSYPACT participating state</option>
+								<option value="new-mexico">New Mexico — Albuquerque, Santa Fe, Las Cruces, or elsewhere in NM</option>
+								<option value="kentucky">Kentucky</option>
+								<option value="psypact">A PSYPACT participating state</option>
 								<option value="other">Other State</option>
 							</select>
 							{stateGuidance && <p className="mt-1.5 text-xs text-muted">{stateGuidance}</p>}

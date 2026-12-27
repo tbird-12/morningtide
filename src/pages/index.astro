@@ -18,27 +18,27 @@ import AnimatedCard from "../components/AnimatedCard.astro";
 import TrustSignals from "../components/TrustSignals.astro";
 import InquiryForm from "../components/InquiryForm.tsx";
 import clinicianPortrait from "../assets/heather-cornett.png";
-import { credentials } from "../data";
+import { brand, credentials } from "../data";
 
 const services = [
   {
     icon: Brain,
-    title: "Psychological Evaluations",
-    body: "You come with a question — about attention, about autism, about why things have always felt harder than they should. You leave with a thorough, honest answer and a report that actually explains you, not just a checklist of scores. Report in 7 business days.",
+    title: "Boutique Psychological Evaluations",
+    body: "Focused assessment for adults and older teens navigating possible ADHD, autism, AuDHD, PDA-related concerns, prior misdiagnosis, or overlapping presentations. Every conclusion is integrated into a clinically reasoned report you can understand and use.",
     href: "/albuquerque",
-    cta: "Explore evaluations",
+    cta: "Explore New Mexico evaluations",
   },
   {
     icon: Users,
     title: "Clinician Consultation",
-    body: "You're a clinician with a complex case sitting on your desk — a presentation that doesn't quite fit any single category. The Collective is a space to think through it together, drawing on deep clinical training across neurodivergence, developmental disabilities, and SPMI.",
+    body: "A senior clinical perspective for assessment, formulation, and interpretation when a presentation does not fit a standard framework. The Collective supports your reasoning without transferring responsibility for the case.",
     href: "/clinician-consultation",
     cta: "Explore clinician consultation",
   },
   {
     icon: GraduationCap,
     title: "Continuing Education",
-    body: "Clinical training that respects your time and your intelligence. Workshops and courses built around the cases that actually show up in practice, not the ones that make for a tidy textbook example.",
+    body: "Focused training for clinicians who want greater depth in high-masking neurodivergence, medication-aware assessment, and complex differential diagnosis.",
     href: "/ceu",
     cta: "View continuing education",
   },
@@ -47,45 +47,45 @@ const services = [
 const whyMorningtide = [
   {
     icon: Zap,
-    title: "Paid-in-full: report in 7 business days",
-    body: "Pay in full before testing begins and your written report arrives within 7 business days of your final session — no expedite fees, no waiting weeks. Payment plans are available with the report delivered at your final feedback session.",
+    title: `${credentials.reportTurnaround} report turnaround`,
+    body: `Paid-in-full evaluations include a written report within ${credentials.reportTurnaround} of the final testing session. Payment plans are also available, with the report and feedback delivered when the final installment is complete.`,
   },
   {
     icon: CalendarCheck,
-    title: "No waitlist — start within days",
-    body: "Most clients are seen within days of inquiring. No months-long waitlist. Availability is intentionally limited to a small number of Monday and Tuesday slots — serving clients physically located in New Mexico.",
+    title: "No waitlist, by design",
+    body: "Most inquiries are addressed within days. Monday and Tuesday evaluation availability is intentionally limited so every case receives focused, clinician-led attention rather than a production-line schedule.",
   },
   {
     icon: ShieldCheck,
-    title: "No insurance constraints or prior authorizations",
-    body: "Self-pay means no payer authorization requirements, no scope dictated by reimbursement rules, and no insurance-mandated timelines. The referral question shapes the evaluation.",
+    title: "Private, self-pay care",
+    body: "There is no insurance billing, prior authorization, or payer-defined scope. The clinical question determines the evaluation plan, with fees and expectations reviewed before testing begins.",
   },
   {
     icon: Pill,
-    title: "Medication-aware evaluations",
-    body: "An M.S. in Clinical Psychopharmacology (in progress, NMSU) brings careful consideration of how prescribed medications — including controlled substances — and their pharmacological effects may influence cognition, attention, mood, behavior, test performance, and differential diagnosis.",
+    title: "Medication-aware formulation",
+    body: "Ongoing M.S. training in Clinical Psychopharmacology informs careful consideration of how prescribed medications and other substances may influence testing, symptom presentation, and differential diagnosis.",
   },
   {
     icon: Award,
-    title: "1,000+ evaluations: clinical authority that cannot be matched",
-    body: "Dr. Cornett has conducted over 1,000 evaluations across 8+ years, including cases involving multiple overlapping diagnoses, prior misdiagnoses, and presentations that were referred out. This is the depth that other practices charge expedite fees.",
+    title: `${credentials.twilightEvaluations} evaluations of clinical depth`,
+    body: `Dr. Cornett brings ${credentials.assessmentExperience} and ${credentials.twilightEvaluations} evaluations to cases involving overlapping diagnoses, prior misdiagnosis, and presentations that require more than a screening-level review.`,
   },
   {
     icon: Eye,
-    title: "Expert in high-masking adults and late teens",
-    body: "The core specialty: adults and older teens who've developed sophisticated ways to cope and compensate, whose neurodivergence has been missed, minimized, or dismissed in prior evaluations.",
+    title: "High-masking adults and older teens",
+    body: "The core specialty is the person whose adaptation has made neurodivergence less visible: sophisticated compensation, inconsistent performance, burnout, and years of being overlooked or misunderstood.",
   },
   {
     icon: Compass,
-    title: "PDA-informed evaluations",
-    body: "A rare, highly specialized strength for demand avoidance, extreme need for autonomy, masking, shutdown, and burnout. PDA is considered through a supportive, low-pressure profile lens — not treated as a standalone DSM-5 diagnosis.",
+    title: "PDA-informed assessment",
+    body: "A nuanced lens for demand sensitivity, autonomy needs, masking, shutdown, burnout, and low-pressure testing. PDA is considered as an autism-related or neurodevelopmental profile, not a standalone DSM-5 diagnosis.",
   },
 ];
 
 const faqs = [
   {
     q: "How long until I receive my evaluation report?",
-    a: "It depends on your payment path. Clients who pay in full receive their written report within 7 business days of their final testing session — no expedite fees, no additional charges. This is the fastest turnaround available. Clients on a payment plan (2 or 3 payments, typically every two weeks) receive their report and feedback session when the final payment is complete. Both paths include a full narrative report with diagnostic impressions, supporting findings, and practical recommendations.",
+    a: `It depends on your payment path. Clients who pay in full receive their written report within ${credentials.reportTurnaround} of their final testing session, with no expedite fee. Clients on a payment plan receive the report and feedback session when the final installment is complete. Both paths include the same tailored evaluation and full report.`,
   },
   {
     q: "How long is the waitlist?",
@@ -93,7 +93,7 @@ const faqs = [
   },
   {
     q: "Do you accept insurance?",
-    a: "No. Morningtide is a private-pay practice — no insurance billing, no prior authorization requirements, and no payer-imposed scope limits. Two payment paths are available: pay in full for the fastest 7-business-day turnaround, or choose a payment plan with 2 or 3 installments (typically every two weeks) with the report and feedback session delivered when the final payment is complete. For New Mexico clients with out-of-network PPO benefits, a superbill can be provided on request to submit for potential reimbursement — but reimbursement is never guaranteed and depends entirely on your plan.",
+    a: `No. Morningtide is a private-pay practice with no insurance billing, prior authorization, or payer-imposed scope limits. Clients may pay in full for the ${credentials.reportTurnaround} turnaround or use a payment plan, with the report and feedback delivered after the final installment. Eligible out-of-network PPO clients may request a superbill, although reimbursement depends on the individual plan.`,
   },
   {
     q: "I've been told I seem 'too high-functioning' for ADHD or autism. Can you still evaluate me?",
@@ -105,15 +105,15 @@ const faqs = [
   },
   {
     q: "Can I be evaluated if I live outside New Mexico?",
-    a: "Morningtide serves clients who are physically located in New Mexico at the time of service, under Dr. Cornett's New Mexico psychologist license. If you are based in New Mexico — including Albuquerque, Santa Fe, Las Cruces, and surrounding communities — virtual evaluations are available. Location is confirmed during the initial inquiry.",
+    a: "Dr. Cornett is licensed in New Mexico and Kentucky and holds PSYPACT credentials for eligible interstate telepsychology. The service option depends on the client’s physical location during each session, so location and eligibility are confirmed before scheduling. Albuquerque, Santa Fe, and Las Cruces are the primary New Mexico service areas.",
   },
   {
     q: "What does 'medication-aware' mean in a psychological evaluation?",
-    a: "Medication-aware means considering the pharmacological effects of prescribed medications and other substances — including controlled substances — that may interfere with psychological or physiological functioning during testing. Dr. Cornett considers these possible effects when interpreting test performance and clarifying differential diagnoses. This perspective is strengthened through her M.S. training in Clinical Psychopharmacology at NMSU.",
+    a: "Medication-aware assessment considers how prescribed medications and other substances may affect functioning during testing, symptom presentation, and differential diagnosis. Dr. Cornett integrates that context when interpreting performance and findings. This perspective is strengthened through her M.S. training in Clinical Psychopharmacology at NMSU.",
   },
   {
     q: "Do you offer PDA-informed evaluations?",
-    a: "Yes. PDA-informed evaluation is a rare, highly specialized strength at Morningtide. Dr. Cornett considers Pathological Demand Avoidance/Pervasive Drive for Autonomy as an autism-related or neurodevelopmental profile, including demand sensitivity, masking, autonomy needs, shutdown or burnout, and the cumulative effect of testing pressures. PDA is not a standalone diagnosis in the DSM-5, so assessment focuses on a careful differential formulation rather than labeling.",
+    a: "Yes. Dr. Cornett considers PDA-related features—such as demand sensitivity, autonomy needs, masking, shutdown, burnout, and cumulative testing pressure—within a broader neurodevelopmental formulation. PDA is not a standalone DSM-5 diagnosis. The focus is careful differential assessment rather than applying a label from one feature or questionnaire.",
   },
   {
     q: "What's included in the evaluation fee?",
@@ -123,8 +123,8 @@ const faqs = [
 ---
 
 <Layout
-  title="High-Masking ADHD & Autism Assessments in New Mexico | Morningtide"
-  description="Virtual ADHD, autism & AuDHD assessments in New Mexico — no waitlist, 7-day turnaround for paid-in-full, payment plans available, superbills for OON PPO. 1,000+ evaluations, 8+ years. Dr. Heather Cornett, Ph.D."
+  title="Boutique ADHD & Autism Evaluations NM | Morningtide"
+  description={`Boutique ADHD, autism & AuDHD evaluations for adults in New Mexico. ${credentials.twilightEvaluations} evaluations, ${credentials.reportTurnaround} reports, and no waitlist.`}
 >
   <main id="main-content" class="page-main">
     <!-- ── HERO ── -->
@@ -139,10 +139,10 @@ const faqs = [
       <div class="home-hero__grid mx-auto grid max-w-7xl items-center gap-8">
         <div class="home-hero__copy space-y-5">
           <FadeIn delay={0} animate>
-            <p class="eyebrow">Dr. Heather Cornett, Ph.D. — Morningtide</p>
+            <p class="eyebrow">Boutique neurodivergent evaluation · New Mexico</p>
           </FadeIn>
           <AnimatedText
-            text="Virtual High-Masking Assessments in New Mexico"
+            text="Boutique Virtual Autism and ADHD Evaluations"
             as="h1"
             id="hero-heading"
             split="word"
@@ -153,12 +153,16 @@ const faqs = [
           />
           <FadeIn delay={300} animate>
             <p class="max-w-3xl text-xl font-medium leading-8 text-ink">
-              {credentials.twilightEvaluations} evaluations. No waitlist. Start within days.
+              Clinician-led. Deeply specialized. Designed around the question.
             </p>
           </FadeIn>
           <FadeIn delay={420} animate>
             <p class="max-w-2xl text-lg leading-8 text-muted">
-              Dr. Heather Cornett brings {credentials.assessmentExperience} and {credentials.twilightEvaluations} evaluations' expertise to the clinical spectrum, ADHD, autism, AuDHD, personality, and differential diagnosis for adults and older teens who've been missed, dismissed, or told they're "too high-functioning". Payment plans available; paid-in-full clients often receive their report in 7 business days.
+              {brand.positioning}. Dr. Heather Cornett brings {credentials.assessmentExperience}
+              , {credentials.twilightEvaluations} evaluations expertise to adults and older teens whose
+              ADHD, autism, AuDHD, PDA-related profile, or overlapping clinical picture has
+              remained difficult to clarify. Virtual care is available to clients physically
+              located in New Mexico.
             </p>
           </FadeIn>
           <FadeIn delay={500} animate>
@@ -167,13 +171,13 @@ const faqs = [
                 class="inline-flex min-h-11 items-center rounded-full bg-accent px-6 py-3 text-sm font-semibold text-button-ink shadow-brand transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                 href="/#contact"
               >
-                Request an evaluation
+                Begin a private inquiry
               </a>
               <a
                 class="inline-flex min-h-11 items-center rounded-full border border-line bg-surface px-6 py-3 text-sm font-semibold text-ink transition-all duration-300 hover:-translate-y-0.5 hover:shadow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                 href="/fees-and-process"
               >
-                Review fees &amp; process
+                Explore the investment
               </a>
             </div>
           </FadeIn>
@@ -202,7 +206,7 @@ const faqs = [
                   Dr. Heather Cornett, Ph.D.
                 </span>
                 <span class="text-sm text-muted">
-                  Licensed Psychologist · New Mexico · PSYPACT
+                  Licensed Psychologist · New Mexico · Kentucky · PSYPACT
                 </span>
                 <span class="mt-1 block text-xs leading-5 text-muted">
                   M.S in Clinical Psychopharmacology, NMSU ·
@@ -228,12 +232,12 @@ const faqs = [
     <section class="home-section" aria-labelledby="services-heading">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-10">
         <FadeIn>
-          <p class="eyebrow">What Morningtide offers</p>
+          <p class="eyebrow">The Morningtide practice</p>
           <h2 id="services-heading" class="section-title max-w-3xl text-ink">
-            For the people seeking answers, and the clinicians helping them find it.
+            Evaluation at the center. Clinical collaboration around it.
           </h2>
           <p class="mt-4 max-w-2xl text-base leading-8 text-muted">
-            Psychological evaluations are the heart of this practice. Clinician consultation and continuing education exist alongside them — for the mental health professionals who want a sharper clinical partner.
+            Morningtide is first and foremost a boutique evaluation practice. The Collective and continuing education extend that same depth to clinicians doing complex work.
           </p>
         </FadeIn>
         <div class="mt-10 grid gap-6 lg:grid-cols-3">
@@ -265,10 +269,10 @@ const faqs = [
         <FadeIn>
           <p class="eyebrow">What makes this different</p>
           <h2 id="why-heading" class="section-title max-w-2xl text-ink">
-            The evaluation experience most practices cannot offer.
+            The value is in the depth of the work
           </h2>
           <p class="mt-4 max-w-2xl text-base leading-8 text-muted">
-            High-masking neurodivergence. Rapid turnaround. No insurance gatekeeping. These aren't incidental features, they're the reason Morningtide exists.
+            A restrained caseload, direct access to the psychologist, and enough time to integrate a complex history into a clinically reasoned formulation.
           </p>
         </FadeIn>
         <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -318,7 +322,7 @@ const faqs = [
             href="/#contact"
             class="inline-flex min-h-11 items-center rounded-full border border-line bg-surface px-6 py-3 text-sm font-semibold text-ink transition-all duration-300 hover:-translate-y-0.5 hover:shadow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           >
-            Still have questions? Reach out →
+            Ask a fit or process question →
           </a>
         </FadeIn>
       </div>
@@ -336,19 +340,19 @@ const faqs = [
             <div class="space-y-5">
               <p class="eyebrow">Reach out</p>
               <h2 id="inquiry-heading" class="section-title text-ink">
-                Not sure where to start? That's fine.
+                Start with a conversation, not a commitment.
               </h2>
               <p class="text-base leading-8 text-muted">
-                You don't need to have everything figured out before reaching out. Share a bit about what you're looking for and Dr. Cornett will follow up within one to two business days to see if it's a good fit.
+                You do not need a fully formed referral question. Share your location, age range, and the outcome you hope the evaluation will clarify; Dr. Cornett will follow up within one to two business days.
               </p>
               <ul class="space-y-2 text-sm leading-7 text-muted" aria-label="Quick facts">
                 <li class="flex items-start gap-2">
                   <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true"></span>
-                  <span>1,000+ evaluations · 8+ years · clinical authority that cannot be matched</span>
+                  <span>{credentials.twilightEvaluations} evaluations · {credentials.assessmentExperience} of assessment practice</span>
                 </li>
                 <li class="flex items-start gap-2">
                   <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true"></span>
-                  <span>Paid in full: report in 7 business days · payment plans available</span>
+                  <span>Paid in full: report in {credentials.reportTurnaround} · payment plans available</span>
                 </li>
                 <li class="flex items-start gap-2">
                   <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true"></span>
@@ -356,11 +360,12 @@ const faqs = [
                 </li>
                 <li class="flex items-start gap-2">
                   <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true"></span>
-                  <span>Private pay · no insurance billing · superbills available for NM out-of-network PPO</span>
+                  <span>Private pay · no insurance billing · superbills available for eligible out-of-network PPO plans</span>
+
                 </li>
                 <li class="flex items-start gap-2">
                   <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true"></span>
-                  <span>Clients must be physically located in New Mexico at the time of service</span>
+                  <span>New Mexico and Kentucky licensure · PSYPACT eligibility confirmed by location</span>
                 </li>
               </ul>
             </div>

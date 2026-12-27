@@ -5,14 +5,13 @@ import { credentials } from '../data';
 import logoLight from '../assets/logo-dark.jpg';
 
 const evaluationLinks = [
-	{ label: 'Albuquerque evaluations', href: '/albuquerque' },
-	{ label: 'ADHD, autism & AuDHD', href: '/specialties' },
-	{ label: 'Fees & process', href: '/fees-and-process' },
-	{ label: 'About Dr. Cornett', href: '/about' },
+	{
+		label: 'New Mexico ADHD & autism evaluations',
+		href: '/albuquerque',
+	},
 ];
 
 const clinicianLinks = [
-	{ label: 'Clinician case consultation', href: '/clinician-consultation' },
 	{ label: 'Continuing education & CEUs', href: '/ceu' },
 	{ label: 'Consultation pricing', href: '/pricing' },
 ];
@@ -55,9 +54,8 @@ const socialIcons: Record<string, string> = {
 				</a>
 
 				<p class="mt-5 max-w-sm text-sm leading-6 text-muted">
-					Self-pay virtual psychological evaluations for Albuquerque, Santa Fe, and Las
-					Cruces, led by a clinician with {credentials.assessmentExperience} of assessment
-					experience.
+					Boutique, self-pay psychological evaluations for high-masking neurodivergence and
+					complex diagnostic questions, led by a clinician with {credentials.twilightEvaluations} evaluations experience.
 				</p>
 				<p class="mt-3 max-w-sm text-xs font-semibold leading-5 text-brand">
 					{credentials.availability} 
@@ -88,8 +86,11 @@ const socialIcons: Record<string, string> = {
 				</div>
 			</div>
 
-			<nav aria-label="Evaluation services">
-				<p class="text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-brand">Evaluations</p>
+			<nav aria-label="New Mexico evaluation services">
+				<p class="text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-brand">New Mexico evaluations</p>
+				<p class="mt-3 text-xs leading-5 text-muted">
+					Virtual psychological evaluations for clients in Albuquerque, Santa Fe, and Las Cruces.
+				</p>
 				<ul class="mt-4 space-y-1" role="list">
 					{evaluationLinks.map((link) => (
 						<li>
@@ -104,7 +105,7 @@ const socialIcons: Record<string, string> = {
 				</ul>
 			</nav>
 
-			<nav aria-label="Clinician resources">
+			<nav aria-label="Additional clinician resources">
 				<p class="text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-brand">For clinicians</p>
 				<ul class="mt-4 space-y-1" role="list">
 					{clinicianLinks.map((link) => (
@@ -137,7 +138,7 @@ const socialIcons: Record<string, string> = {
 					</li>
 					<li class="flex items-start gap-2.5 text-sm leading-6 text-muted">
 						<MapPin className="mt-1 h-4 w-4 shrink-0 text-brand" aria-hidden="true" />
-						<span>Virtual evaluations serving Albuquerque, Santa Fe, and Las Cruces</span>
+						<span>New Mexico and Kentucky licensure; PSYPACT eligibility confirmed by location</span>
 					</li>
 				</ul>
 
@@ -152,7 +153,7 @@ const socialIcons: Record<string, string> = {
 
 		<div class="flex flex-col gap-3 pt-5 text-xs leading-5 text-muted sm:flex-row sm:items-center sm:justify-between">
 			<p>&copy; {year} Morningtide Consulting and Collective.</p>
-			<p>Self-pay practice · {credentials.availability}</p>
+			<p>New Mexico · Kentucky · PSYPACT options · {credentials.availability}</p>
 		</div>
 	</div>
 </footer>

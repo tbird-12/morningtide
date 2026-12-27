@@ -10,11 +10,11 @@ import { rates, credentials } from '../data';
 const evaluationTypes = [
 	{
 		title: 'ADHD Evaluations',
-		body: "For people who've always known something was different about how they focus, organize, or move through the world — and want a thoughtful answer, not a rushed screening.",
+		body: 'For adults and older teens who need a nuanced understanding of how attention, activation, organization, and executive functioning have shaped their life.',
 	},
 	{
 		title: 'Autism Evaluations',
-		body: 'For adults and older teens whose years of masking and adapting may have made an autistic presentation harder to recognize in brief encounters.',
+		body: 'For adults and older teens whose masking, adaptation, or prior conclusions may have obscured an autistic presentation.',
 	},
 	{
 		title: 'AuDHD Evaluations',
@@ -22,24 +22,25 @@ const evaluationTypes = [
 	},
 	{
 		title: 'Diagnostic Clarification',
-		body: "For prior diagnoses that never quite fit, incomplete explanations, or a clinical picture complicated by mood, attention, developmental, or medication-related factors.",
+		body: 'For prior diagnoses that remain incomplete, an explanation that does not quite fit, or a clinical picture shaped by mood, development, trauma, and medication context.',
 	},
 ];
 ---
 
 <Layout
-	title="Virtual ADHD & Autism Assessments Albuquerque NM | No Waitlist | Morningtide"
-	description="High-masking ADHD, autism & AuDHD evaluations in New Mexico — no waitlist, 7-day turnaround (paid in full), payment plans, superbills for OON PPO. Dr. Heather Cornett, Ph.D., 1,000+ evaluations, NM licensed."
+	title="Private ADHD & Autism Evaluations Albuquerque | Morningtide"
+	description={`Boutique ADHD, autism and AuDHD evaluations in Albuquerque, Santa Fe and Las Cruces. No waitlist, ${credentials.reportTurnaround} paid-in-full reports, ${credentials.twilightEvaluations} evaluations.`}
 	canonical="/albuquerque"
 >
 	<main id="main-content" class="page-main">
-		<section class="hero-shell mx-auto max-w-6xl space-y-6 px-4 sm:px-6 lg:px-10">
+		<section class="hero-shell mx-auto max-w-6xl space-y-6 px-4 sm:px-6 lg:px-10" aria-labelledby="albuquerque-hero-heading">
 			<FadeIn animate>
-				<p class="eyebrow">Albuquerque · Santa Fe · Las Cruces</p>
+				<p class="eyebrow">Albuquerque · Santa Fe · Las Cruces · New Mexico</p>
 			</FadeIn>
 			<AnimatedText
-				text="Virtual Psychological Evaluations in Albuquerque"
+				text="Boutique Psychological Evaluations in Albuquerque"
 				as="h1"
+				id="albuquerque-hero-heading"
 				split="word"
 				stagger={30}
 				delay={100}
@@ -48,12 +49,12 @@ const evaluationTypes = [
 			/>
 			<FadeIn delay={180} animate>
 				<p class="max-w-3xl text-xl font-medium leading-8 text-ink">
-					Albuquerque-first virtual care, with additional options for Santa Fe and Las Cruces.
+					Private, clinician-led evaluation for high-masking and complex neurodivergence.
 				</p>
 			</FadeIn>
 			<FadeIn delay={300} animate>
 				<p class="max-w-3xl text-lg leading-8 text-muted">
-					Dr. Cornett works virtually with adults physically located in New Mexico — including Albuquerque, Santa Fe, and Las Cruces — under her New Mexico psychologist license. She brings {credentials.assessmentExperience} and {credentials.twilightEvaluations} evaluations to this work, with a focus on high-masking neurodivergence and differential diagnosis. Payment plans available; paid-in-full clients receive their report in 7 business days.
+					Dr. Cornett offers virtual boutique psychological evaluation to adults and older teens physically located in New Mexico, including Albuquerque, Santa Fe, and Las Cruces. The work brings {credentials.assessmentExperience} and {credentials.twilightEvaluations} evaluations to high-masking neurodivergence, overlapping presentations, and complex differential diagnosis.
 				</p>
 			</FadeIn>
 			<FadeIn delay={420} animate>
@@ -66,14 +67,14 @@ const evaluationTypes = [
 			</FadeIn>
 		</section>
 
-		<section class="mx-auto mt-8 max-w-6xl px-4 sm:px-6 lg:px-10">
+		<section class="mx-auto mt-8 max-w-6xl px-4 sm:px-6 lg:px-10" aria-label="Albuquerque evaluation essentials">
 			<AtAGlance
 				title="Evaluation fit and next steps"
 				items={[
-					{ label: 'Paid in full', value: 'Report in 7 business days from last testing session. No expedite fees.' },
+					{ label: 'Paid in full', value: `Written report in ${credentials.reportTurnaround} from the last testing session. No expedite fees.` },
 					{ label: 'No waitlist', value: 'Most clients are seen within days of inquiring — not months.' },
-					{ label: 'Private pay only', value: `No insurance billing. No prior authorizations. Standard flat fee: $${rates.evaluation.standard.price.toLocaleString()}. Payment plans available.` },
-					{ label: 'NM clients only', value: `Clients must be physically located in New Mexico at the time of service (NM psychologist license). ${credentials.twilightEvaluations} evaluations, ${credentials.assessmentExperience}.` },
+					{ label: 'Private pay', value: `No insurance billing or prior authorizations. Focused evaluation fee: $${rates.evaluation.standard.price.toLocaleString()}; payment plans available.` },
+					{ label: 'New Mexico availability', value: `${credentials.nmServiceNote}. ${credentials.twilightEvaluations} evaluations inform the work.` },
 				]}
 			/>
 		</section>
@@ -95,7 +96,7 @@ const evaluationTypes = [
 
 		<section class="mx-auto mt-16 max-w-6xl px-4 sm:px-6 lg:px-10" aria-label="Evaluation process">
 			<ProcessSteps
-				eyebrow="A clear process"
+				eyebrow="A considered process"
 				title="From inquiry to feedback"
 				steps={[
 					{ title: 'Confirm location and fit', body: 'Share where you will be physically located, the age of the person being evaluated, and your main question. Please do not include clinical details.' },
@@ -106,22 +107,22 @@ const evaluationTypes = [
 			/>
 		</section>
 
-		<section class="mx-auto mt-10 max-w-6xl px-4 pb-16 sm:px-6 lg:px-10">
+		<section class="mx-auto mt-10 max-w-6xl px-4 pb-16 sm:px-6 lg:px-10" aria-label="Evaluate virtual assessment fit">
 			<FadeIn class="rounded-4xl border border-line-soft bg-section-tint p-8">
 				<p class="eyebrow">Virtual testing fit</p>
 				<p class="text-base leading-8 text-muted">
 					Virtual testing is generally best suited to late teens and adults. Referrals involving
-					younger children are reviewed individually. Evaluation slots are intentionally limited
-					to Mondays and Tuesdays so each case receives focused, clinician-led attention.
+					younger people are reviewed individually. Evaluation slots are intentionally limited
+					to Mondays and Tuesdays so the work remains focused, responsive, and directly clinician-led.
 				</p>
 				<p class="mt-4 text-sm leading-7 text-muted">
-					Standard evaluations are <strong class="text-ink">${rates.evaluation.standard.price.toLocaleString()} flat</strong>. More complex scope is billed at <strong class="text-ink">${rates.evaluation.complexHourlyRate.price}/hour</strong>. The expected scope is discussed before the evaluation begins.
+					Focused evaluations are <strong class="text-ink">${rates.evaluation.standard.price.toLocaleString()} flat</strong>. More complex scope is billed at <strong class="text-ink">${rates.evaluation.complexHourlyRate.price}/hour</strong>. The fee structure and expected scope are confirmed before testing begins.
 				</p>
 				<a
 					class="mt-6 inline-flex min-h-11 items-center rounded-full bg-accent px-6 py-3 text-sm font-semibold text-button-ink shadow-brand transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
 					href="/#contact"
 				>
-					Ask about evaluation fit
+					Discuss your Albuquerque-area evaluation
 				</a>
 			</FadeIn>
 		</section>

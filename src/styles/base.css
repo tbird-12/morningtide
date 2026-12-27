@@ -64,14 +64,16 @@ h1, h2, h3, h4 {
 }
 
 .page-title {
-    max-width: 14ch;
-    font-size: clamp(2.75rem, 7vw, 4.5rem);
+    max-width: 13ch;
+    font-size: clamp(2.8rem, 6.5vw, 5rem);
     line-height: 1.02;
+    text-wrap: balance;
 }
 
 .section-title {
-    font-size: clamp(2rem, 4vw, 3.25rem);
+    font-size: clamp(2rem, 4vw, 3.35rem);
     line-height: 1.08;
+    text-wrap: balance;
 }
 
 .content-title {
@@ -83,6 +85,7 @@ h1, h2, h3, h4 {
 .card-title {
     font-size: clamp(1.25rem, 2.2vw, 1.5rem);
     line-height: 1.25;
+    text-wrap: balance;
 }
 
 p {

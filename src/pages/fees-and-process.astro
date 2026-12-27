@@ -8,19 +8,20 @@ import { rates, paymentOptions, credentials } from '../data';
 ---
 
 <Layout
-	title="Evaluation Fees, Payment Plans & Turnaround | Morningtide"
-	description="Paid-in-full: report in 7 business days. Payment plans available (2–3 installments). Private pay, no insurance. Superbills for NM out-of-network PPO clients. No waitlist — start within days."
+	title="Evaluation Fees & Private-Pay Process | Morningtide"
+	description={`New Mexico psychological evaluation fees and payment plans. Boutique self-pay care, ${credentials.reportTurnaround} paid-in-full reports, and no waitlist.`}
 >
 	<main id="main-content" class="page-main">
 
 		<!-- ── HERO ── -->
-		<section class="hero-shell mx-auto max-w-6xl space-y-6 px-4 sm:px-6 lg:px-10">
+		<section class="hero-shell mx-auto max-w-6xl space-y-6 px-4 sm:px-6 lg:px-10" aria-labelledby="fees-hero-heading">
 			<FadeIn animate>
-				<p class="eyebrow">Fees and process</p>
+				<p class="eyebrow">New Mexico evaluation fees and process</p>
 			</FadeIn>
 			<AnimatedText
-				text="Evaluation Fees and What to Expect"
+				text="A Clear Investment in a Thoughtful Evaluation"
 				as="h1"
+				id="fees-hero-heading"
 				split="word"
 				stagger={30}
 				delay={100}
@@ -29,24 +30,24 @@ import { rates, paymentOptions, credentials } from '../data';
 			/>
 			<FadeIn delay={180} animate>
 				<p class="max-w-3xl text-xl font-medium leading-8 text-ink">
-					Transparent pricing and a self-pay administrative process.
+					Transparent scope, direct access, and a report designed to be useful.
 				</p>
 			</FadeIn>
 			<FadeIn delay={300} animate>
 				<p class="max-w-3xl text-lg leading-8 text-muted">
-					Morningtide is a self-pay practice. There is no insurance billing, no prior authorizations, and no scope shaped by what a payer will reimburse. The fee conversation is straightforward: here's what most evaluations cost, here's what it includes, and here's what happens if your situation calls for something more extensive.
+					Morningtide offers boutique, self-pay psychological evaluation for clients physically located in New Mexico. There is no insurance billing, prior authorization, or payer-defined scope; fit, fee structure, timing, and deliverables are agreed in advance.
 				</p>
 			</FadeIn>
 		</section>
 
-		<section class="mx-auto mt-8 max-w-6xl px-4 sm:px-6 lg:px-10">
+		<section class="mx-auto mt-8 max-w-6xl px-4 sm:px-6 lg:px-10" aria-label="Fees and turnaround at a glance">
 			<AtAGlance
 				title="Transparent availability, payment, and turnaround"
 				items={[
-					{ label: 'Availability', value: 'No waitlist — most clients start within days. Limited Monday and Tuesday slots.' },
-					{ label: 'Paid in full', value: `${paymentOptions.paidInFull.turnaroundDays} business days from final session to written report. No expedite fees.` },
+					{ label: 'Paid in full', value: `${credentials.reportTurnaround} from final session to written report. No expedite fees.` },
+					{ label: 'No waitlist', value: 'Most clients start within days, with limited Monday and Tuesday availability.' },
 					{ label: 'Payment plan', value: `${paymentOptions.paymentPlan.installments}, typically every ${paymentOptions.paymentPlan.intervalWeeks} weeks. ${paymentOptions.paymentPlan.turnaroundNote}` },
-					{ label: 'Insurance', value: 'Private pay only. Out-of-network PPO clients in New Mexico may submit a superbill for potential reimbursement.' },
+					{ label: 'Insurance', value: 'Private pay only. Eligible out-of-network PPO clients may submit a superbill for potential reimbursement.' },
 				]}
 			/>
 		</section>
@@ -68,18 +69,18 @@ import { rates, paymentOptions, credentials } from '../data';
 		<section class="mx-auto mt-14 max-w-6xl px-4 sm:px-6 lg:px-10" aria-labelledby="fees-heading">
 			<FadeIn>
 				<p class="eyebrow">What it costs</p>
-				<h2 id="fees-heading" class="section-title text-ink">Two fee structures, clearly explained</h2>
+				<h2 id="fees-heading" class="section-title text-ink">A precise structure for the complexity of the work</h2>
 			</FadeIn>
 			<div class="mt-8 grid gap-6 lg:grid-cols-2">
 				<FadeIn class="premium-card rounded-4xl p-8">
-					<p class="text-xs font-semibold uppercase tracking-[0.28em] text-brand">Standard evaluations</p>
+					<p class="text-xs font-semibold uppercase tracking-[0.28em] text-brand">Focused evaluation</p>
 					<p class="mt-4 text-5xl font-black text-ink">${rates.evaluation.standard.price.toLocaleString()}</p>
 					<p class="mt-2 text-sm font-semibold text-muted">flat fee</p>
 					<p class="mt-5 text-sm leading-7 text-muted">
-						Most evaluations — ADHD, autism, AuDHD, and focused diagnostic clarification — are covered at this rate. The flat fee means the scope doesn't get cut short because time is running out.
+						Most ADHD, autism, AuDHD, and focused diagnostic clarification evaluations are covered at this rate. The referral question guides the battery rather than a fixed package.
 					</p>
 					<p class="mt-4 text-sm leading-7 text-muted">
-						Includes the full evaluation battery, report writing, and a feedback session to review findings together.
+						The fee includes intake, tailored testing, records review, report preparation, and a dedicated feedback session.
 					</p>
 				</FadeIn>
 
@@ -88,10 +89,10 @@ import { rates, paymentOptions, credentials } from '../data';
 					<p class="mt-4 text-5xl font-black text-ink">${rates.evaluation.complexHourlyRate.price}<span class="text-2xl text-muted">/hour</span></p>
 					<p class="mt-2 text-sm font-semibold text-muted">billed hourly</p>
 					<p class="mt-5 text-sm leading-7 text-muted">
-						When a case requires more time — multiple overlapping diagnostic questions, extensive history, or integration of prior records — the hourly rate applies. You'll know before the evaluation begins whether your situation falls into this category.
+						When multiple diagnostic questions, extensive records, collateral information, or extended testing require more time, the hourly rate applies. The expected structure is clarified before the evaluation begins.
 					</p>
 					<p class="mt-4 text-sm leading-7 text-muted">
-						There are no surprise charges. If the scope expands during the process, that conversation happens first.
+						If the scope changes, that conversation happens before additional work is billed.
 					</p>
 				</FadeIn>
 			</div>
@@ -111,7 +112,7 @@ import { rates, paymentOptions, credentials } from '../data';
 		<section class="mx-auto mt-14 max-w-6xl px-4 sm:px-6 lg:px-10" aria-labelledby="payment-paths-heading">
 			<FadeIn>
 				<p class="eyebrow">How payment works</p>
-				<h2 id="payment-paths-heading" class="section-title text-ink">Two clear payment paths</h2>
+				<h2 id="payment-paths-heading" class="section-title text-ink">Two considered payment paths</h2>
 				<p class="mt-4 max-w-2xl text-base leading-8 text-muted">
 					Choose the path that works for your situation. Both include the full evaluation, written report, and feedback session — the difference is timing.
 				</p>
@@ -119,13 +120,13 @@ import { rates, paymentOptions, credentials } from '../data';
 			<div class="mt-8 grid gap-6 lg:grid-cols-2">
 				<FadeIn class="premium-card rounded-4xl p-8">
 					<p class="text-xs font-semibold uppercase tracking-[0.28em] text-brand">Paid in full</p>
-					<p class="mt-4 text-3xl font-black text-ink">7 business days</p>
+					<p class="mt-4 text-3xl font-black text-ink">{credentials.reportTurnaround}</p>
 					<p class="mt-2 text-sm font-semibold text-muted">from final testing session to written report</p>
 					<p class="mt-5 text-sm leading-7 text-muted">
-						Pay the full fee before testing begins and your report is delivered within 7 business days of your final session. No expedite fees, this is simply the standard timeline for paid-in-full clients.
+						Pay the full fee before testing begins and your report is delivered within {credentials.reportTurnaround} of your final session. There is no expedite fee; this is the standard paid-in-full timeline.
 					</p>
 					<ul class="mt-5 space-y-2 text-sm leading-7 text-muted">
-						<li class="flex items-start gap-2"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true"></span><span>Fastest turnaround available</span></li>
+						<li class="flex items-start gap-2"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true"></span><span>Written report within {credentials.reportTurnaround}</span></li>
 						<li class="flex items-start gap-2"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true"></span><span>Payment charged 24 hours before testing date</span></li>
 						<li class="flex items-start gap-2"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true"></span><span>Feedback session and report delivered after testing is complete</span></li>
 					</ul>
@@ -152,7 +153,7 @@ import { rates, paymentOptions, credentials } from '../data';
 			<FadeIn>
 				<div class="premium-card rounded-4xl p-8 lg:p-10">
 					<p class="eyebrow">What's included</p>
-					<h2 id="included-heading" class="content-title text-ink">Every evaluation covers the full picture</h2>
+					<h2 id="included-heading" class="content-title text-ink">A complete evaluation, from question to formulation</h2>
 					<div class="mt-7 grid gap-5 sm:grid-cols-2">
 						<div>
 							<p class="text-sm font-semibold text-ink">An initial intake conversation</p>
@@ -195,7 +196,7 @@ import { rates, paymentOptions, credentials } from '../data';
 						determined by accepted assessment practice and the referral question, not by the payment model.
 					</p>
 					<p class="mt-4 text-base leading-8 text-muted">
-						<strong class="font-semibold text-ink">New Mexico clients with out-of-network PPO benefits</strong> may be able to recover a portion of the cost through their insurance carrier. A superbill — a detailed itemized receipt with procedure and diagnosis codes — can be provided on request to submit for out-of-network reimbursement. Reimbursement is not guaranteed and depends entirely on your specific plan's out-of-network benefits. This option is only available to clients in New Mexico under Dr. Cornett's New Mexico psychologist license.
+						<strong class="font-semibold text-ink">Clients with eligible out-of-network PPO benefits</strong> may be able to recover a portion of the cost through their insurance carrier. A superbill with procedure and diagnosis codes can be provided on request for out-of-network submission. Reimbursement is never guaranteed and depends entirely on the plan’s benefits.
 					</p>
 				</div>
 			</FadeIn>
@@ -206,23 +207,23 @@ import { rates, paymentOptions, credentials } from '../data';
 			<FadeIn>
 				<div class="premium-card rounded-4xl p-8 lg:p-10">
 					<p class="eyebrow">Your investment, clearly stated</p>
-					<h2 id="investment-heading" class="content-title text-ink">What you're getting — and what it costs</h2>
+					<h2 id="investment-heading" class="content-title text-ink">The investment behind a complete formulation</h2>
 					<div class="mt-7 grid gap-5 sm:grid-cols-2">
 						<div>
 							<p class="text-sm font-semibold text-ink">Availability</p>
-							<p class="mt-2 text-sm leading-7 text-muted">No waitlist — most clients are seen within days of inquiring. Limited Monday and Tuesday slots to ensure focused, clinician-led attention on every case.</p>
+							<p class="mt-2 text-sm leading-7 text-muted">No waitlist—most New Mexico clients are seen within days. Limited Monday and Tuesday slots preserve focused, clinician-led attention.</p>
 						</div>
 						<div>
 							<p class="text-sm font-semibold text-ink">Payment options</p>
-							<p class="mt-2 text-sm leading-7 text-muted">Pay in full for the fastest 7-business-day turnaround, or choose a 2–3 payment installment plan (typically every two weeks). No deposit required upfront on a plan.</p>
+							<p class="mt-2 text-sm leading-7 text-muted">Pay in full for the {credentials.reportTurnaround} turnaround, or choose a 2–3 payment installment plan (typically every two weeks). No deposit is required upfront on a plan.</p>
 						</div>
 						<div>
 							<p class="text-sm font-semibold text-ink">Insurance and superbills</p>
-							<p class="mt-2 text-sm leading-7 text-muted">Private pay only. New Mexico clients with out-of-network PPO benefits may request a superbill for potential partial reimbursement. Reimbursement is never guaranteed.</p>
+							<p class="mt-2 text-sm leading-7 text-muted">Private pay only. Eligible out-of-network PPO clients may request a superbill for potential partial reimbursement. Reimbursement is never guaranteed.</p>
 						</div>
 						<div>
 							<p class="text-sm font-semibold text-ink">Clinical depth</p>
-							<p class="mt-2 text-sm leading-7 text-muted">{credentials.twilightEvaluations} evaluations and {credentials.assessmentExperience} of experience — including complex, multi-diagnosis cases across the country. The kind of experience other practices charge expedite fees to approximate.</p>
+							<p class="mt-2 text-sm leading-7 text-muted">{credentials.twilightEvaluations} evaluations and {credentials.assessmentExperience} of experience inform each formulation, including cases with overlapping diagnoses and prior misdiagnosis.</p>
 						</div>
 					</div>
 				</div>
@@ -230,13 +231,13 @@ import { rates, paymentOptions, credentials } from '../data';
 		</section>
 
 		<!-- ── CTA ── -->
-		<section class="mx-auto mt-10 max-w-6xl px-4 pb-16 sm:px-6 lg:px-10">
+		<section class="mx-auto mt-10 max-w-6xl px-4 pb-16 sm:px-6 lg:px-10" aria-label="Begin an evaluation inquiry">
 			<FadeIn>
 				<a
 					class="inline-flex min-h-11 items-center rounded-full bg-accent px-6 py-3 text-sm font-semibold text-button-ink shadow-brand transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
 					href="/#contact"
 				>
-					Request an evaluation
+					Begin a private evaluation inquiry
 				</a>
 			</FadeIn>
 		</section>

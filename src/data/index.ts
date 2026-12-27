@@ -5,6 +5,7 @@
 
 export { rates, paymentOptions, type Rates, type PaymentOptions } from './rates';
 export { credentials } from './credentials';
+export { brand } from './brand';
 export {
 	socialMedia,
 	contactInfo,

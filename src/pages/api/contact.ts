@@ -16,7 +16,8 @@ const INQUIRY_LABELS: Record<string, string> = {
 
 const EVALUATION_STATE_LABELS: Record<string, string> = {
 	'new-mexico': 'New Mexico (e.g., Albuquerque, Santa Fe)',
-	psypact: 'Another PSYPACT participating state',
+	kentucky: 'Kentucky',
+	psypact: 'A PSYPACT participating state',
 	other: 'Other State (Not PSYPACT)',
 };
 

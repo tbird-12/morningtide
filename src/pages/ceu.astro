@@ -2,23 +2,24 @@
 import Layout from '../layouts/Layout.astro';
 import FadeIn from '../components/FadeIn.astro';
 import AnimatedText from '../components/AnimatedText.astro';
-import AtAGlance from '../components/AtAGlance.astro';
+import { credentials } from '../data';
 ---
 
 <Layout
-	title="Continuing Education for Mental Health Clinicians | CEUs | Morningtide"
-	description="CEU workshops and training for psychologists, therapists, and counselors from Morningtide — focused on high-masking neurodivergence, complex differential diagnosis, and real case complexity."
+	title="Advanced Neurodivergence Training | Morningtide CEUs"
+	description="Focused CEU training for mental health clinicians on high-masking neurodivergence, complex differential diagnosis, medication-aware assessment and case formulation."
 >
 	<main id="main-content" class="page-main">
 
 		<!-- ── HERO ── -->
-		<section class="hero-shell mx-auto max-w-6xl space-y-6 px-4 sm:px-6 lg:px-10">
+		<section class="hero-shell mx-auto max-w-6xl space-y-6 px-4 sm:px-6 lg:px-10" aria-labelledby="ceu-hero-heading">
 			<FadeIn animate>
-				<p class="eyebrow">Continuing education</p>
+				<p class="eyebrow">Advanced clinician education · The Morningtide Collective</p>
 			</FadeIn>
 			<AnimatedText
-				text="Continuing Education for Mental Health Clinicians"
+				text="Advanced Training for Complex Clinical Practice"
 				as="h1"
+				id="ceu-hero-heading"
 				split="word"
 				stagger={30}
 				delay={100}
@@ -27,29 +28,31 @@ import AtAGlance from '../components/AtAGlance.astro';
 			/>
 			<FadeIn delay={180} animate>
 				<p class="max-w-3xl text-xl font-medium leading-8 text-ink">
-					Workshops built around the cases that actually challenge you.
+					Advanced clinical reasoning for presentations that exceed a basic diagnostic framework.
 				</p>
 			</FadeIn>
 			<FadeIn delay={300} animate>
 				<p class="max-w-3xl text-lg leading-8 text-muted">
-					CEU offerings through Morningtide are grounded in 8+ years of
+					Morningtide’s clinician education is grounded in {credentials.assessmentExperience} of
 					psychological evaluation experience, high-masking neurodivergence, complex differential
 					diagnosis, assessment supervision, and the overlap between neurodevelopmental and
-					psychiatric presentations.
+					psychiatric presentations. Programs are informed by Dr. Cornett’s New Mexico clinical
+					and graduate training.
 				</p>
 			</FadeIn>
 		</section>
 
-		<section class="mx-auto mt-8 max-w-6xl px-4 sm:px-6 lg:px-10">
-			<AtAGlance
-				title="Before requesting a training"
-				items={[
-					{ label: 'Audience', value: 'Psychologists, therapists, counselors, and mental health teams.' },
-					{ label: 'Format', value: 'Custom live virtual or practice-specific training, based on inquiry.' },
-					{ label: 'CE details', value: 'Hours and approval details are published per offering before registration.' },
-					{ label: 'Include in inquiry', value: 'Format, audience, desired topics, and learning goals.' },
-				]}
-			/>
+		<section class="mx-auto mt-8 max-w-6xl px-4 sm:px-6 lg:px-10" aria-label="Training format and audience">
+			<aside class="rounded-4xl border border-line-soft bg-section-tint p-6 sm:p-8">
+				<p class="eyebrow">Before requesting a training</p>
+				<h2 class="content-title">A tailored program, clearly scoped in advance</h2>
+				<dl class="mt-6 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
+					<div class="border-t border-line pt-4"><dt class="text-xs font-semibold uppercase tracking-[0.16em] text-brand">Audience</dt><dd class="mt-2 text-sm leading-6 text-ink">Psychologists, therapists, counselors, and mental health teams.</dd></div>
+					<div class="border-t border-line pt-4"><dt class="text-xs font-semibold uppercase tracking-[0.16em] text-brand">Format</dt><dd class="mt-2 text-sm leading-6 text-ink">Live virtual or practice-specific training, based on inquiry.</dd></div>
+					<div class="border-t border-line pt-4"><dt class="text-xs font-semibold uppercase tracking-[0.16em] text-brand">CE details</dt><dd class="mt-2 text-sm leading-6 text-ink">Hours and approval details are published before registration.</dd></div>
+					<div class="border-t border-line pt-4"><dt class="text-xs font-semibold uppercase tracking-[0.16em] text-brand">Inquiry</dt><dd class="mt-2 text-sm leading-6 text-ink">Share the format, audience, focus, and desired learning outcomes.</dd></div>
+				</dl>
+			</aside>
 		</section>
 
 		<!-- ── OFFERINGS ── -->
@@ -88,19 +91,19 @@ import AtAGlance from '../components/AtAGlance.astro';
 			<FadeIn>
 				<div class="premium-card rounded-4xl p-8 lg:p-10">
 					<p class="eyebrow">Who attends</p>
-					<h2 id="ceu-audience-heading" class="content-title text-ink">For clinicians who work with the cases that resist easy answers</h2>
+						<h2 id="ceu-audience-heading" class="content-title text-ink">For clinicians seeking depth they can apply to real cases</h2>
 					<p class="mt-5 text-base leading-8 text-muted">
-						These trainings are designed for psychologists, therapists, counselors, and other mental health professionals who want to do better work with neurodivergent clients — particularly those whose presentations have been missed, minimized, or misunderstood by standard frameworks.
+						These trainings are designed for psychologists, therapists, counselors, and mental health teams who want more precise reasoning with neurodivergent clients—particularly when masking, overlap, medication context, or prior conclusions complicate the formulation.
 					</p>
 					<p class="mt-4 text-base leading-8 text-muted">
-						Group rates and custom workshop arrangements are available for practices, agencies, and training programs. If you're interested in bringing a training to your team, reach out with a brief description of your clinical setting and what you're hoping to learn.
+						Practice-specific workshops and group programs are scoped around your team, clinical setting, and learning objectives. A written proposal is prepared before scheduling.
 					</p>
 				</div>
 			</FadeIn>
 		</section>
 
 		<!-- ── CTA ── -->
-		<section class="mx-auto mt-10 max-w-6xl px-4 pb-16 sm:px-6 lg:px-10">
+		<section class="mx-auto mt-10 max-w-6xl px-4 pb-16 sm:px-6 lg:px-10" aria-label="Request clinician training">
 			<FadeIn>
 				<div class="rounded-4xl border border-line-soft bg-section-tint p-8 space-y-4">
 					<p class="eyebrow">Interested?</p>
@@ -111,7 +114,7 @@ import AtAGlance from '../components/AtAGlance.astro';
 						class="inline-flex min-h-11 items-center rounded-full bg-accent px-6 py-3 text-sm font-semibold text-button-ink shadow-brand transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
 						href="/#contact"
 					>
-						Discuss a CEU training
+						Request a tailored training proposal
 					</a>
 				</div>
 			</FadeIn>

@@ -9,10 +9,10 @@ interface NavItem {
 }
 
 const navigation: NavItem[] = [
-	{ label: 'Evaluations', href: '/albuquerque' },
-	{ label: 'Areas of Focus', href: '/specialties' },
+	{ label: 'Evaluations', href: '/specialties' },
 	{ label: 'Fees & Process', href: '/fees-and-process' },
-	{ label: 'Clinician Consultation', href: '/clinician-consultation' },
+	{ label: 'About Dr. Cornett', href: '/about' },
+	{ label: 'For Clinicians', href: '/clinician-consultation' },
 ];
 
 const isActivePath = (currentPath: string, href: string) =>
@@ -179,7 +179,12 @@ export default function Header({ currentPath }: { currentPath: string }) {
 								fetchPriority="high"
 							/>
 						</figure>
-						<span className="text-sm font-black uppercase tracking-[0.18em] text-ink">Morningtide</span>
+						<span className="text-sm font-black uppercase tracking-[0.18em] text-ink">
+							Morningtide
+							<span className="mt-0.5 block text-[0.55rem] font-semibold tracking-[0.16em] text-muted">
+								Neurodivergent Evaluations
+							</span>
+						</span>
 					</a>
 
 					{/* Nav links + CTA */}

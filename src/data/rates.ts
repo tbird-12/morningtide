@@ -51,7 +51,7 @@ export const paymentOptions = {
 	paidInFull: {
 		label: 'Paid in Full',
 		turnaroundDays: 7,
-		description: 'Fastest turnaround — 7 business days from final testing session. No expedite fees. This is the standard timeline for clients who pay in full.',
+		description: 'Written report within 7 business days of the final testing session. No expedite fee; this is the standard timeline for paid-in-full clients.',
 	},
 	paymentPlan: {
 		label: 'Payment Plan',

@@ -7,19 +7,20 @@ import { credentials } from '../data';
 ---
 
 <Layout
-	title="Dr. Heather Cornett, Ph.D. | Licensed Psychologist NM & KY | Morningtide"
-	description="Dr. Heather Cornett — 8+ years, 1,000+ evaluations, licensed in NM and KY with PSYPACT credentials. Specialist in high-masking ADHD, autism, and AuDHD for adults and older teens. Reports in 7 business days."
+	title="Dr. Heather Cornett, New Mexico Psychologist | Morningtide"
+	description={`Meet New Mexico psychologist Dr. Heather Cornett, a specialist in high-masking ADHD, autism and AuDHD. ${credentials.assessmentExperience}, ${credentials.twilightEvaluations} evaluations.`}
 >
 	<main id="main-content" class="page-main">
 
 		<!-- ── HERO ── -->
-		<section class="hero-shell mx-auto max-w-6xl space-y-6 px-4 sm:px-6 lg:px-10">
+		<section class="hero-shell mx-auto max-w-6xl space-y-6 px-4 sm:px-6 lg:px-10" aria-labelledby="about-hero-heading">
 			<FadeIn animate>
-				<p class="eyebrow">Licensed Psychologist · NM &amp; KY · PSYPACT</p>
+				<p class="eyebrow">New Mexico psychologist · NM &amp; KY · PSYPACT</p>
 			</FadeIn>
 			<AnimatedText
-				text="Dr. Heather Cornett, Ph.D."
+				text="Clinical depth, delivered with care"
 				as="h1"
+				id="about-hero-heading"
 				split="word"
 				stagger={30}
 				delay={100}
@@ -28,24 +29,27 @@ import { credentials } from '../data';
 			/>
 			<FadeIn delay={180} animate>
 				<p class="max-w-3xl text-xl font-medium leading-8 text-ink">
-					Founder of Morningtide. 8+ years · 1,000+ evaluations · 7-business-day report turnaround.
+					Dr. Heather Cornett, Ph.D. · Founder of Morningtide · {credentials.assessmentExperience} · {credentials.twilightEvaluations} evaluations
 				</p>
 			</FadeIn>
 			<FadeIn delay={300} animate>
 				<p class="max-w-3xl text-lg leading-8 text-muted">
-					Dr. Cornett specializes in psychological evaluations for high-masking adults and older teens — the presentations that have been missed, minimized, or misunderstood elsewhere. She is licensed in New Mexico and Kentucky, holds PSYPACT credentials for interstate telepsychology, and is completing an M.S. in Clinical Psychopharmacology at NMSU (expected 2027).
+					Dr. Cornett leads Morningtide’s boutique psychological evaluation practice from New Mexico, specializing in high-masking adults and older teens with ADHD, autism, AuDHD, PDA-informed concerns, or layered diagnostic questions. She is licensed in New Mexico and Kentucky and holds PSYPACT credentials for eligible interstate telepsychology.
+				</p>
+				<p class="mt-4 max-w-3xl text-lg leading-8 text-muted">
+					Her M.S. in Clinical Psychopharmacology at New Mexico State University (in progress, expected 2027) adds medication context to the assessment process.
 				</p>
 			</FadeIn>
 		</section>
 
-		<section class="mx-auto mt-8 max-w-6xl px-4 sm:px-6 lg:px-10">
+		<section class="mx-auto mt-8 max-w-6xl px-4 sm:px-6 lg:px-10" aria-label="Clinical credentials at a glance">
 			<AtAGlance
 				eyebrow="Clinical snapshot"
 				title="Who you will work with and what guides the evaluation"
 				items={[
 					{ label: 'Report turnaround', value: `${credentials.reportTurnaround} from last testing session to written report.` },
 					{ label: 'No waitlist', value: 'Most clients are seen within days of inquiring — not months.' },
-					{ label: 'Assessment depth', value: `${credentials.assessmentExperience} in evaluations, with ${credentials.twilightEvaluations} conducted across nation.` },
+					{ label: 'Assessment depth', value: `${credentials.assessmentExperience} in assessment, with ${credentials.twilightEvaluations} evaluations conducted through Morningtide and Twilight Psychology.` },
 					{ label: 'Licensure', value: 'Licensed in New Mexico and Kentucky; PSYPACT credentials for interstate telepsychology.' },
 				]}
 			/>
@@ -57,27 +61,21 @@ import { credentials } from '../data';
 
 				<FadeIn class="premium-card rounded-4xl p-8">
 					<p class="eyebrow">Clinical approach</p>
-					<h2 id="bio-heading" class="content-title text-ink">Training built for the complex end of the clinical spectrum</h2>
+					<h2 id="bio-heading" class="content-title text-ink">Specialist training, applied with discernment</h2>
 					<p class="mt-5 text-base leading-8 text-muted">
-						Dr. Cornett has {credentials.assessmentExperience} of experience in psychological evaluation, with a particular strength in high-masking neurodivergent presentations. Her work is shaped by graduate, doctoral, and post-doctoral training, along with ongoing M.S. studies in clinical psychopharmacology. That program deepens her understanding of neurodivergent pharmacotherapy and how medications can affect cognition, mood, behavior, symptom presentation, and test performance.
+						Dr. Cornett has {credentials.assessmentExperience} of psychological evaluation experience, with a particular strength in high-masking neurodivergent presentations. Her graduate, doctoral, postdoctoral, and clinical psychopharmacology training informs both test selection and interpretation.
 					</p>
 					<p class="mt-4 text-base leading-8 text-muted">
-						She maintains a Kentucky group practice where she conducted more than 1,000 evaluations over {credentials.assessmentExperience}. Dr. Cornett has also supervised eight clinicians in
-						assessment work.
+						Through Morningtide and <a class="font-semibold text-accent-text underline underline-offset-4" href={credentials.twilightPsychology.url}>Twilight Psychology</a>, her Kentucky group practice, she has conducted {credentials.twilightEvaluations} evaluations and supervised {credentials.cliniciansSupervised} assessment clinicians.
 					</p>
 					<p class="mt-4 text-base leading-8 text-muted">
-						She spent three years as an assistant professor, teaching assessment and psychopathology to graduate and postdoctoral students, before transitioning to full-time clinical practice. That background shows in the care she brings to evaluation methodology and to the way she communicates findings.
+						She also spent three years as an assistant professor teaching assessment and psychopathology to graduate and postdoctoral students. That academic background shapes the rigor of her methodology and the clarity of her reports.
 					</p>
 					<p class="mt-4 text-base leading-8 text-muted">
-						Her particular strength is differential diagnosis when ADHD, autism, AuDHD, mood,
-						trauma, developmental concerns, severe mental illness, medication effects, and
-						other overlapping factors complicate the picture. She considers how the pharmacological
-						effects of controlled substances or other medications may interfere with psychological
-						or physiological functioning during testing and in differential diagnosis. Her rare,
-						PDA-informed approach also considers demand avoidance, autonomy needs, masking,
-						shutdown, burnout, and cumulative testing stress. PDA is considered as a neurodevelopmental
-						profile rather than a standalone DSM-5 diagnosis. When you work with Morningtide,
-						you work with Dr. Cornett directly from inquiry through feedback.
+						Her work is especially useful when ADHD, autism, AuDHD, mood, trauma, developmental factors, severe mental illness, or medication effects overlap. She considers both the person’s history and how those factors may influence performance during testing.
+					</p>
+					<p class="mt-4 text-base leading-8 text-muted">
+						A PDA-informed approach also supports careful attention to demand sensitivity, autonomy, masking, shutdown, burnout, and testing pressure. PDA is considered as a neurodevelopmental profile, not a standalone DSM-5 diagnosis. Clients work directly with Dr. Cornett from inquiry through feedback.
 					</p>
 				</FadeIn>
 
@@ -85,21 +83,21 @@ import { credentials } from '../data';
 					<FadeIn class="premium-card rounded-4xl p-8">
 						<p class="eyebrow">Education & training</p>
 						<ul class="mt-4 space-y-3 text-sm leading-7 text-muted">
-							<li class="flex gap-3"><span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand"></span><span>Ph.D. in Counseling Psychology, Texas Woman's University</span></li>
-							<li class="flex gap-3"><span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand"></span><span>M.S. in Counseling Psychology, University of Kentucky</span></li>
-							<li class="flex gap-3"><span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand"></span><span>Post-doctoral training, Wichita Collaborative</span></li>
-							<li class="flex gap-3"><span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand"></span><span>M.S. in Clinical Psychopharmacology, New Mexico State University, Las Cruces (expected 2027)</span></li>
-							<li class="flex gap-3"><span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand"></span><span>Former assistant professor of assessment and psychopathology</span></li>
-							<li class="flex gap-3"><span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand"></span><span>Clinical supervision of 8+ assessment clinicians</span></li>
+							<li class="flex gap-3"><span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand" aria-hidden="true"></span><span>Ph.D. in Counseling Psychology, Texas Woman's University</span></li>
+							<li class="flex gap-3"><span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand" aria-hidden="true"></span><span>M.S. in Counseling Psychology, University of Kentucky</span></li>
+							<li class="flex gap-3"><span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand" aria-hidden="true"></span><span>Post-doctoral training, Wichita Collaborative</span></li>
+							<li class="flex gap-3"><span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand" aria-hidden="true"></span><span>M.S. in Clinical Psychopharmacology, New Mexico State University, Las Cruces (expected 2027)</span></li>
+							<li class="flex gap-3"><span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand" aria-hidden="true"></span><span>Former assistant professor of assessment and psychopathology</span></li>
+							<li class="flex gap-3"><span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand" aria-hidden="true"></span><span>Clinical supervision of {credentials.cliniciansSupervised} assessment clinicians</span></li>
 						</ul>
 					</FadeIn>
 
 					<FadeIn class="premium-card rounded-4xl p-8">
 						<p class="eyebrow">Licensure</p>
 						<ul class="mt-4 space-y-3 text-sm leading-7 text-muted">
-							<li class="flex gap-3"><span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand"></span><span>Licensed Psychologist — New Mexico</span></li>
-							<li class="flex gap-3"><span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand"></span><span>Licensed Psychologist — Kentucky</span></li>
-							<li class="flex gap-3"><span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand"></span><span>PSYPACT — telepsychology in participating states</span></li>
+							<li class="flex gap-3"><span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand" aria-hidden="true"></span><span>Licensed Psychologist — New Mexico</span></li>
+							<li class="flex gap-3"><span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand" aria-hidden="true"></span><span>Licensed Psychologist — Kentucky</span></li>
+							<li class="flex gap-3"><span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand" aria-hidden="true"></span><span>PSYPACT — telepsychology in participating states</span></li>
 						</ul>
 					</FadeIn>
 				</div>
@@ -113,20 +111,20 @@ import { credentials } from '../data';
 					<p class="eyebrow">Outside the office</p>
 					<h2 id="personal-heading" class="content-title text-ink">A human note</h2>
 					<p class="mt-4 text-base leading-8 text-muted">
-						When she's not working, Dr. Cornett is probably watching a true crime documentary, playing video games, or being followed around by a large orange tabby cat who has strong opinions about when the workday should end. She is a committed LGBTQ+ and BIPOC ally, and that shows in how she conducts evaluations and writes reports.
+						Outside the office, Dr. Cornett is likely watching a true crime documentary, playing video games, or negotiating deadlines with a large orange tabby cat. Her practice is grounded in respect for LGBTQ+ and BIPOC clients, neurodivergent people, and the complexity each person brings to an evaluation.
 					</p>
 				</div>
 			</FadeIn>
 		</section>
 
 		<!-- ── CTA ── -->
-		<section class="mx-auto mt-10 max-w-6xl px-4 pb-16 sm:px-6 lg:px-10">
+		<section class="mx-auto mt-10 max-w-6xl px-4 pb-16 sm:px-6 lg:px-10" aria-label="Begin an evaluation inquiry">
 			<FadeIn>
 				<a
 					class="inline-flex min-h-11 items-center rounded-full bg-accent px-6 py-3 text-sm font-semibold text-button-ink shadow-brand transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
 					href="/#contact"
 				>
-					Request an evaluation
+					Begin a private evaluation inquiry
 				</a>
 			</FadeIn>
 		</section>

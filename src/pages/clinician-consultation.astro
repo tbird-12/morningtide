@@ -2,24 +2,24 @@
 import Layout from '../layouts/Layout.astro';
 import FadeIn from '../components/FadeIn.astro';
 import AnimatedText from '../components/AnimatedText.astro';
-import AtAGlance from '../components/AtAGlance.astro';
 import { rates, credentials } from '../data';
 ---
 
 <Layout
-	title="Clinician Case Consultation | The Collective | Morningtide"
-	description="The Collective is Dr. Heather Cornett's peer consultation service for mental health clinicians — expert case support across high-masking neurodivergence, developmental disabilities, and SPMI presentations."
+	title="Complex Case Consultation for Clinicians | Morningtide"
+	description="Boutique peer consultation with Dr. Heather Cornett for high-masking neurodivergence, complex differential diagnosis, test interpretation, and SPMI."
 >
 	<main id="main-content" class="page-main">
 
 		<!-- ── HERO ── -->
-		<section class="hero-shell mx-auto max-w-6xl space-y-6 px-4 sm:px-6 lg:px-10">
+		<section class="hero-shell mx-auto max-w-6xl space-y-6 px-4 sm:px-6 lg:px-10" aria-labelledby="consultation-hero-heading">
 			<FadeIn animate>
-				<p class="eyebrow">The Collective</p>
+				<p class="eyebrow">The Collective · Expert clinician consultation</p>
 			</FadeIn>
 			<AnimatedText
-				text="Clinician Case Consultation"
+				text="An Expert Clinical Perspective for Complex Cases"
 				as="h1"
+				id="consultation-hero-heading"
 				split="word"
 				stagger={30}
 				delay={100}
@@ -28,30 +28,42 @@ import { rates, credentials } from '../data';
 			/>
 			<FadeIn delay={180} animate>
 				<p class="max-w-3xl text-xl font-medium leading-8 text-ink">
-					Expert support for the cases that resist easy formulation.
+					Focused consultation for the case that merits a more exact formulation.
 				</p>
 			</FadeIn>
 			<FadeIn delay={300} animate>
 				<p class="max-w-3xl text-lg leading-8 text-muted">
-					You're a clinician. You have a case sitting on your desk that doesn't quite fit —
-					the history is layered, the presentation is subtle, the standard frameworks aren't
-					giving you enough traction. Dr. Cornett brings {credentials.assessmentExperience} of
-					assessment experience and a clinical focus on high-masking neurodivergence and
-					overlapping comorbidities.
+					When the history is layered and the presentation remains clinically ambiguous,
+					Dr. Cornett offers a senior assessment perspective grounded in {credentials.assessmentExperience} of
+					assessment experience, {credentials.twilightEvaluations} evaluations, and a clinical
+					focus on high-masking neurodivergence, medication context, and overlapping presentations.
 				</p>
 			</FadeIn>
 		</section>
 
-		<section class="mx-auto mt-8 max-w-6xl px-4 sm:px-6 lg:px-10">
-			<AtAGlance
-				title="Is consultation the right next step?"
-				items={[
-					{ label: 'Clinical depth', value: `${credentials.twilightEvaluations} evaluations conducted or supervised; ${credentials.cliniciansSupervised} clinicians supervised.` },
-					{ label: 'Use it for', value: 'A focused question, case formulation, test interpretation, or workflow design.' },
-					{ label: 'Session range', value: `$${rates.clinicianSessions.thirtyMin.price} for 30 minutes to $${rates.clinicianSessions.ninetyMin.price} for 90 minutes.` },
-					{ label: 'Boundary', value: 'Peer consultation, not supervision, treatment, or transfer of clinical responsibility.' },
-				]}
-			/>
+		<section class="mx-auto mt-8 max-w-6xl px-4 sm:px-6 lg:px-10" aria-label="Consultation details">
+			<aside class="rounded-4xl border border-line-soft bg-section-tint p-6 sm:p-8">
+				<p class="eyebrow">The consultation format</p>
+				<h2 class="content-title">A focused clinical exchange, with clear boundaries</h2>
+				<dl class="mt-6 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
+					<div class="border-t border-line pt-4">
+						<dt class="text-xs font-semibold uppercase tracking-[0.16em] text-brand">Clinical depth</dt>
+						<dd class="mt-2 text-sm leading-6 text-ink">{credentials.twilightEvaluations} evaluations; {credentials.cliniciansSupervised} clinicians supervised.</dd>
+					</div>
+					<div class="border-t border-line pt-4">
+						<dt class="text-xs font-semibold uppercase tracking-[0.16em] text-brand">Use it for</dt>
+						<dd class="mt-2 text-sm leading-6 text-ink">Case formulation, test interpretation, assessment selection, or workflow design.</dd>
+					</div>
+					<div class="border-t border-line pt-4">
+						<dt class="text-xs font-semibold uppercase tracking-[0.16em] text-brand">Session range</dt>
+						<dd class="mt-2 text-sm leading-6 text-ink">${rates.clinicianSessions.thirtyMin.price} for 30 minutes to ${rates.clinicianSessions.ninetyMin.price} for 90 minutes.</dd>
+					</div>
+					<div class="border-t border-line pt-4">
+						<dt class="text-xs font-semibold uppercase tracking-[0.16em] text-brand">Boundary</dt>
+						<dd class="mt-2 text-sm leading-6 text-ink">Peer consultation, not supervision, treatment, or transfer of clinical responsibility.</dd>
+					</div>
+				</dl>
+			</aside>
 		</section>
 
 		<!-- ── WHAT THIS IS ── -->
@@ -59,17 +71,17 @@ import { rates, credentials } from '../data';
 			<div class="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
 				<FadeIn class="premium-card rounded-4xl p-8">
 					<p class="eyebrow">What The Collective offers</p>
-					<h2 id="collective-heading" class="content-title text-ink">Clinical consultation, not supervision — and not a group practice.</h2>
+					<h2 id="collective-heading" class="content-title text-ink">A second expert perspective, with responsibility clearly retained</h2>
 					<p class="mt-5 text-base leading-8 text-muted">
-						This is peer consultation. Dr. Cornett brings a second set of eyes to your clinical reasoning — not to take over the case, but to sharpen the thinking. You remain responsible for your work. What you get is a genuinely expert perspective from someone who has worked deeply across the same populations you're likely struggling with.
+						This is peer consultation. Dr. Cornett brings a second clinical perspective to your reasoning without taking over the case. You retain responsibility for documentation, decisions, and client care.
 					</p>
 					<p class="mt-4 text-base leading-8 text-muted">
-						That includes high-masking presentations of ADHD and autism, developmental disability profiles that overlap with mood and attention, and cases where severe and persistent mental illness is complicating the picture. These are the situations where off-the-shelf clinical frameworks run out of road.
+						Her consultation depth includes high-masking ADHD and autism, developmental disability profiles overlapping with mood or attention, medication context, and cases involving severe and persistent mental illness.
 					</p>
 					<p class="mt-4 text-sm leading-7 text-muted">
 						That perspective comes from sustained assessment practice and clinical supervision,
-						including Dr. Cornett's Kentucky group practice and her ongoing
-						NMSU graduate study in neurodivergent pharmacotherapy and clinical psychopharmacology.
+						along with her Kentucky group practice and ongoing study in neurodivergent
+						pharmacotherapy and clinical psychopharmacology at New Mexico State University.
 					</p>
 					<div class="mt-7 grid gap-4 md:grid-cols-3">
 						<div class="rounded-2xl border border-line-soft bg-surface p-4">
@@ -86,10 +98,10 @@ import { rates, credentials } from '../data';
 						</div>
 					</div>
 					<ul class="mt-7 space-y-3 text-sm leading-7 text-muted">
-						<li class="flex gap-3"><span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand"></span><span>Differential diagnosis for high-masking or diagnostically complex presentations</span></li>
-						<li class="flex gap-3"><span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand"></span><span>Assessment selection, administration questions, and interpretation support</span></li>
-						<li class="flex gap-3"><span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand"></span><span>Case formulation across neurodivergent and SPMI presentations</span></li>
-						<li class="flex gap-3"><span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand"></span><span>Building or refining an assessment workflow within your practice</span></li>
+						<li class="flex gap-3"><span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand" aria-hidden="true"></span><span>Differential diagnosis for high-masking or diagnostically complex presentations</span></li>
+						<li class="flex gap-3"><span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand" aria-hidden="true"></span><span>Assessment selection, administration questions, and interpretation support</span></li>
+						<li class="flex gap-3"><span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand" aria-hidden="true"></span><span>Case formulation across neurodivergent and SPMI presentations</span></li>
+						<li class="flex gap-3"><span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand" aria-hidden="true"></span><span>Building or refining an assessment workflow within your practice</span></li>
 					</ul>
 				</FadeIn>
 
@@ -130,7 +142,7 @@ import { rates, credentials } from '../data';
 			<FadeIn>
 				<div class="rounded-4xl border border-line-soft bg-section-tint p-8">
 					<p class="eyebrow">Who reaches out</p>
-					<h2 id="who-heading" class="content-title text-ink">Clinicians at all career stages</h2>
+					<h2 id="who-heading" class="content-title text-ink">For clinicians who value precision over presumption</h2>
 					<div class="mt-5 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
 						<div>
 							<p class="text-sm font-semibold text-ink">Practitioners developing assessment skills</p>
@@ -149,7 +161,7 @@ import { rates, credentials } from '../data';
 						class="mt-7 inline-flex min-h-11 items-center rounded-full bg-accent px-6 py-3 text-sm font-semibold text-button-ink shadow-brand transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
 						href="/#contact"
 					>
-						Request a consultation
+						Arrange a private consultation
 					</a>
 				</div>
 			</FadeIn>
