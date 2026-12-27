@@ -25,9 +25,9 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 
-# wrangler files
-.wrangler
+# Cloudflare/Wrangler local state and secrets
+.wrangler/
 .dev.vars*
 
-# generated Cloudflare build output, local state, and runtime types
+# generated Cloudflare build output
 .cloudflare/

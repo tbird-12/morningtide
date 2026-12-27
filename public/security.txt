@@ -1,0 +1,4 @@
+Contact: mailto:info@morningtidecc.com
+Expires: 2027-12-27T18:36:55.020Z
+Preferred-Languages: en
+Canonical: https://morningtidecc.com/.well-known/security.txt
