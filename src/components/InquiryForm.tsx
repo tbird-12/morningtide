@@ -11,7 +11,6 @@ interface FormState {
 	inquiryType: InquiryType | '';
 	evaluationState: string;
 	ageFit: string;
-	message: string;
 	website: string;
 }
 
@@ -19,7 +18,6 @@ interface FormErrors {
 	name?: string;
 	email?: string;
 	inquiryType?: string;
-	message?: string;
 }
 
 type Status = 'idle' | 'submitting' | 'success' | 'error';
@@ -36,7 +34,6 @@ function validate(form: FormState): FormErrors {
 		errors.email = 'Please enter a valid email address.';
 	}
 	if (!form.inquiryType) errors.inquiryType = 'Please choose an inquiry type.';
-	if (!form.message.trim()) errors.message = 'Please add a brief logistics note.';
 	return errors;
 }
 
@@ -56,7 +53,6 @@ export default function InquiryForm() {
 		inquiryType: '',
 		evaluationState: 'new-mexico',
 		ageFit: '',
-		message: '',
 		website: '',
 	});
 
@@ -84,7 +80,7 @@ export default function InquiryForm() {
 	const handleChange = useCallback(
 		(
 			e: React.ChangeEvent<
-				HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+				HTMLInputElement | HTMLSelectElement
 			>,
 		) => {
 			const { name, value } = e.target;
@@ -108,7 +104,7 @@ export default function InquiryForm() {
 				const firstInvalidField = Object.keys(validationErrors)[0];
 				requestAnimationFrame(() => {
 					formRef.current
-						?.querySelector<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(
+						?.querySelector<HTMLInputElement | HTMLSelectElement>(
 							`[name="${firstInvalidField}"]`,
 						)
 						?.focus();
@@ -134,7 +130,6 @@ export default function InquiryForm() {
 							? 'clinician-consultation'
 							: 'ceu-offering',
 				);
-				payload.set('message', form.message);
 				payload.set('website', form.website);
 				payload.set('formOpenedAt', formOpenedAt.current.toString());
 				payload.set('practice', '');
@@ -302,7 +297,7 @@ export default function InquiryForm() {
 								onChange={handleChange}
 								className={`${inputBase} border-line hover:border-brand appearance-none`}
 							>
-								<option value="new-mexico">New Mexico — Albuquerque, Santa Fe, Las Cruces, or elsewhere in NM</option>
+								<option value="new-mexico">New Mexico — Albuquerque, Santa Fe, Las Cruces</option>
 								<option value="kentucky">Kentucky</option>
 								<option value="psypact">A PSYPACT participating state</option>
 								<option value="other">Other State</option>
@@ -329,24 +324,6 @@ export default function InquiryForm() {
 					</div>
 				</div>
 			)}
-
-			<div>
-				<label htmlFor={id('message')} className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-brand">
-					Brief logistics note <span aria-hidden="true">*</span>
-				</label>
-				<textarea
-					id={id('message')}
-					name="message"
-					rows={4}
-					value={form.message}
-					onChange={handleChange}
-					placeholder="Share inquiry type, scheduling constraints, and your location. Please avoid clinical details."
-					className={`${inputBase} resize-none ${errors.message ? 'border-red-400' : 'border-line hover:border-brand'}`}
-					aria-invalid={!!errors.message || undefined}
-					aria-describedby={errors.message ? id('message-err') : undefined}
-				/>
-				{errors.message && <p id={id('message-err')} className="mt-1 text-xs text-red-600">{errors.message}</p>}
-			</div>
 
 			<input
 				type="text"

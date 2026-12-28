@@ -41,7 +41,6 @@ describe('POST /api/contact — validation', () => {
 				...humanFields,
 				email: 'alice@example.com',
 				service: 'self-pay-virtual-evaluation',
-				message: 'I would like to learn more.',
 			}),
 		} as never);
 
@@ -56,7 +55,6 @@ describe('POST /api/contact — validation', () => {
 				...humanFields,
 				name: 'Alice',
 				email: 'alice@example.com',
-				message: 'I would like to learn more.',
 			}),
 		} as never);
 
@@ -71,7 +69,6 @@ describe('POST /api/contact — validation', () => {
 				name: 'Alice',
 				email: 'not-an-email',
 				service: 'clinician-consultation',
-				message: 'I have a case consultation question.',
 			}),
 		} as never);
 
@@ -90,7 +87,6 @@ describe('POST /api/contact — validation', () => {
 				inquiryType: 'evaluation',
 				evaluationState: 'new-mexico',
 				ageFit: 'late-teen-adult',
-				message: 'I would like to discuss logistics.',
 			}),
 		} as never);
 
@@ -108,7 +104,6 @@ describe('POST /api/contact — validation', () => {
 				name: 'Bot',
 				email: 'bot@example.com',
 				service: 'ceu-offering',
-				message: 'Spam',
 			}),
 		} as never);
 
@@ -123,7 +118,6 @@ describe('POST /api/contact — validation', () => {
 				name: 'Bot',
 				email: 'bot@example.com',
 				service: 'ceu-offering',
-				message: 'Spam',
 				formOpenedAt: Date.now().toString(),
 			}),
 		} as never);
@@ -140,7 +134,6 @@ describe('POST /api/contact — validation', () => {
 				name: '<script>alert(1)</script>',
 				email: 'xss@example.com',
 				service: 'clinician-consultation',
-				message: 'Test message',
 			}),
 		} as never);
 

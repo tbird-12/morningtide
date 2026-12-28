@@ -59,9 +59,8 @@ export const POST: APIRoute = async ({ request }) => {
 		const inquiryType = data.get('inquiryType')?.toString().trim() ?? '';
 		const evaluationState = data.get('evaluationState')?.toString().trim() ?? '';
 		const ageFit = data.get('ageFit')?.toString().trim() ?? '';
-		const message = data.get('message')?.toString().trim() ?? '';
 
-		if (!name || !email || !service || !message) {
+		if (!name || !email || !service) {
 			return json({ error: 'Required fields missing.' }, 400);
 		}
 		if (!EMAIL_REGEX.test(email)) {
@@ -86,8 +85,6 @@ export const POST: APIRoute = async ({ request }) => {
 			EVALUATION_STATE_LABELS[evaluationState] ?? evaluationState,
 		);
 		const safeAgeFit = escapeHtml(AGE_FIT_LABELS[ageFit] ?? ageFit);
-		const safeMessage = escapeHtml(message);
-
 		const showEvaluationMeta = service === 'self-pay-virtual-evaluation';
 
 		const html = `
@@ -104,9 +101,6 @@ export const POST: APIRoute = async ({ request }) => {
     ${showEvaluationMeta && safeEvalState ? `<tr><td style="padding: 7px 0; color: #5A4A3C; font-size: 13px;">Evaluation Location</td><td style="padding: 7px 0;">${safeEvalState}</td></tr>` : ''}
     ${showEvaluationMeta && safeAgeFit ? `<tr><td style="padding: 7px 0; color: #5A4A3C; font-size: 13px;">Age Fit</td><td style="padding: 7px 0;">${safeAgeFit}</td></tr>` : ''}
   </table>
-  <hr style="border: none; border-top: 1px solid #CBBDB0; margin: 20px 0 14px;" />
-  <p style="margin: 0 0 6px; font-size: 13px; color: #5A4A3C;">Message</p>
-  <p style="margin: 0; white-space: pre-wrap; line-height: 1.65;">${safeMessage}</p>
 </div>
 `.trim();
 
