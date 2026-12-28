@@ -29,7 +29,7 @@ const evaluationTypes = [
 
 <Layout
 	title="Private ADHD & Autism Evaluations Albuquerque | Morningtide"
-	description={`Boutique ADHD, autism and AuDHD evaluations in Albuquerque, Santa Fe and Las Cruces. No waitlist, ${credentials.reportTurnaround} paid-in-full reports, ${credentials.twilightEvaluations} evaluations.`}
+	description={`Private ADHD, autism and AuDHD evaluations in Albuquerque, Santa Fe and Las Cruces. Limited appointments, ${credentials.reportTurnaround} reports, ${credentials.twilightEvaluations} evaluations.`}
 	canonical="/albuquerque"
 >
 	<main id="main-content" class="page-main">
@@ -38,7 +38,7 @@ const evaluationTypes = [
 				<p class="eyebrow">Albuquerque · Santa Fe · Las Cruces · New Mexico</p>
 			</FadeIn>
 			<AnimatedText
-				text="Boutique Psychological Evaluations in Albuquerque"
+				text="Private Psychological Evaluations in Albuquerque"
 				as="h1"
 				id="albuquerque-hero-heading"
 				split="word"
@@ -49,7 +49,7 @@ const evaluationTypes = [
 			/>
 			<FadeIn delay={180} animate>
 				<p class="max-w-3xl text-xl font-medium leading-8 text-ink">
-					Private, clinician-led evaluation for high-masking and complex neurodivergence.
+					Private, clinician-led assessment for high-masking and complex neurodivergence.
 				</p>
 			</FadeIn>
 			<FadeIn delay={300} animate>
@@ -62,7 +62,7 @@ const evaluationTypes = [
 					class="inline-flex min-h-11 items-center rounded-full bg-accent px-6 py-3 text-sm font-semibold text-button-ink shadow-brand transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
 					href="/#contact"
 				>
-					Request an Albuquerque-area evaluation
+					Request an evaluation consultation
 				</a>
 			</FadeIn>
 		</section>
@@ -72,8 +72,8 @@ const evaluationTypes = [
 				title="Evaluation fit and next steps"
 				items={[
 					{ label: 'Paid in full', value: `Written report in ${credentials.reportTurnaround} from the last testing session. No expedite fees.` },
-					{ label: 'No waitlist', value: 'Most clients are seen within days of inquiring — not months.' },
-					{ label: 'Private pay', value: `No insurance billing or prior authorizations. Focused evaluation fee: $${rates.evaluation.standard.price.toLocaleString()}; payment plans available.` },
+					{ label: 'Appointment only', value: 'A limited number of Monday and Tuesday evaluations are accepted based on fit and current capacity.' },
+					{ label: 'Private pay', value: `No insurance billing, prior authorization, or superbills. Focused evaluation fee: $${rates.evaluation.standard.price.toLocaleString()}; payment plans available.` },
 					{ label: 'New Mexico availability', value: `${credentials.nmServiceNote}. ${credentials.twilightEvaluations} evaluations inform the work.` },
 				]}
 			/>
@@ -112,8 +112,8 @@ const evaluationTypes = [
 				<p class="eyebrow">Virtual testing fit</p>
 				<p class="text-base leading-8 text-muted">
 					Virtual testing is generally best suited to late teens and adults. Referrals involving
-					younger people are reviewed individually. Evaluation slots are intentionally limited
-					to Mondays and Tuesdays so the work remains focused, responsive, and directly clinician-led.
+					younger people are reviewed individually. Evaluation appointments are intentionally limited
+					to Mondays and Tuesdays so the work remains focused, considered, and directly clinician-led.
 				</p>
 				<p class="mt-4 text-sm leading-7 text-muted">
 					Focused evaluations are <strong class="text-ink">${rates.evaluation.standard.price.toLocaleString()} flat</strong>. More complex scope is billed at <strong class="text-ink">${rates.evaluation.complexHourlyRate.price}/hour</strong>. The fee structure and expected scope are confirmed before testing begins.

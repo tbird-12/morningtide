@@ -135,7 +135,7 @@ function MobileNav({ currentPath, open, onClose }: { currentPath: string; open: 
 							href="/#contact"
 							onClick={onClose}
 						>
-							Start an inquiry
+							Request a consultation
 						</a>
 
 						<a
@@ -209,7 +209,7 @@ export default function Header({ currentPath }: { currentPath: string }) {
 							className="ml-3 inline-flex min-h-11 items-center rounded-full bg-[linear-gradient(135deg,var(--color-brand),var(--color-secondary))] px-5 py-2 text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-button-ink shadow-brand transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
 							href="/#contact"
 						>
-							Start an inquiry
+							Request a consultation
 						</a>
 					</div>
 				</div>

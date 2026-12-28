@@ -186,7 +186,7 @@ export default function InquiryForm() {
 				</span>
 				<h3 className="text-xl font-semibold text-ink">Inquiry received.</h3>
 				<p className="max-w-sm text-sm leading-6 text-muted">
-					Thank you. Morningtide will follow up within 1–2 business days.
+					Thank you. Morningtide will review your inquiry and respond regarding fit and current appointment availability.
 				</p>
 			</div>
 		);
@@ -273,7 +273,7 @@ export default function InquiryForm() {
 						aria-describedby={errors.inquiryType ? id('inquiryType-err') : undefined}
 					>
 						<option value="">Select...</option>
-						<option value="evaluation">Boutique Psychological Evaluation</option>
+						<option value="evaluation">Private Psychological Evaluation</option>
 						<option value="consultation">Clinician Case Consultation</option>
 						<option value="ceu">CEU Training or Course Inquiry</option>
 					</select>

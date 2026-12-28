@@ -52,13 +52,13 @@ const whyMorningtide = [
   },
   {
     icon: CalendarCheck,
-    title: "No waitlist, by design",
-    body: "Most inquiries are addressed within days. Monday and Tuesday evaluation availability is intentionally limited so every case receives focused, clinician-led attention rather than a production-line schedule.",
+    title: "Appointment-only, by design",
+    body: "Evaluation availability is intentionally limited to a small number of Monday and Tuesday appointments. This considered schedule protects the time, continuity, and direct clinician attention each case requires.",
   },
   {
     icon: ShieldCheck,
     title: "Private, self-pay care",
-    body: "There is no insurance billing, prior authorization, or payer-defined scope. The clinical question determines the evaluation plan, with fees and expectations reviewed before testing begins.",
+    body: "Morningtide does not bill insurance, provide superbills, or work with payer authorization requirements for evaluations. The clinical question determines the evaluation plan, with fees and expectations reviewed before testing begins.",
   },
   {
     icon: Pill,
@@ -88,12 +88,12 @@ const faqs = [
     a: `It depends on your payment path. Clients who pay in full receive their written report within ${credentials.reportTurnaround} of their final testing session, with no expedite fee. Clients on a payment plan receive the report and feedback session when the final installment is complete. Both paths include the same tailored evaluation and full report.`,
   },
   {
-    q: "How long is the waitlist?",
-    a: "There is no months-long waitlist. Availability is intentionally limited to a small number of Monday and Tuesday slots, which means most clients who inquire are seen within a week or two — not in three to six months.",
+    q: "How does evaluation availability work?",
+    a: "Morningtide accepts a limited number of appointments on Mondays and Tuesdays. Evaluations are scheduled selectively based on clinical fit, location, and current capacity. An inquiry does not reserve an appointment, and scheduling is confirmed directly with the practice.",
   },
   {
     q: "Do you accept insurance?",
-    a: `No. Morningtide is a private-pay practice with no insurance billing, prior authorization, or payer-imposed scope limits. Clients may pay in full for the ${credentials.reportTurnaround} turnaround or use a payment plan, with the report and feedback delivered after the final installment. Eligible out-of-network PPO clients may request a superbill, although reimbursement depends on the individual plan.`,
+    a: `No. Morningtide is a private-pay practice. Dr. Cornett does not bill insurance, provide superbills, or work with prior authorizations for evaluations. Clients may pay in full for the ${credentials.reportTurnaround} turnaround or use a payment plan, with the report and feedback delivered after the final installment.`,
   },
   {
     q: "I've been told I seem 'too high-functioning' for ADHD or autism. Can you still evaluate me?",
@@ -124,7 +124,7 @@ const faqs = [
 
 <Layout
   title="Boutique ADHD & Autism Evaluations NM | Morningtide"
-  description={`Boutique ADHD, autism & AuDHD evaluations for adults in New Mexico. ${credentials.twilightEvaluations} evaluations, ${credentials.reportTurnaround} reports, and no waitlist.`}
+  description={`Private ADHD, autism & AuDHD evaluations in New Mexico. ${credentials.twilightEvaluations} cases, ${credentials.reportTurnaround} reports, and limited appointment-only availability.`}
 >
   <main id="main-content" class="page-main">
     <!-- ── HERO ── -->
@@ -171,13 +171,13 @@ const faqs = [
                 class="inline-flex min-h-11 items-center rounded-full bg-accent px-6 py-3 text-sm font-semibold text-button-ink shadow-brand transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                 href="/#contact"
               >
-                Begin a private inquiry
+                Request an evaluation consultation
               </a>
               <a
                 class="inline-flex min-h-11 items-center rounded-full border border-line bg-surface px-6 py-3 text-sm font-semibold text-ink transition-all duration-300 hover:-translate-y-0.5 hover:shadow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                 href="/fees-and-process"
               >
-                Explore the investment
+                Review fees & process
               </a>
             </div>
           </FadeIn>
@@ -272,7 +272,7 @@ const faqs = [
             The value is in the depth of the work
           </h2>
           <p class="mt-4 max-w-2xl text-base leading-8 text-muted">
-            A restrained caseload, direct access to the psychologist, and enough time to integrate a complex history into a clinically reasoned formulation.
+            A limited caseload, direct work with the psychologist, and enough time to integrate a complex history into a clinically reasoned formulation.
           </p>
         </FadeIn>
         <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -340,10 +340,10 @@ const faqs = [
             <div class="space-y-5">
               <p class="eyebrow">Reach out</p>
               <h2 id="inquiry-heading" class="section-title text-ink">
-                Start with a conversation, not a commitment.
+                Begin with a private fit inquiry.
               </h2>
               <p class="text-base leading-8 text-muted">
-                You do not need a fully formed referral question. Share your location, age range, and the outcome you hope the evaluation will clarify; Dr. Cornett will follow up within one to two business days.
+                You do not need a fully formed referral question. Share your location, age range, and the question you hope the evaluation will clarify. The practice reviews each inquiry for clinical fit and current appointment availability.
               </p>
               <ul class="space-y-2 text-sm leading-7 text-muted" aria-label="Quick facts">
                 <li class="flex items-start gap-2">
@@ -356,11 +356,11 @@ const faqs = [
                 </li>
                 <li class="flex items-start gap-2">
                   <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true"></span>
-                  <span>No waitlist — most clients seen within days of inquiring</span>
+                  <span>Limited appointment-only availability for New Mexico evaluations</span>
                 </li>
                 <li class="flex items-start gap-2">
                   <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true"></span>
-                  <span>Private pay · no insurance billing · superbills available for eligible out-of-network PPO plans</span>
+                  <span>Private pay · no insurance billing, prior authorization, or superbills</span>
 
                 </li>
                 <li class="flex items-start gap-2">

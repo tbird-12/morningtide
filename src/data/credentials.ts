@@ -6,9 +6,7 @@ export const credentials = {
 	reportTurnaround: '7 business days',
 	/** Turnaround note for payment plan clients */
 	reportTurnaroundPlan: 'Report delivered at feedback session',
-	availability: 'Limited Monday and Tuesday evaluation availability',
-	/** Headline availability claim — no months-long waitlist */
-	noWaitlist: true,
+	availability: 'Limited, appointment-only evaluation availability',
 	licensure: ['New Mexico', 'Kentucky', 'PSYPACT'],
 	/** NM licensing note — Morningtide serves clients physically located in NM */
 	nmServiceNote: 'Clients must be physically located in New Mexico at the time of service (NM psychologist license)',

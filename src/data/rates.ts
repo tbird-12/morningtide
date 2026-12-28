@@ -9,14 +9,14 @@ export const rates = {
 			price: 1500,
 			currency: 'USD',
 			description: 'Comprehensive self-pay virtual evaluation for referrals that fit a standard scope.',
-			paymentNote: 'Self-pay only. No insurance accepted.',
+			paymentNote: 'Self-pay only. Insurance billing and superbills are not provided.',
 		},
 		complexHourlyRate: {
 			name: 'Complex Evaluation — Hourly Rate',
 			price: 250,
 			currency: 'USD',
 			description: 'Complex or extended evaluations are billed at $250 per hour.',
-			paymentNote: 'Self-pay only. No insurance accepted. Payment due at time of service.',
+			paymentNote: 'Self-pay only. Insurance billing and superbills are not provided. Payment due at time of service.',
 		},
 	},
 	clinicianSessions: {

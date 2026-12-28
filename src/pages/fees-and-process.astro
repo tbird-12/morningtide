@@ -9,7 +9,7 @@ import { rates, paymentOptions, credentials } from '../data';
 
 <Layout
 	title="Evaluation Fees & Private-Pay Process | Morningtide"
-	description={`New Mexico psychological evaluation fees and payment plans. Boutique self-pay care, ${credentials.reportTurnaround} paid-in-full reports, and no waitlist.`}
+	description={`Private New Mexico psychological evaluation fees and payment plans. Boutique self-pay care, ${credentials.reportTurnaround} reports, and limited appointments.`}
 >
 	<main id="main-content" class="page-main">
 
@@ -30,12 +30,12 @@ import { rates, paymentOptions, credentials } from '../data';
 			/>
 			<FadeIn delay={180} animate>
 				<p class="max-w-3xl text-xl font-medium leading-8 text-ink">
-					Transparent scope, direct access, and a report designed to be useful.
+					Transparent scope, direct clinician involvement, and a report designed to be useful.
 				</p>
 			</FadeIn>
 			<FadeIn delay={300} animate>
 				<p class="max-w-3xl text-lg leading-8 text-muted">
-					Morningtide offers boutique, self-pay psychological evaluation for clients physically located in New Mexico. There is no insurance billing, prior authorization, or payer-defined scope; fit, fee structure, timing, and deliverables are agreed in advance.
+					Morningtide offers boutique, self-pay psychological evaluation for clients physically located in New Mexico. Insurance billing, superbills, and prior authorization are not provided for evaluations; fit, fee structure, timing, and deliverables are agreed in advance.
 				</p>
 			</FadeIn>
 		</section>
@@ -45,9 +45,9 @@ import { rates, paymentOptions, credentials } from '../data';
 				title="Transparent availability, payment, and turnaround"
 				items={[
 					{ label: 'Paid in full', value: `${credentials.reportTurnaround} from final session to written report. No expedite fees.` },
-					{ label: 'No waitlist', value: 'Most clients start within days, with limited Monday and Tuesday availability.' },
+					{ label: 'Appointment only', value: 'Limited Monday and Tuesday evaluations are accepted based on fit and current capacity.' },
 					{ label: 'Payment plan', value: `${paymentOptions.paymentPlan.installments}, typically every ${paymentOptions.paymentPlan.intervalWeeks} weeks. ${paymentOptions.paymentPlan.turnaroundNote}` },
-					{ label: 'Insurance', value: 'Private pay only. Eligible out-of-network PPO clients may submit a superbill for potential reimbursement.' },
+					{ label: 'Insurance', value: 'Private pay only. No insurance billing, prior authorization, or superbills are provided for evaluations.' },
 				]}
 			/>
 		</section>
@@ -187,16 +187,18 @@ import { rates, paymentOptions, credentials } from '../data';
 					<p class="eyebrow">How self-pay differs</p>
 					<h2 id="why-self-pay-heading" class="content-title text-ink">A direct payment model changes the administrative process, not the clinical standard.</h2>
 					<p class="mt-5 text-base leading-8 text-muted">
-						Insurance-covered evaluations may involve benefit checks, prior authorization, documentation rules, reimbursement timelines, and limits tied to a plan's intended use. Coverage and approval depend on the individual plan and are never guaranteed.
+						Insurance-based evaluation models may involve benefit checks, prior authorization, documentation rules, reimbursement timelines, and limits tied to a plan's intended use. Morningtide is intentionally separate from that administrative structure.
 					</p>
 					<p class="mt-4 text-base leading-8 text-muted">
-						Morningtide does not participate in insurance panels or bill insurance, so fees,
-						scope, and scheduling are agreed directly. A limited number of evaluation slots are
+						Morningtide does not participate in insurance panels, bill insurance, provide superbills,
+						or work with prior authorization for evaluations. Fees, scope, and scheduling are agreed
+						directly. A limited number of appointment-only evaluation slots are
 						offered on Mondays and Tuesdays. Clinical standards, measures, and conclusions remain
 						determined by accepted assessment practice and the referral question, not by the payment model.
 					</p>
 					<p class="mt-4 text-base leading-8 text-muted">
-						<strong class="font-semibold text-ink">Clients with eligible out-of-network PPO benefits</strong> may be able to recover a portion of the cost through their insurance carrier. A superbill with procedure and diagnosis codes can be provided on request for out-of-network submission. Reimbursement is never guaranteed and depends entirely on the plan’s benefits.
+						<strong class="font-semibold text-ink">Evaluation services are self-pay.</strong>
+						Clients should not expect insurance reimbursement or insurer involvement through Morningtide. Questions about the investment, timing, and scope are addressed directly before testing is scheduled.
 					</p>
 				</div>
 			</FadeIn>
@@ -211,15 +213,15 @@ import { rates, paymentOptions, credentials } from '../data';
 					<div class="mt-7 grid gap-5 sm:grid-cols-2">
 						<div>
 							<p class="text-sm font-semibold text-ink">Availability</p>
-							<p class="mt-2 text-sm leading-7 text-muted">No waitlist—most New Mexico clients are seen within days. Limited Monday and Tuesday slots preserve focused, clinician-led attention.</p>
+							<p class="mt-2 text-sm leading-7 text-muted">Limited Monday and Tuesday appointments preserve focused, clinician-led attention. Each inquiry is reviewed for fit and current New Mexico availability.</p>
 						</div>
 						<div>
 							<p class="text-sm font-semibold text-ink">Payment options</p>
 							<p class="mt-2 text-sm leading-7 text-muted">Pay in full for the {credentials.reportTurnaround} turnaround, or choose a 2–3 payment installment plan (typically every two weeks). No deposit is required upfront on a plan.</p>
 						</div>
 						<div>
-							<p class="text-sm font-semibold text-ink">Insurance and superbills</p>
-							<p class="mt-2 text-sm leading-7 text-muted">Private pay only. Eligible out-of-network PPO clients may request a superbill for potential partial reimbursement. Reimbursement is never guaranteed.</p>
+							<p class="text-sm font-semibold text-ink">Insurance boundaries</p>
+							<p class="mt-2 text-sm leading-7 text-muted">Private pay only. Dr. Cornett does not bill insurance, provide superbills, or complete prior-authorization work for evaluations.</p>
 						</div>
 						<div>
 							<p class="text-sm font-semibold text-ink">Clinical depth</p>
@@ -237,7 +239,7 @@ import { rates, paymentOptions, credentials } from '../data';
 					class="inline-flex min-h-11 items-center rounded-full bg-accent px-6 py-3 text-sm font-semibold text-button-ink shadow-brand transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
 					href="/#contact"
 				>
-					Begin a private evaluation inquiry
+					Request a private evaluation consultation
 				</a>
 			</FadeIn>
 		</section>
