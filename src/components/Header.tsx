@@ -182,7 +182,7 @@ export default function Header({ currentPath }: { currentPath: string }) {
 						<span className="text-sm font-black uppercase tracking-[0.18em] text-ink">
 							Morningtide
 							<span className="mt-0.5 block text-[0.55rem] font-semibold tracking-[0.16em] text-muted">
-								Neurodivergent Evaluations
+								Consulting & Collective
 							</span>
 						</span>
 					</a>
