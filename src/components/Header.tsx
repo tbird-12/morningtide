@@ -105,7 +105,6 @@ function MobileNav({ currentPath, open, onClose }: { currentPath: string; open: 
 				<div className="flex h-full flex-col">
 					<div className="border-b border-line-soft px-5 pt-5 pb-4">
 						<p className="text-[0.64rem] font-semibold uppercase tracking-[0.2em] text-brand/80">Navigation</p>
-						<p className="mt-2 text-lg font-semibold text-ink">Morningtide sections</p>
 					</div>
 
 					<div className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
